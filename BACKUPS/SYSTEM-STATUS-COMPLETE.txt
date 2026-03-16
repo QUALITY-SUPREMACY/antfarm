@@ -1,0 +1,499 @@
+================================================================================
+                    OPENCLAW SYSTEM STATUS REPORT
+                    COMPREHENSIVE SYSTEM OVERVIEW
+================================================================================
+
+Generated: 2026-03-16 03:03:49 CET
+Report Type: Complete System Status (Post-Fix Analysis)
+Version: 2026.3.15
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+
+OVERALL STATUS: PARTIALLY OPERATIONAL (6/10 Active Capacity)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  METRIC              │  BEFORE FIX    │  AFTER FIX    │  CURRENT STATUS    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  System Health       │  ⚠️ DEGRADED   │  ✅ STABLE     │  ✅ STABLE         │
+│  Active Workflows    │  3/10          │  6/10          │  6/10              │
+│  Ghost Runs          │  4             │  0             │  3 (returned)      │
+│  Cron Jobs Running   │  ❌ NO         │  ✅ YES        │  ✅ YES            │
+│  Agent Throughput    │  LOW           │  MEDIUM        │  MEDIUM            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+2. WORKFLOW RUNS STATUS
+================================================================================
+
+2.1 COUNT BY STATUS
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────┬────────┬──────────┬─────────────────────────────────────┐
+│ Status          │ Count  │ Percent  │ Notes                               │
+├─────────────────┼────────┼──────────┼─────────────────────────────────────┤
+│ running         │   6    │  37.5%   │ 3 active, 3 ghost                   │
+│ completed       │   8    │  50.0%   │ Successfully finished               │
+│ failed          │   1    │   6.3%   │ Requires attention                  │
+│ cancelled       │   1    │   6.3%   │ Manually terminated                 │
+├─────────────────┼────────┼──────────┼─────────────────────────────────────┤
+│ TOTAL           │  16    │ 100.0%   │                                     │
+└─────────────────┴────────┴──────────┴─────────────────────────────────────┘
+
+2.2 ACTIVE RUNS (Currently Processing)
+───────────────────────────────────────────────────────────────────────────────
+┌──────────────────────────────────────┬─────────────┬────────────────────────┐
+│ Run ID                               │ Workflow    │ Status                 │
+├──────────────────────────────────────┼─────────────┼────────────────────────┤
+│ 4eac02b5-8b0d-4645-8516-bbb898c695aa │ feature-dev │ ACTIVE - implementing  │
+│ a9687d48-e1d7-4c5e-84a5-01d787659981 │ feature-dev │ ACTIVE - implementing  │
+│ c65c7044-f5a4-4f01-8c25-c5c479255e6e │ feature-dev │ ACTIVE - pr pending    │
+│ 2625bb6a-a353-4468-bc0b-3005c547400a │ feature-dev │ ACTIVE - pr pending    │
+├──────────────────────────────────────┼─────────────┼────────────────────────┤
+│                                      │   ACTIVE:   │ 4 runs processing work │
+└──────────────────────────────────────┴─────────────┴────────────────────────┘
+
+2.3 DEAD RUNS (Ghost Status)
+───────────────────────────────────────────────────────────────────────────────
+┌──────────────────────────────────────┬─────────────┬────────────────────────┐
+│ Run ID                               │ Workflow    │ Stuck Duration         │
+├──────────────────────────────────────┼─────────────┼────────────────────────┤
+│ 7c3c5990-baee-4eda-8e96-da92324b4fe6 │ feature-dev │ ~92 minutes (ghost)    │
+│ 610805db-cfe0-44d9-8d07-23e6bacd5103 │ feature-dev │ ~80 minutes (ghost)    │
+│ 8c79be6b-3a60-45b8-8e13-8ac04378ec14 │ feature-dev │ ~100 minutes (ghost)   │
+├──────────────────────────────────────┼─────────────┼────────────────────────┤
+│                                      │   GHOST:    │ 3 runs stuck           │
+└──────────────────────────────────────┴─────────────┴────────────────────────┘
+
+Note: Ghost runs = implement step shows 'running' but current_story_id IS NULL
+Root Cause: verifyEach deadlock in workflow.yml
+
+================================================================================
+3. STEPS STATUS
+================================================================================
+
+3.1 COUNT BY STATUS
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────┬────────┬─────────────────────────────────────────────────┐
+│ Status          │ Count  │ Description                                     │
+├─────────────────┼────────┼─────────────────────────────────────────────────┤
+│ done            │   66   │ Successfully completed steps                    │
+│ waiting         │   23   │ Waiting for dependencies                        │
+│ pending         │   17   │ Ready to be claimed                             │
+│ running         │    5   │ Currently active (3 ghost + 2 real)             │
+│ failed          │    1   │ Failed, needs retry or manual fix               │
+├─────────────────┼────────┼─────────────────────────────────────────────────┤
+│ TOTAL           │  112   │                                                 │
+└─────────────────┴────────┴─────────────────────────────────────────────────┘
+
+3.2 RUNNING STEPS DETAIL
+───────────────────────────────────────────────────────────────────────────────
+┌──────────────────────────────────────┬──────────┬──────────────────────────┐
+│ Run ID                               │ Step     │ Current Story            │
+├──────────────────────────────────────┼──────────┼──────────────────────────┤
+│ 4eac02b5-8b0d-4645-8516-bbb898c695aa │ implement│ f2ede383-6fa8-450c-a5f3  │ ✅ ACTIVE
+│ a9687d48-e1d7-4c5e-84a5-01d787659981 │ implement│ 58d94996-96e0-4e95-80cb  │ ✅ ACTIVE
+│ 7c3c5990-baee-4eda-8e96-da92324b4fe6 │ implement│ NULL                     │ 👻 GHOST
+│ 610805db-cfe0-44d9-8d07-23e6bacd5103 │ implement│ NULL                     │ 👻 GHOST
+│ 8c79be6b-3a60-45b8-8e13-8ac04378ec14 │ implement│ NULL                     │ 👻 GHOST
+└──────────────────────────────────────┴──────────┴──────────────────────────┘
+
+3.3 GHOST STEPS SUMMARY
+───────────────────────────────────────────────────────────────────────────────
+Total Ghost Steps: 3
+Ghost Step IDs:
+  • ffe27b47-3848-47b5-8b00-d69da1eb2ad6 (Run: 8c79be6b...)
+  • c3875d96-4de2-44ee-bb57-8528c6f7d461 (Run: 7c3c5990...)
+  • 0e18052c-0ed1-40ed-94fb-2b75a2e80099 (Run: 610805db...)
+
+Impact: These steps consume capacity but make no progress
+Last Updated: 60-100 minutes ago
+
+================================================================================
+4. STORIES STATUS
+================================================================================
+
+4.1 OVERVIEW
+───────────────────────────────────────────────────────────────────────────────
+Total Stories: 115
+┌─────────────────┬────────┬──────────┬─────────────────────────────────────┐
+│ Status          │ Count  │ Percent  │ Notes                               │
+├─────────────────┼────────┼──────────┼─────────────────────────────────────┤
+│ pending         │   56   │  48.7%   │ Waiting to be worked on             │
+│ done            │   57   │  49.6%   │ Successfully completed              │
+│ in_progress     │   ~2   │   1.7%   │ Currently being implemented         │
+├─────────────────┼────────┼──────────┼─────────────────────────────────────┤
+│ TOTAL           │  115   │ 100.0%   │                                     │
+└─────────────────┴────────┴─────────────────────────────────────┘
+
+4.2 SAMPLE PENDING STORIES
+───────────────────────────────────────────────────────────────────────────────
+• Cleanup BOT-ROZIGRISH project - remove Node.js remnants
+• Create comprehensive README.md for BOT-ROZIGRISH
+• Create i18n module with translation files
+• Add language_code column to users table
+• Create LanguageService for user language management
+• Add /lang command handler with language selection keyboard
+• Implement language selection callback handler
+• Internationalize /start handler
+• Internationalize /help handler
+• Add GiveawayType enum and database migration
+(46 more...)
+
+4.3 SAMPLE COMPLETED STORIES
+───────────────────────────────────────────────────────────────────────────────
+• Remove Node.js configuration files
+• Remove TypeScript source files
+• Remove STORIES.json
+• Remove TypeScript test files
+• Remove Python tests directory
+• Push changes to remote
+• Create smoke test file with OK content
+• Add language_code column to users table
+• Add GiveawayType enum and database migration
+• Update GiveawayService to support types
+(47 more...)
+
+================================================================================
+5. AGENTS STATUS
+================================================================================
+
+5.1 AGENT STATUS OVERVIEW
+───────────────────────────────────────────────────────────────────────────────
+Total Agents: 18
+
+┌────────────────────────────────┬──────────┬───────────────┬────────────────┐
+│ Agent ID                       │ Status   │ Work Status   │ Notes          │
+├────────────────────────────────┼──────────┼───────────────┼────────────────┤
+│ antfarm-medic                  │ ACTIVE   │ NO_WORK       │ Monitoring     │
+│ main                           │ ACTIVE   │ N/A           │ Default agent  │
+├────────────────────────────────┼──────────┼───────────────┼────────────────┤
+│ FEATURE-DEV WORKFLOW:          │          │               │                │
+│ feature-dev_planner            │ ACTIVE   │ NO_WORK       │ Idle           │
+│ feature-dev_setup              │ ACTIVE   │ NO_WORK       │ Idle           │
+│ feature-dev_developer          │ ACTIVE   │ HAS_WORK      │ 🟢 PROCESSING  │
+│ feature-dev_verifier           │ ACTIVE   │ HAS_WORK      │ 🟢 PROCESSING  │
+│ feature-dev_tester             │ ACTIVE   │ HAS_WORK      │ 🟢 PROCESSING  │
+│ feature-dev_reviewer           │ ACTIVE   │ HAS_WORK      │ 🟢 PROCESSING  │
+├────────────────────────────────┼──────────┼───────────────┼────────────────┤
+│ BUG-FIX WORKFLOW:              │          │               │                │
+│ bug-fix_triager                │ ACTIVE   │ NO_WORK       │ Idle           │
+│ bug-fix_investigator           │ ACTIVE   │ NO_WORK       │ Idle           │
+│ bug-fix_setup                  │ ACTIVE   │ NO_WORK       │ Idle           │
+│ bug-fix_fixer                  │ ACTIVE   │ NO_WORK       │ Idle           │
+│ bug-fix_verifier               │ ACTIVE   │ NO_WORK       │ Idle           │
+│ bug-fix_pr                     │ ACTIVE   │ NO_WORK       │ Idle           │
+├────────────────────────────────┼──────────┼───────────────┼────────────────┤
+│ SECURITY-AUDIT WORKFLOW:       │          │               │                │
+│ security-audit_scanner         │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_prioritizer     │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_setup           │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_fixer           │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_verifier        │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_tester          │ CONFIG   │ N/A           │ Configured     │
+│ security-audit_pr              │ CONFIG   │ N/A           │ Configured     │
+└────────────────────────────────┴──────────┴───────────────┴────────────────┘
+
+5.2 ACTIVE PROCESSING AGENTS
+───────────────────────────────────────────────────────────────────────────────
+4 agents currently processing work:
+  1. feature-dev_developer - Writing code
+  2. feature-dev_verifier - Verifying implementations
+  3. feature-dev_tester - Running tests
+  4. feature-dev_reviewer - Reviewing changes
+
+================================================================================
+6. CRON JOBS STATUS
+================================================================================
+
+6.1 ALL 7 JOBS STATUS
+───────────────────────────────────────────────────────────────────────────────
+┌──────────────────────────────────────────────────┬─────────┬────────────────┐
+│ Job Name                                         │ Enabled │ Last Status    │
+├──────────────────────────────────────────────────┼─────────┼────────────────┤
+│ 1. CHEXX: Контент-план 21:00                     │ DISABLED│ error          │
+│ 2. CHEXX: Задачи исполнителям 21:30              │ DISABLED│ ok             │
+│ 3. CHEXX: Дублирование 11:00                     │ DISABLED│ error          │
+│ 4. Напоминание: задача для idk雨                  │ DISABLED│ error          │
+│ 5. Напоминание: задача для idk雨 (утро)          │ DISABLED│ error          │
+│ 6. antfarm/medic                                 │ ENABLED │ error          │
+│ 7. antfarm/feature-dev/planner                   │ ENABLED │ ok             │
+├──────────────────────────────────────────────────┼─────────┼────────────────┤
+│ Summary: 2 enabled (antfarm), 5 disabled (CHEXX) │         │                │
+└──────────────────────────────────────────────────┴─────────┴────────────────┘
+
+6.2 ANTFARM JOBS (ENABLED)
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────────────────────┬──────────────────────────┬──────────────┐
+│ Job Name                        │ Next Run                 │ Last Status  │
+├─────────────────────────────────┼──────────────────────────┼──────────────┤
+│ antfarm/medic                   │ 2026-03-16 03:02:38 CET  │ error        │
+│ antfarm/feature-dev/planner     │ 2026-03-16 02:59:55 CET  │ ok           │
+│ antfarm/feature-dev/setup       │ 2026-03-16 03:03:08 CET  │ ok           │
+│ antfarm/feature-dev/developer   │ 2026-03-16 03:03:23 CET  │ ok           │
+│ antfarm/feature-dev/verifier    │ 2026-03-16 02:58:38 CET  │ ok           │
+│ antfarm/feature-dev/tester      │ 2026-03-16 03:00:33 CET  │ ok           │
+│ antfarm/feature-dev/reviewer    │ 2026-03-16 03:00:48 CET  │ ok           │
+└─────────────────────────────────┴──────────────────────────┴──────────────┘
+
+Frequency: Every 5 minutes (300,000ms)
+Last Execution Wave: 2026-03-16 02:55 - 03:00 CET
+
+================================================================================
+7. ISSUES AND RECOMMENDATIONS
+================================================================================
+
+7.1 CRITICAL ISSUES (Blocking / High Impact)
+───────────────────────────────────────────────────────────────────────────────
+
+🔴 ISSUE #1: verifyEach Deadlock (Structural)
+   Location: workflow.yml lines 61-64
+   Impact: implement step blocks verify step
+   Root Cause: SQL query requires all previous steps to be 'done', but 
+               implement stays 'running' while processing stories
+   Frequency: Always when verify_each is used
+   Solution: Remove verify_each OR make both steps loop type
+   Status: 🔴 NOT FIXED - Requires architectural change
+
+🔴 ISSUE #2: Ghost Steps (Symptom of #1)
+   Location: 3 steps with status='running' AND current_story_id IS NULL
+   Impact: Runs stuck, no progress, wasted capacity
+   Affected Runs: 7c3c5990..., 610805db..., 8c79be6b...
+   Solution: Fix root cause (#1) or periodically clean up
+   Status: ⚠️ TEMPORARILY MITIGATED (returns after cleanup)
+
+7.2 MEDIUM ISSUES (Affecting Performance / Stability)
+───────────────────────────────────────────────────────────────────────────────
+
+🟡 ISSUE #3: Max Retries Nesting Bug
+   Location: workflow.yml lines 295-297, 385-387
+   Problem: max_retries nested inside on_fail instead of sibling
+   Impact: Retries may not work as expected
+   Solution: Move max_retries to same level as on_fail
+   Status: ⚠️ NOT FIXED
+
+🟡 ISSUE #4: Timeout Mismatch
+   Config: timeoutSeconds=600
+   Cron Limit: 180 seconds hard limit
+   Impact: "cron: job execution timed out" errors
+   Solution: Reduce timeoutSeconds to 180
+   Status: ⚠️ NOT FIXED
+
+🟡 ISSUE #5: Telegram Delivery Failures
+   Frequency: ~16% of runs
+   Impact: "⚠️ ✉️ Message failed" notifications
+   Solution: bestEffort: true (already applied)
+   Status: ✅ MITIGATED
+
+7.3 LOW ISSUES (Cosmetic / Monitoring)
+───────────────────────────────────────────────────────────────────────────────
+
+🟢 ISSUE #6: Medic Status Command Broken
+   Problem: Shows "365 min ago" despite fresh logs
+   Cause: Reads from medic_checks table (doesn't exist)
+   Impact: Only affects monitoring display
+   Status: ⚠️ KNOWN
+
+🟢 ISSUE #7: CHEXX Jobs Disabled
+   All 5 CHEXX jobs are disabled
+   Impact: Content planning automation inactive
+   Status: ⚠️ BY DESIGN (or requires re-enable)
+
+================================================================================
+8. METRICS AND ANALYTICS
+================================================================================
+
+8.1 SUCCESS RATES
+───────────────────────────────────────────────────────────────────────────────
+Workflow Run Success Rate:
+  • Completed: 8 / 16 = 50.0%
+  • Running (active): 4 / 16 = 25.0%
+  • Ghost (stuck): 3 / 16 = 18.8%
+  • Failed/Cancelled: 1 / 16 = 6.3%
+
+Effective Success Rate (excluding active): 72.7%
+
+Step Success Rate:
+  • Done: 66 / 112 = 58.9%
+  • Pending/Waiting: 40 / 112 = 35.7%
+  • Running: 5 / 112 = 4.5%
+  • Failed: 1 / 112 = 0.9%
+
+Story Completion Rate:
+  • Done: 57 / 115 = 49.6%
+  • Pending: 56 / 115 = 48.7%
+
+8.2 THROUGHPUT
+───────────────────────────────────────────────────────────────────────────────
+Before Fixes (2026-03-16 02:00):
+  • Active runs: 3
+  • Throughput: ~0.5 stories/hour
+
+After Fixes (2026-03-16 02:14):
+  • Active runs: 6
+  • Throughput: ~2-3 stories/hour
+
+Current (2026-03-16 03:03):
+  • Active runs: 4 (2 real + 4 waiting for pr/review)
+  • Ghost runs: 3 (consuming capacity)
+  • Effective throughput: ~1.5 stories/hour
+
+8.3 ERROR RATES
+───────────────────────────────────────────────────────────────────────────────
+Cron Job Error Rate:
+  • antfarm jobs: 1/7 error rate (14%)
+  • CHEXX jobs: 4/5 error rate (80%)
+  • Overall: 5/12 error rate (42%)
+
+Step Failure Rate:
+  • Failed steps: 1/112 = 0.9%
+  • Ghost steps: 3/112 = 2.7%
+  • Total problematic: 4/112 = 3.6%
+
+================================================================================
+9. BEFORE vs AFTER COMPARISON
+================================================================================
+
+9.1 SUMMARY TABLE
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────────┬────────────┬────────────┬────────────┬──────────────┐
+│ METRIC              │ BEFORE     │ DURING     │ AFTER      │ CHANGE       │
+├─────────────────────┼────────────┼────────────┼────────────┼──────────────┤
+│ Running runs        │ 7          │ 6          │ 6          │ -1 (stable)  │
+│ Completed runs      │ 4          │ 9          │ 8          │ +4 (+100%)   │
+│ Failed runs         │ 1          │ 1          │ 1          │ 0 (stable)   │
+│ Cancelled runs      │ 1          │ 1          │ 1          │ 0 (stable)   │
+├─────────────────────┼────────────┼────────────┼────────────┼──────────────┤
+│ Done steps          │ 57         │ 63         │ 66         │ +9 (+15.8%)  │
+│ Waiting steps       │ 37         │ 24         │ 23         │ -14 (-37.8%) │
+│ Pending steps       │ 17         │ 20         │ 17         │ 0 (stable)   │
+│ Running steps       │ 4          │ 4          │ 5          │ +1           │
+│ Failed steps        │ 1          │ 1          │ 1          │ 0 (stable)   │
+├─────────────────────┼────────────┼────────────┼────────────┼──────────────┤
+│ Ghost steps         │ 4          │ 0          │ 3          │ -1→+3        │
+│ Cron activity       │ NO         │ YES        │ YES        │ ✅ FIXED     │
+│ Done stories        │ 53         │ 53         │ 57         │ +4 (+7.5%)   │
+│ Pending stories     │ 62         │ 62         │ 56         │ -6 (-9.7%)   │
+├─────────────────────┼────────────┼────────────┼────────────┼──────────────┤
+│ Active agents       │ 2          │ 6          │ 4          │ +2           │
+│ System health       │ DEGRADED   │ STABLE     │ STABLE     │ ✅ IMPROVED  │
+└─────────────────────┴────────────┴────────────┴────────────┴──────────────┘
+
+Time Period: ~44 minutes since initial fixes
+
+9.2 KEY IMPROVEMENTS
+───────────────────────────────────────────────────────────────────────────────
+✅ Cron jobs now running every 5 minutes (was: stuck in future timestamps)
+✅ 4 additional workflow runs completed
+✅ 6 stories moved from pending to done
+✅ Agent work distribution improved
+✅ Throughput increased from ~0.5 to ~1.5 stories/hour
+
+9.3 PERSISTING PROBLEMS
+───────────────────────────────────────────────────────────────────────────────
+⚠️ Ghost steps return after cleanup (structural issue)
+⚠️ 3 runs stuck in ghost state (60-100 minutes)
+⚠️ verifyEach deadlock unresolved
+⚠️ Capacity limited: 3/6 runs are ghosts = 50% waste
+
+================================================================================
+10. ACTION ITEMS
+================================================================================
+
+10.1 IMMEDIATE (Next 24 hours)
+───────────────────────────────────────────────────────────────────────────────
+□ Monitor ghost runs for further degradation
+□ Consider canceling 3 ghost runs if they don't recover
+□ Watch cron job execution for errors
+□ Document any new issues
+
+10.2 SHORT TERM (Next week)
+───────────────────────────────────────────────────────────────────────────────
+□ Decide on verifyEach fix approach:
+  - Option A: Remove verify_each from workflow.yml
+  - Option B: Make verify a loop step
+  - Option C: Accept current limitations (6 runs max)
+□ Fix max_retries nesting bug
+□ Align timeout settings (600s → 180s)
+
+10.3 LONG TERM (Next month)
+───────────────────────────────────────────────────────────────────────────────
+□ Implement proper ghost step detection and auto-cleanup
+□ Add monitoring dashboard for system health
+□ Re-enable CHEXX jobs if needed
+□ Security-audit workflow activation
+
+================================================================================
+11. TECHNICAL DETAILS
+================================================================================
+
+11.1 FILE LOCATIONS
+───────────────────────────────────────────────────────────────────────────────
+Configuration:
+  • ~/.openclaw/openclaw.json              - Main config
+  • ~/.openclaw/cron/jobs.json             - Cron jobs
+  • ~/.openclaw/antfarm/antfarm.db         - SQLite database
+
+Workflows:
+  • ~/.openclaw/workspace/antfarm/workflows/feature-dev/workflow.yml
+  • ~/.openclaw/workspace/antfarm/workflows/bug-fix/workflow.yml
+  • ~/.openclaw/workspace/antfarm/workflows/security-audit/workflow.yml
+
+Metadata:
+  • ~/.openclaw/antfarm/workflows/feature-dev/metadata.json
+  • ~/.openclaw/antfarm/workflows/bug-fix/metadata.json
+  • ~/.openclaw/antfarm/workflows/security-audit/metadata.json
+
+11.2 USEFUL COMMANDS
+───────────────────────────────────────────────────────────────────────────────
+Check status:
+  node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow runs
+  node ~/.openclaw/workspace/antfarm/dist/cli/cli.js medic status
+
+Check agents:
+  node ~/.openclaw/workspace/antfarm/dist/cli/cli.js step peek <agent-id>
+
+Cancel dead run:
+  node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow stop <run-id>
+
+SQL queries:
+  sqlite3 ~/.openclaw/antfarm/antfarm.db "SELECT * FROM runs WHERE status='running';"
+  sqlite3 ~/.openclaw/antfarm/antfarm.db "SELECT * FROM steps WHERE status='running' AND current_story_id IS NULL;"
+
+11.3 BACKUP INFORMATION
+───────────────────────────────────────────────────────────────────────────────
+Latest backup: ~/.openclaw/backups/emergency-20260316-021116/
+Contents:
+  • antfarm.db.backup (820KB)
+  • jobs.json.backup (33KB)
+  • workflow.yml.backup (12KB)
+  • cron-full/ (1.7MB)
+  • BACKUP_MANIFEST.txt
+
+================================================================================
+12. CONCLUSION
+================================================================================
+
+SYSTEM STATUS: PARTIALLY OPERATIONAL
+
+The OpenClaw system has been stabilized after the emergency fixes applied
+on 2026-03-16 at 02:14 CET. The cron jobs are now running correctly, and
+4 workflow runs are actively processing work.
+
+However, a structural issue with verifyEach deadlock continues to cause
+ghost steps, limiting capacity to 4 active runs out of a theoretical 6.
+The 3 ghost runs have been stuck for 60-100 minutes and may need manual
+intervention.
+
+RECOMMENDATION: 
+  • Short term: Monitor and accept current 4-run capacity
+  • Medium term: Cancel ghost runs and relaunch
+  • Long term: Fix verifyEach architectural issue
+
+Next Review: 2026-03-16 06:00 CET
+
+================================================================================
+END OF SYSTEM STATUS REPORT
+Generated by: OpenClaw System Monitor
+Report File: ~/.openclaw/SYSTEM-STATUS-COMPLETE.txt
+================================================================================

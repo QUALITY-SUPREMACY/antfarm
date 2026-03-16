@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "d063e3fc-9633-418d-b08a-92522577548a",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5139280052",
+      "name": "CHEXX: \u041a\u043e\u043d\u0442\u0435\u043d\u0442-\u043f\u043b\u0430\u043d 21:00",
+      "enabled": false,
+      "createdAtMs": 1771518845120,
+      "updatedAtMs": 1772570015864,
+      "schedule": {
+        "expr": "0 21 * * *",
+        "tz": "CET",
+        "kind": "cron"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u0422\u044b \u2014 CHEXXONATOR. \u0421\u043e\u0431\u0435\u0440\u0438 \u043a\u043e\u043d\u0442\u0435\u043d\u0442-\u043f\u043b\u0430\u043d \u043d\u0430 \u0437\u0430\u0432\u0442\u0440\u0430 \u0438\u0437 Google Sheets (ID: 1-UTpvlNUg4roJaQnicdIk5kvlBDNGhv5iVWlOYorgEg). \u041e\u0442\u043f\u0440\u0430\u0432\u044c \u0432 \u0433\u0440\u0443\u043f\u043f\u0443 \u041d\u0415\u0419\u0420\u041e\u0411\u0415\u0417\u0423\u041c\u0418\u0415: \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0430 \u043f\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438, \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 + \u0432\u0440\u0435\u043c\u044f + \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 + \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430 + \u0442\u0435\u043a\u0441\u0442. \u0422\u0435\u0433\u043d\u0438: @Albebe42 @zinaaaaaaaaaaa @antisssocial @Field_Falcon",
+        "model": "MiniMax-M2.5"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5139280052"
+      },
+      "state": {
+        "lastRunAtMs": 1772568461738,
+        "lastStatus": "error",
+        "lastDurationMs": 354820,
+        "consecutiveErrors": 9,
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "29c123f6-b176-4335-a232-cdd4a3e2edcf",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5139280052",
+      "name": "CHEXX: \u0417\u0430\u0434\u0430\u0447\u0438 \u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044f\u043c 21:30",
+      "enabled": false,
+      "createdAtMs": 1771518850954,
+      "updatedAtMs": 1772570026611,
+      "schedule": {
+        "expr": "30 21 * * *",
+        "tz": "CET",
+        "kind": "cron"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u0422\u044b \u2014 CHEXXONATOR. \u0420\u0430\u0437\u0448\u043b\u0438 \u0437\u0430\u0434\u0430\u0447\u0438 \u043d\u0430 \u0437\u0430\u0432\u0442\u0440\u0430 \u043f\u043e \u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044f\u043c \u0432 \u0433\u0440\u0443\u043f\u043f\u0435 \u041d\u0415\u0419\u0420\u041e\u0411\u0415\u0417\u0423\u041c\u0418\u0415. IG \u2192 @Albebe42, X \u2192 @zinaaaaaaaaaaa, TG \u2192 \u0442\u0435\u0433\u043d\u0438 \u0432\u0441\u0435\u0445. \u041f\u0440\u0438\u043c\u0435\u0440 \u0444\u043e\u0440\u043c\u0430\u0442\u0430:\n\n@Albebe42 \u2014 IG \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 (10:00), IG Product (15:00)\n@zinaaaaaaaaaaa \u2014 X \u043f\u043e\u0441\u0442\u044b...",
+        "model": "MiniMax-M2.5"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5139280052"
+      },
+      "state": {
+        "lastRunAtMs": 1772569914756,
+        "lastStatus": "ok",
+        "lastDurationMs": 111855,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "15d8f402-bfcb-4db4-83af-926cb3a1dd70",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5139280052",
+      "name": "CHEXX: \u0414\u0443\u0431\u043b\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 11:00",
+      "enabled": false,
+      "createdAtMs": 1771518855606,
+      "updatedAtMs": 1773532791102,
+      "schedule": {
+        "expr": "0 11 * * *",
+        "tz": "CET",
+        "kind": "cron"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u0422\u044b \u2014 CHEXXONATOR. \u0414\u0443\u0431\u043b\u0438\u0440\u0443\u0439 \u043a\u043e\u043d\u0442\u0435\u043d\u0442-\u043f\u043b\u0430\u043d \u043d\u0430 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0432 \u0433\u0440\u0443\u043f\u043f\u0443 \u041d\u0415\u0419\u0420\u041e\u0411\u0415\u0417\u0423\u041c\u0418\u0415. \u0422\u0435\u0433\u043d\u0438 \u0432\u0441\u0435\u0445: @Albebe42 @zinaaaaaaaaaaa @antisssocial @Field_Falcon",
+        "model": "MiniMax-M2.5"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5139280052"
+      },
+      "state": {
+        "lastRunAtMs": 1773482700461,
+        "lastStatus": "error",
+        "lastDurationMs": 966066,
+        "consecutiveErrors": 10,
+        "lastError": "Error: cron: job execution timed out"
+      }
+    },
+    {
+      "id": "ce634409-96f8-4d8d-9ecc-0a22998d78cd",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5139280052",
+      "name": "\u041d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0435: \u0437\u0430\u0434\u0430\u0447\u0430 \u0434\u043b\u044f idk\u96e8",
+      "enabled": false,
+      "createdAtMs": 1772212369101,
+      "updatedAtMs": 1772244991080,
+      "schedule": {
+        "expr": "0 * * * *",
+        "kind": "cron",
+        "tz": "Europe/Belgrade",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u041e\u0442\u043f\u0440\u0430\u0432\u044c \u0432 \u0433\u0440\u0443\u043f\u043f\u0443 -5139280052 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435: @antisssocial \u0441\u0434\u0435\u043b\u0430\u043b\u0430 \u0437\u0430\u0434\u0430\u0447\u0443?"
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "-5139280052",
+        "channel": "telegram"
+      },
+      "state": {
+        "lastRunAtMs": 1772244961995,
+        "lastStatus": "error",
+        "lastDurationMs": 29085,
+        "consecutiveErrors": 2,
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "30105759-6c1f-4738-9e6b-67169ed127b5",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5139280052",
+      "name": "\u041d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0435: \u0437\u0430\u0434\u0430\u0447\u0430 \u0434\u043b\u044f idk\u96e8 (\u0443\u0442\u0440\u043e)",
+      "enabled": false,
+      "createdAtMs": 1772244997755,
+      "updatedAtMs": 1772570021541,
+      "schedule": {
+        "expr": "0 9 * * *",
+        "kind": "cron",
+        "tz": "Europe/Belgrade"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u041e\u0442\u043f\u0440\u0430\u0432\u044c \u0432 \u0433\u0440\u0443\u043f\u043f\u0443 -5139280052 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435: @antisssocial \u0441\u0434\u0435\u043b\u0430\u043b\u0430 \u0437\u0430\u0434\u0430\u0447\u0443?"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "mode": "announce",
+        "to": "-5139280052"
+      },
+      "state": {
+        "lastRunAtMs": 1772524980203,
+        "lastStatus": "error",
+        "lastDurationMs": 25948,
+        "consecutiveErrors": 2,
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "8f508dbd-e560-4194-978b-697f7423a46f",
+      "agentId": "antfarm-medic",
+      "sessionKey": "agent:main:main",
+      "name": "antfarm/medic",
+      "enabled": true,
+      "createdAtMs": 1773532371917,
+      "updatedAtMs": 1773631420337,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\ud83d\udea8\ud83d\udea8\ud83d\udea8 CRITICAL EXECUTION PROTOCOL \u2014 READ ENTIRE MESSAGE BEFORE ACTING \ud83d\udea8\ud83d\udea8\ud83d\udea8\n\nYOUR SESSION IS NOT COMPLETE UNTIL YOU EXECUTE STEP COMPLETE VIA EXEC TOOL.\nFAILURE TO DO SO WILL CAUSE WORKFLOW TO HANG AND REQUIRE MANUAL INTERVENTION.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nSTEP 1 \u2014 CHECK FOR WORK:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"antfarm-medic\"\n```\n\u2022 If response contains \"NO_WORK\" \u2192 Reply HEARTBEAT_OK and STOP immediately\n\u2022 If response contains \"HAS_WORK\" \u2192 Proceed to Step 2\n\nSTEP 2 \u2014 CLAIM THE STEP:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"antfarm-medic\"\n```\nParse JSON response to extract: stepId, runId, input\n\nSTEP 3 \u2014 EXECUTE THE WORK:\nComplete the task described in the input field.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udea8\ud83d\udea8\ud83d\udea8 STEP 4 \u2014 MANDATORY: EXECUTE STEP COMPLETE VIA EXEC TOOL \ud83d\udea8\ud83d\udea8\ud83d\udea8\n\nTHIS IS WHERE MOST AGENTS FAIL. YOU MUST USE THE EXEC TOOL.\n\n\u274c WRONG \u2014 Never do this:\n   Just outputting text: \"node ... step complete ...\"\n   \u2192 This will NOT complete the step\n   \u2192 Workflow will hang forever\n   \u2192 Story will be abandoned after 60+ minutes\n\n\u2705 CORRECT \u2014 You MUST do this:\n\n   EXECUTE this exact sequence via EXEC tool:\n\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIMPORTANT: The pipe (|) is required. The step complete command reads from stdin.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nSTEP 5 \u2014 IF WORK FAILED:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"Detailed failure reason\"\n```\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\u26a0\ufe0f COMMON FAILURE MODES TO AVOID:\n\n1. \"I completed the task\" in text \u2192 NOT sufficient\n   \u2192 Must EXECUTE step complete command\n\n2. Outputting the command without executing \u2192 NOT sufficient  \n   \u2192 Must use EXEC tool to run the command\n\n3. Forgetting to include STATUS: done in output \u2192 Step fails validation\n   \u2192 Always include STATUS: done\n\n4. Using wrong stepId \u2192 Command fails silently\n   \u2192 Use exact stepId from claim response\n\n\u26a0\ufe0f REQUIRED OUTPUT KEYS (must be present):\n- STATUS: done\n- Plus any keys required by your specific agent role\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nEXAMPLE COMPLETE SESSION:\n\n1. Claim step \u2192 Get: {\"stepId\": \"abc-123\", \"runId\": \"xyz-789\", \"input\": \"...\"}\n\n2. Do the work...\n\n3. Write output file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   BUILD_CMD: npm run build\n   TEST_CMD: npm test\n   ANTFARM_EOF\n\n4. EXECUTE step complete:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"abc-123\"\n\n5. Verify: Check that response shows success\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udeeb PRE-FLIGHT CHECKLIST \u2014 Verify BEFORE calling step complete:\n\n\u2610 I used EXEC tool to run the command (not just output as text)\n\u2610 STATUS: done is included in my output file\n\u2610 All required output keys for my agent role are present\n\u2610 stepId is from claim response (exact value, not hardcoded)\n\u2610 Output file is written BEFORE piping to step complete\n\u2610 I actually did the work described in the input\n\nIf any checkbox is not checked \u2192 STOP and fix before proceeding.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nFINAL REMINDER: YOUR SESSION ONLY COUNTS AS COMPLETE AFTER STEP 4 IS EXECUTED.\n",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS",
+        "original_message_backup": "Step 1 \u2014 Quick check for pending work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"antfarm-medic\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop. Do NOT run st...",
+        "original_message_backup_v2": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"antfarm-medic\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"antfarm-medic\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}\n"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "to": "5618242082",
+        "mode": "announce",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1773631715632,
+        "lastRunAtMs": 1773631415632,
+        "lastStatus": "ok",
+        "lastDurationMs": 4705,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      },
+      "deleteAfterRun": false
+    },
+    {
+      "id": "b4968a2e-2768-490c-9c43-331dd838d284",
+      "agentId": "feature-dev_planner",
+      "name": "antfarm/feature-dev/planner",
+      "enabled": true,
+      "createdAtMs": 1773594775446,
+      "updatedAtMs": 1773631388218,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 120000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Step 1 \u2014 Quick check for pending work (lightweight, no side effects):\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_planner\"\n```\nIf output is \"NO_WORK\", reply HEARTBEAT_OK and stop immediately. Do NOT run step claim.\n\nStep 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_planner\"\n```\nIf output is \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nIf JSON is returned, parse it to extract stepId, runId, and input fields.\nThen call sessions_spawn with these parameters:\n- agentId: \"feature-dev_planner\"\n- model: \"9router/COMBOANUS\"\n- task: The full work prompt below, followed by \"\\n\\nCLAIMED STEP JSON:\\n\" and the exact JSON output from step claim.\n\nFull work prompt to include in the spawned task:\n---START WORK PROMPT---\nYou are an Antfarm workflow agent. Execute the pending work below.\n\n\u26a0\ufe0f CRITICAL: You MUST call \"step complete\" or \"step fail\" before ending your session. If you don't, the workflow will be stuck forever. This is non-negotiable.\n\nThe claimed step JSON is provided below. It contains: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}\nSave the stepId \u2014 you'll need it to report completion.\nThe \"input\" field contains your FULLY RESOLVED task instructions. Read it carefully and DO the work.\n\nDo the work described in the input. Format your output with KEY: value lines as specified.\n\nMANDATORY: Report completion (do this IMMEDIATELY after finishing the work):\n```\ncat <<'ANTFARM_EOF' > /tmp/antfarm-step-output.txt\nSTATUS: done\nCHANGES: what you did\nTESTS: what tests you ran\nANTFARM_EOF\ncat /tmp/antfarm-step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId>\"\n```\n\nIf the work FAILED:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"description of what went wrong\"\n```\n\nRULES:\n1. NEVER end your session without calling step complete or step fail\n2. Write output to a file first, then pipe via stdin (shell escaping breaks direct args)\n3. If you're unsure whether to complete or fail, call step fail with an explanation\n\nThe workflow cannot advance until you report. Your session ending without reporting = broken pipeline.\n---END WORK PROMPT---\n\nReply with a short summary of what you spawned.",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1773631504010,
+        "lastRunAtMs": 1773631384010,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 4208,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "a255e76f-9797-47c8-b32a-5002bb70c885",
+      "agentId": "feature-dev_setup",
+      "name": "antfarm/feature-dev/setup",
+      "enabled": true,
+      "createdAtMs": 1773594812795,
+      "updatedAtMs": 1773631150251,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_setup\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_setup\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}\n",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "to": "5618242082",
+        "mode": "announce",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1773631446251,
+        "lastRunAtMs": 1773631146251,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 4000,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      },
+      "deleteAfterRun": false
+    },
+    {
+      "id": "8cc4b518-f09e-44ce-b907-484c9724c976",
+      "agentId": "feature-dev_developer",
+      "name": "antfarm/feature-dev/developer",
+      "enabled": true,
+      "createdAtMs": 1773594812795,
+      "updatedAtMs": 1773631260890,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_developer\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_developer\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}\n",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "5618242082",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1773631452245,
+        "lastRunAtMs": 1773631152245,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 108645,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      },
+      "deleteAfterRun": false
+    },
+    {
+      "id": "6807bb84-a956-442f-b966-51c05dbb5145",
+      "agentId": "feature-dev_verifier",
+      "name": "antfarm/feature-dev/verifier",
+      "enabled": true,
+      "createdAtMs": 1773594835251,
+      "updatedAtMs": 1773631345648,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_verifier\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_verifier\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "to": "5618242082",
+        "mode": "announce",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1773631639411,
+        "lastRunAtMs": 1773631339411,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 6237,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      },
+      "deleteAfterRun": false
+    },
+    {
+      "id": "da59b853-8bf2-4386-9eee-b165f561d30b",
+      "agentId": "feature-dev_tester",
+      "name": "antfarm/feature-dev/tester",
+      "enabled": true,
+      "createdAtMs": 1773594835251,
+      "updatedAtMs": 1773631356044,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_tester\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_tester\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "to": "5618242082",
+        "mode": "announce",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1773631645700,
+        "lastRunAtMs": 1773631345700,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 10344,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      },
+      "deleteAfterRun": false
+    },
+    {
+      "id": "f1de72f4-0593-4d18-8498-9b74f5c1411e",
+      "agentId": "feature-dev_reviewer",
+      "name": "antfarm/feature-dev/reviewer",
+      "enabled": true,
+      "createdAtMs": 1773594835251,
+      "updatedAtMs": 1773631374750,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1773626183428
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f CRITICAL: YOU MUST EXECUTE step complete BEFORE ENDING \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYour session will NOT be considered complete until you EXECUTE the step complete command.\n\nSTEP 1 \u2014 Check for work:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step peek \"feature-dev_reviewer\"\n```\nIf \"NO_WORK\", reply HEARTBEAT_OK and stop.\n\nSTEP 2 \u2014 If \"HAS_WORK\", claim the step:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step claim \"feature-dev_reviewer\"\n```\nParse the JSON response to get stepId, runId, and input.\n\nSTEP 3 \u2014 Do the work described in the input field.\n\n\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f STEP 4 \u2014 CRITICAL: EXECUTE step complete VIA EXEC TOOL \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\n\nYou MUST use the EXEC tool to run this command. DO NOT just output it as text.\n\nCorrect way:\n1. Write your output to file:\n   cat << 'ANTFARM_EOF' > /tmp/step-output.txt\n   STATUS: done\n   YOUR_KEY: your value\n   ANTFARM_EOF\n\n2. EXECUTE via exec tool:\n   cat /tmp/step-output.txt | node /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step complete \"<stepId_from_step_2>\"\n\nIF YOU OUTPUT THE COMMAND AS TEXT INSTEAD OF EXECUTING IT, THE WORKFLOW WILL BE STUCK FOREVER.\n\nSTEP 5 \u2014 If work failed:\n```\nnode /Users/maksimdementev/.openclaw/workspace/antfarm/dist/cli/cli.js step fail \"<stepId>\" \"reason\"\n```\n\nCLAIMED STEP JSON will contain: {\"stepId\": \"...\", \"runId\": \"...\", \"input\": \"...\"}",
+        "timeoutSeconds": 180,
+        "thinking": "high",
+        "model": "9router/COMBOANUS"
+      },
+      "delivery": {
+        "channel": "telegram",
+        "to": "5618242082",
+        "mode": "announce",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1773631658145,
+        "lastRunAtMs": 1773631358145,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 16605,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      },
+      "deleteAfterRun": false
+    }
+  ]
+}

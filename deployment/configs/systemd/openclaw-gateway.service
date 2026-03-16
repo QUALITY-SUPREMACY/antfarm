@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenClaw Gateway
+Documentation=https://docs.openclaw.ai
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/pnpm/openclaw gateway --port 18789
+Restart=always
+RestartSec=5
+
+# Environment
+Environment="HOME=%h"
+Environment="PATH=/usr/local/bin:/usr/bin:/bin:%h/.local/bin:%h/.local/share/pnpm"
+Environment="OPENCLAW_STATE_DIR=%h/.openclaw"
+Environment="OPENCLAW_CONFIG_PATH=%h/.openclaw/openclaw.json"
+
+# Logging
+StandardOutput=append:%h/.openclaw/logs/gateway.log
+StandardError=append:%h/.openclaw/logs/gateway.err.log
+
+# Security
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.openclaw
+
+[Install]
+WantedBy=default.target
