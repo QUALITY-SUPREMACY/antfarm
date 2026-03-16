@@ -11,6 +11,7 @@
 ## Table of Contents
 
 - [What is Antfarm?](#what-is-antfarm)
+- [Quick Deploy](#quick-deploy)
 - [Key Features](#key-features)
 - [Quick Links](#quick-links)
 - [Key Differences from Upstream](#key-differences-from-upstream)
@@ -49,6 +50,34 @@ Antfarm revolutionizes how AI agents work together by introducing:
 
 ---
 
+## Quick Deploy
+
+### Fresh Install
+```bash
+curl -fsSL https://raw.githubusercontent.com/QUALITY-SUPREMACY/antfarm-docs/main/deployment/install.sh | bash
+```
+
+### From Snapshot (with pre-configured workflows)
+```bash
+# Download and extract snapshot
+curl -fsSL -o snapshot.tar.gz https://github.com/QUALITY-SUPREMACY/antfarm-docs/releases/download/v1.0.0/snapshot.tar.gz
+tar xzf snapshot.tar.gz
+cd deployment && ./install-local.sh
+```
+
+### Prerequisites
+- Node.js >= 22
+- pnpm or npm
+- macOS (launchd) or Linux (systemd)
+
+### Post-Install
+1. Edit `~/.openclaw/.env` with your API keys
+2. Edit `~/.openclaw/openclaw.json` with your settings  
+3. Run `openclaw onboard`
+4. Start with `openclaw start`
+
+---
+
 ## Quick Links
 
 Jump directly to the documentation you need:
@@ -62,6 +91,7 @@ Jump directly to the documentation you need:
 | **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)** | Problem Solving Guide | Common issues, error resolution, debugging techniques, and diagnostics |
 | **[MODIFICATIONS.md](./MODIFICATIONS.md)** | Our Custom Changes | Documented modifications made to the upstream OpenClaw codebase |
 | **[ROADMAP.md](./ROADMAP.md)** | Future Plans & Roadmap | Upcoming features, known issues backlog, and improvement opportunities |
+| **[deployment/](./deployment/)** | Deployment Scripts | Quick install and snapshot-based deployment automation |
 
 ---
 
