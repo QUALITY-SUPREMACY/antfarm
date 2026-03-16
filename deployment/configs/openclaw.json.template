@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.14",
+    "lastTouchedAt": ""
+  },
+  "wizard": {
+    "lastRunAt": "",
+    "lastRunVersion": "",
+    "lastRunCommand": "",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {}
+  },
+  "models": {
+    "providers": {
+      "openai": {
+        "apiKey": "${OPENAI_API_KEY}",
+        "api": "openai-chat",
+        "models": [
+          {
+            "id": "gpt-4o",
+            "name": "GPT-4o",
+            "reasoning": true,
+            "input": ["text", "image", "audio"],
+            "cost": {
+              "input": 2.5,
+              "output": 10,
+              "cacheRead": 1.25,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "gpt-4o-mini",
+            "name": "GPT-4o Mini",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0.15,
+              "output": 0.6,
+              "cacheRead": 0.075,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16384
+          }
+        ]
+      },
+      "anthropic": {
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "claude-3-5-sonnet-20241022",
+            "name": "Claude 3.5 Sonnet",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 3,
+              "output": 15,
+              "cacheRead": 0.3,
+              "cacheWrite": 3.75
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openai/gpt-4o"
+      },
+      "models": {
+        "openai/gpt-4o": {
+          "alias": "gpt4o"
+        }
+      },
+      "workspace": "{{HOME}}/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "thinkingDefault": "high",
+      "subagents": {
+        "maxSpawnDepth": 5,
+        "maxChildrenPerAgent": 20,
+        "maxConcurrent": 100,
+        "runTimeoutSeconds": 3600,
+        "archiveAfterMinutes": 60,
+        "model": "openai/gpt-4o",
+        "thinking": "high"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Main",
+        "workspace": "{{HOME}}/.openclaw/workspace",
+        "subagents": {
+          "allowAgents": ["*"]
+        }
+      },
+      {
+        "id": "antfarm-medic",
+        "name": "Antfarm Medic",
+        "model": "openai/gpt-4o",
+        "subagents": {
+          "allowAgents": ["*"]
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "port": 18789,
+    "host": "127.0.0.1",
+    "auth": {
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "channels": {
+      "telegram": {
+        "enabled": false,
+        "token": "${TELEGRAM_BOT_TOKEN}"
+      },
+      "discord": {
+        "enabled": false,
+        "token": "${DISCORD_BOT_TOKEN}"
+      },
+      "slack": {
+        "enabled": false,
+        "botToken": "${SLACK_BOT_TOKEN}",
+        "appToken": "${SLACK_APP_TOKEN}"
+      }
+    }
+  },
+  "canvas": {
+    "enabled": true,
+    "port": 0
+  },
+  "skills": {
+    "enabled": []
+  },
+  "env": {
+    "OPENCLAW_STATE_DIR": "{{HOME}}/.openclaw",
+    "OPENCLAW_CONFIG_PATH": "{{HOME}}/.openclaw/openclaw.json"
+  }
+}

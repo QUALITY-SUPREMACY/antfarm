@@ -1,0 +1,37 @@
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backups (keep in BACKUPS/ but not in git)
+*.bak
+*.backup
+
+# Large files (use GitHub Releases instead)
+*.tar.gz
+*.zip
+*.7z
+
+# Secrets
+.env
+openclaw.json
+auth-profiles.json
+identity/*.json
+agents/*/sessions/
+agents/*/agent/auth-profiles.json
+credentials/
+
+# Runtime
+*.pid
+*.sock
+
+# Temporary
+tmp/
+temp/
+.cache/

@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenClaw Session Cleanup
+Documentation=https://docs.openclaw.ai
+
+[Service]
+Type=oneshot
+ExecStart=%h/.openclaw/session-cleanup.sh
+StandardOutput=append:%h/.openclaw/session-cleanup.log
+StandardError=append:%h/.openclaw/session-cleanup.err

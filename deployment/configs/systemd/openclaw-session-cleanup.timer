@@ -1,0 +1,11 @@
+[Unit]
+Description=Run OpenClaw Session Cleanup Hourly
+Documentation=https://docs.openclaw.ai
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

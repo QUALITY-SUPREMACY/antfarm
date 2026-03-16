@@ -1,0 +1,971 @@
+{"ts":"2026-03-15T01:02:25.986Z","event":"run.started","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev"}
+{"ts":"2026-03-15T01:05:19.955Z","event":"step.running","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T01:07:32.301Z","event":"step.done","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T01:07:32.303Z","event":"pipeline.advanced","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T01:07:32.303Z","event":"step.pending","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T01:07:58.225Z","event":"step.done","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T01:07:58.227Z","event":"pipeline.advanced","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T01:07:58.227Z","event":"step.pending","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T01:11:11.246Z","event":"step.running","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T01:11:11.248Z","event":"step.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T01:11:11.248Z","event":"run.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T01:20:15.358Z","event":"run.started","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev"}
+{"ts":"2026-03-15T02:04:45.887Z","event":"step.running","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T02:40:39.282Z","event":"step.timeout","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T02:45:14.901Z","event":"step.running","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:20:16.438Z","event":"step.timeout","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T03:21:57.524Z","event":"step.running","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:22:54.492Z","event":"step.done","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T03:22:54.495Z","event":"pipeline.advanced","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:22:54.495Z","event":"step.pending","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:24:33.259Z","event":"step.running","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T03:24:33.262Z","event":"step.failed","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","stepId":"setup","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T03:24:33.262Z","event":"run.failed","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T03:25:10.903Z","event":"run.failed","runId":"4477d696-0334-4776-9d48-db5271500fca","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T03:25:41.710Z","event":"run.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:25:45.379Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:25:58.165Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T03:25:58.165Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:25:58.165Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:27:51.803Z","event":"run.started","runId":"968b0d55-dbf6-4adb-b64b-d81f531037f9","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:28:18.851Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T03:35:32.085Z","event":"step.running","runId":"968b0d55-dbf6-4adb-b64b-d81f531037f9","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:39:57.203Z","event":"run.started","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:40:07.652Z","event":"run.started","runId":"88352277-27b0-48c8-a20a-5fc488200461","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:40:17.063Z","event":"run.started","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:40:28.558Z","event":"run.started","runId":"eeac250e-01db-4de2-b1d6-07bb20d59a80","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:40:31.619Z","event":"step.running","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:40:40.153Z","event":"run.started","runId":"94750537-6d58-4c3e-aa90-a37d1a16a2f4","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:40:51.672Z","event":"run.started","runId":"1e9c73c6-8884-4842-a22c-2581eabaf924","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:41:06.772Z","event":"step.done","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T03:41:06.774Z","event":"pipeline.advanced","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:41:06.774Z","event":"step.pending","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T03:41:09.621Z","event":"step.done","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T03:41:09.625Z","event":"pipeline.advanced","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T03:41:09.625Z","event":"step.pending","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T03:41:17.281Z","event":"step.failed","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"420e6f00-6dba-4bb1-8b35-f5f121d44e53","detail":"Failed to spawn subagent - model not allowed by configuration"}
+{"ts":"2026-03-15T03:41:17.283Z","event":"run.failed","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","detail":"Step retries exhausted"}
+{"ts":"2026-03-15T03:42:08.489Z","event":"run.started","runId":"b9ef1979-ccfe-40f8-be81-7507721270e5","workflowId":"feature-dev"}
+{"ts":"2026-03-15T03:45:15.910Z","event":"step.running","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:46:11.601Z","event":"step.running","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:47:08.714Z","event":"step.running","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:48:13.076Z","event":"step.failed","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"420e6f00-6dba-4bb1-8b35-f5f121d44e53","detail":"Failed to spawn subagent: configured model cannot spawn subagents (9router/minimax prefix issue)"}
+{"ts":"2026-03-15T03:48:13.078Z","event":"run.failed","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","detail":"Step retries exhausted"}
+{"ts":"2026-03-15T03:48:31.552Z","event":"step.running","runId":"88352277-27b0-48c8-a20a-5fc488200461","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:49:36.256Z","event":"step.running","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:50:30.800Z","event":"step.running","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:51:06.834Z","event":"step.failed","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev","stepId":"5fadfd9c-23ab-4abf-8b84-3cc9c4cd3cd3","detail":"Subagent spawn failed: model not available"}
+{"ts":"2026-03-15T03:51:06.836Z","event":"run.failed","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev","detail":"Step retries exhausted"}
+{"ts":"2026-03-15T03:51:20.086Z","event":"step.running","runId":"eeac250e-01db-4de2-b1d6-07bb20d59a80","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:52:14.120Z","event":"run.started","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:52:23.760Z","event":"step.running","runId":"94750537-6d58-4c3e-aa90-a37d1a16a2f4","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:52:24.889Z","event":"run.started","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:52:35.566Z","event":"run.started","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:52:46.733Z","event":"run.started","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:52:57.238Z","event":"run.started","runId":"d0b80806-39d0-415f-9bfb-191b3c1c8504","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:53:08.114Z","event":"run.started","runId":"99d176f4-8d37-4a2e-b0c1-a2193b458749","workflowId":"security-audit"}
+{"ts":"2026-03-15T03:53:34.549Z","event":"run.started","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix"}
+{"ts":"2026-03-15T03:53:45.603Z","event":"run.started","runId":"f5cab03f-176f-4493-b41a-f03839e63153","workflowId":"bug-fix"}
+{"ts":"2026-03-15T03:53:56.825Z","event":"run.started","runId":"af52eb23-9853-4efa-b789-35bae21b40d3","workflowId":"bug-fix"}
+{"ts":"2026-03-15T03:54:07.345Z","event":"run.started","runId":"2c8d3b83-8f01-4a7c-9e85-6fb652173400","workflowId":"bug-fix"}
+{"ts":"2026-03-15T03:54:17.501Z","event":"run.started","runId":"3dbe78fe-9f11-42b9-b19c-e2ddb71691e7","workflowId":"bug-fix"}
+{"ts":"2026-03-15T03:54:29.166Z","event":"step.running","runId":"1e9c73c6-8884-4842-a22c-2581eabaf924","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:56:32.852Z","event":"step.running","runId":"1e9c73c6-8884-4842-a22c-2581eabaf924","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:57:07.084Z","event":"step.running","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T03:57:17.468Z","event":"step.running","runId":"b9ef1979-ccfe-40f8-be81-7507721270e5","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T03:58:36.955Z","event":"step.running","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:00:41.162Z","event":"step.running","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:00:41.165Z","event":"step.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T04:00:41.165Z","event":"run.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T04:02:59.094Z","event":"step.running","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:03:51.707Z","event":"step.timeout","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T04:03:51.709Z","event":"step.running","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:03:51.709Z","event":"step.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T04:03:51.710Z","event":"run.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T04:04:02.437Z","event":"step.running","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:06:28.450Z","event":"step.running","runId":"f5cab03f-176f-4493-b41a-f03839e63153","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:06:30.983Z","event":"run.failed","runId":"968b0d55-dbf6-4adb-b64b-d81f531037f9","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:31.225Z","event":"run.failed","runId":"b9ef1979-ccfe-40f8-be81-7507721270e5","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:31.503Z","event":"run.failed","runId":"1e9c73c6-8884-4842-a22c-2581eabaf924","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:31.784Z","event":"run.failed","runId":"94750537-6d58-4c3e-aa90-a37d1a16a2f4","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:32.027Z","event":"run.failed","runId":"eeac250e-01db-4de2-b1d6-07bb20d59a80","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:32.267Z","event":"run.failed","runId":"7927869d-907d-43de-94e5-4b3bea50ac88","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:32.534Z","event":"run.failed","runId":"88352277-27b0-48c8-a20a-5fc488200461","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:32.827Z","event":"run.failed","runId":"2cc3de14-322e-472b-aced-769595a69385","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:06:53.113Z","event":"run.started","runId":"4da8e2e8-7c71-48ce-8076-a51a7a1ebb5e","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:07:06.184Z","event":"run.started","runId":"ac14ae3b-3f15-4ae6-af2a-6639da7a4a5e","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:07:08.731Z","event":"run.started","runId":"383de274-6d31-4316-a13c-7e0d47bc5d24","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:07:26.588Z","event":"step.running","runId":"4da8e2e8-7c71-48ce-8076-a51a7a1ebb5e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:07:55.865Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:08:50.711Z","event":"step.running","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:10:11.932Z","event":"step.running","runId":"ac14ae3b-3f15-4ae6-af2a-6639da7a4a5e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:11:34.531Z","event":"step.running","runId":"f5cab03f-176f-4493-b41a-f03839e63153","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:12:18.855Z","event":"step.running","runId":"ac14ae3b-3f15-4ae6-af2a-6639da7a4a5e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:12:57.667Z","event":"step.running","runId":"383de274-6d31-4316-a13c-7e0d47bc5d24","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:14:41.225Z","event":"run.failed","runId":"4da8e2e8-7c71-48ce-8076-a51a7a1ebb5e","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:14:41.326Z","event":"run.failed","runId":"ac14ae3b-3f15-4ae6-af2a-6639da7a4a5e","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:14:41.427Z","event":"run.failed","runId":"383de274-6d31-4316-a13c-7e0d47bc5d24","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:16:13.743Z","event":"step.running","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:16:20.508Z","event":"run.started","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:17:00.950Z","event":"step.running","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:17:51.505Z","event":"step.running","runId":"af52eb23-9853-4efa-b789-35bae21b40d3","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:17:55.477Z","event":"step.running","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:18:01.810Z","event":"step.done","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T04:18:01.811Z","event":"pipeline.advanced","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T04:18:01.811Z","event":"step.pending","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T04:18:24.220Z","event":"step.running","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:19:01.843Z","event":"run.failed","runId":"92861004-de72-4beb-aa57-1f138d5a1fba","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:19:05.618Z","event":"run.started","runId":"b3aea463-54ab-4dbe-befa-d547005fb7c1","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:19:32.584Z","event":"step.running","runId":"b3aea463-54ab-4dbe-befa-d547005fb7c1","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:20:53.496Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:25:18.202Z","event":"run.failed","runId":"b3aea463-54ab-4dbe-befa-d547005fb7c1","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:25:26.446Z","event":"run.started","runId":"87f4ee09-622f-47bb-a844-152847c417c7","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:26:30.279Z","event":"step.running","runId":"87f4ee09-622f-47bb-a844-152847c417c7","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:29:21.130Z","event":"run.failed","runId":"87f4ee09-622f-47bb-a844-152847c417c7","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:29:23.342Z","event":"run.started","runId":"5977371a-b892-4508-9dbd-5891fd5da888","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:32:04.601Z","event":"step.running","runId":"5977371a-b892-4508-9dbd-5891fd5da888","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:33:36.682Z","event":"step.timeout","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T04:34:43.017Z","event":"step.running","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:35:53.669Z","event":"step.running","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:38:01.237Z","event":"step.running","runId":"af52eb23-9853-4efa-b789-35bae21b40d3","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T04:39:12.479Z","event":"step.timeout","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T04:42:07.026Z","event":"step.running","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:43:58.331Z","event":"step.timeout","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T04:46:13.942Z","event":"step.running","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:46:18.800Z","event":"run.failed","runId":"5977371a-b892-4508-9dbd-5891fd5da888","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:46:18.903Z","event":"run.failed","runId":"3dbe78fe-9f11-42b9-b19c-e2ddb71691e7","workflowId":"bug-fix","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:46:19.021Z","event":"run.failed","runId":"2c8d3b83-8f01-4a7c-9e85-6fb652173400","workflowId":"bug-fix","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:46:19.150Z","event":"run.failed","runId":"af52eb23-9853-4efa-b789-35bae21b40d3","workflowId":"bug-fix","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:46:19.284Z","event":"run.failed","runId":"f5cab03f-176f-4493-b41a-f03839e63153","workflowId":"bug-fix","detail":"Cancelled by user"}
+{"ts":"2026-03-15T04:46:37.411Z","event":"run.started","runId":"1f98671b-6d04-4a6f-b8f5-18102a1ccfea","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:48:25.408Z","event":"step.running","runId":"1f98671b-6d04-4a6f-b8f5-18102a1ccfea","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:51:55.719Z","event":"step.timeout","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T04:51:55.720Z","event":"step.running","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:52:09.097Z","event":"run.started","runId":"474fc433-6988-40e9-9805-e2d2460629c1","workflowId":"feature-dev"}
+{"ts":"2026-03-15T04:54:24.400Z","event":"step.running","runId":"474fc433-6988-40e9-9805-e2d2460629c1","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T04:54:50.928Z","event":"step.running","runId":"d0b80806-39d0-415f-9bfb-191b3c1c8504","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T04:56:06.372Z","event":"step.timeout","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T04:56:50.605Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T04:58:24.848Z","event":"step.running","runId":"99d176f4-8d37-4a2e-b0c1-a2193b458749","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:09:43.652Z","event":"step.timeout","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T05:10:57.933Z","event":"step.timeout","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T05:12:01.511Z","event":"run.started","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev"}
+{"ts":"2026-03-15T05:12:42.670Z","event":"step.running","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:13:30.554Z","event":"step.running","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T05:14:48.640Z","event":"step.running","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:16:16.622Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:16:16.623Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:16:16.624Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:16:25.757Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:16:25.758Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:16:25.758Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:16:29.130Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:16:29.131Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:16:29.131Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:16:36.397Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:16:36.399Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:16:36.399Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:16:53.130Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:16:53.139Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:16:53.139Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:17:05.805Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:17:05.806Z","event":"pipeline.advanced","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T05:17:05.807Z","event":"step.pending","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T05:17:13.245Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:17:30.687Z","event":"step.done","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:17:48.008Z","event":"step.timeout","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T05:17:48.033Z","event":"step.running","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T05:18:31.736Z","event":"step.running","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:21:27.073Z","event":"step.timeout","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T05:22:28.675Z","event":"step.running","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T05:23:50.032Z","event":"step.timeout","runId":"1f98671b-6d04-4a6f-b8f5-18102a1ccfea","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T05:24:30.505Z","event":"step.running","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:28:07.799Z","event":"step.timeout","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T05:29:26.354Z","event":"step.timeout","runId":"474fc433-6988-40e9-9805-e2d2460629c1","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T05:29:53.622Z","event":"step.timeout","runId":"d0b80806-39d0-415f-9bfb-191b3c1c8504","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T05:31:42.251Z","event":"step.running","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:33:38.453Z","event":"step.timeout","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T05:33:38.463Z","event":"step.timeout","runId":"99d176f4-8d37-4a2e-b0c1-a2193b458749","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T05:35:27.047Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T05:37:55.841Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:37:55.850Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:37:55.850Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:38:01.842Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:38:01.844Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:38:01.844Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:38:07.350Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:38:07.353Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:38:07.353Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:39:18.579Z","event":"step.running","runId":"1f98671b-6d04-4a6f-b8f5-18102a1ccfea","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:40:06.124Z","event":"run.started","runId":"815ab6eb-363e-4466-9463-65e422815623","workflowId":"feature-dev"}
+{"ts":"2026-03-15T05:41:27.102Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T05:41:27.103Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-1","storyTitle":"Remove Node.js configuration files"}
+{"ts":"2026-03-15T05:43:55.522Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-1","storyTitle":"Remove Node.js configuration files"}
+{"ts":"2026-03-15T05:43:59.932Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:43:59.933Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:43:59.933Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:44:19.037Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T05:46:15.795Z","event":"run.started","runId":"db781365-2dc2-4105-8d8d-556276835d01","workflowId":"feature-dev"}
+{"ts":"2026-03-15T05:46:58.459Z","event":"step.running","runId":"474fc433-6988-40e9-9805-e2d2460629c1","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:47:43.400Z","event":"step.timeout","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T05:48:36.526Z","event":"step.timeout","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T05:49:12.684Z","event":"step.running","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","agentId":"security-audit_scanner"}
+{"ts":"2026-03-15T05:49:27.874Z","event":"step.running","runId":"815ab6eb-363e-4466-9463-65e422815623","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:49:40.033Z","event":"run.failed","runId":"815ab6eb-363e-4466-9463-65e422815623","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T05:49:40.145Z","event":"run.failed","runId":"f2d18a99-5855-4f66-904f-81a66b31f820","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T05:49:40.260Z","event":"step.running","runId":"db781365-2dc2-4105-8d8d-556276835d01","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:51:39.641Z","event":"run.failed","runId":"474fc433-6988-40e9-9805-e2d2460629c1","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T05:51:44.544Z","event":"run.failed","runId":"1f98671b-6d04-4a6f-b8f5-18102a1ccfea","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T05:53:26.421Z","event":"run.started","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev"}
+{"ts":"2026-03-15T05:56:11.365Z","event":"step.timeout","runId":"8e8ac1bf-bdb7-44e6-81d6-ad9fc45fe38c","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T05:56:11.367Z","event":"step.running","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T05:56:52.822Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:56:52.824Z","event":"pipeline.advanced","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:56:52.825Z","event":"step.pending","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T05:56:58.155Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:56:58.156Z","event":"pipeline.advanced","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:56:58.156Z","event":"step.pending","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T05:57:01.385Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:57:01.385Z","event":"pipeline.advanced","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:57:01.386Z","event":"step.pending","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T05:57:09.831Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:57:09.832Z","event":"pipeline.advanced","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:57:09.832Z","event":"step.pending","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T05:57:15.155Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:57:15.156Z","event":"pipeline.advanced","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:57:15.157Z","event":"step.pending","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T05:57:19.216Z","event":"step.running","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T05:57:26.974Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:57:31.903Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:57:57.819Z","event":"step.done","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T05:59:04.199Z","event":"step.running","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","agentId":"bug-fix_triager"}
+{"ts":"2026-03-15T05:59:34.628Z","event":"step.timeout","runId":"6962588b-87ab-4cc7-a579-d0d028953a20","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T06:03:10.663Z","event":"run.started","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:04:01.263Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:05:09.056Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:05:09.057Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:05:09.057Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:05:53.402Z","event":"step.running","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T06:06:49.675Z","event":"step.timeout","runId":"efdfe768-d96d-481f-887b-70a237efe352","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T06:07:48.755Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T06:09:01.136Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:09:01.139Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T06:09:01.139Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T06:09:07.875Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:09:07.878Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T06:09:07.878Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T06:09:11.493Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:09:11.495Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T06:09:11.495Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T06:09:19.040Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:09:19.042Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T06:09:19.042Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T06:09:22.990Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:09:22.991Z","event":"pipeline.advanced","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T06:09:22.991Z","event":"step.pending","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T06:09:49.240Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T06:09:49.242Z","event":"story.started","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create smoke test file with OK content"}
+{"ts":"2026-03-15T06:10:54.195Z","event":"story.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Create smoke test file with OK content"}
+{"ts":"2026-03-15T06:14:24.631Z","event":"run.started","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:14:26.492Z","event":"run.started","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:14:28.288Z","event":"run.started","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:14:28.412Z","event":"step.running","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:14:30.108Z","event":"run.started","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:14:31.839Z","event":"run.started","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:14:57.968Z","event":"run.started","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:00.501Z","event":"run.started","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:02.571Z","event":"run.started","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:05.558Z","event":"run.started","runId":"b62ced71-fd93-4fde-9f65-1b23f23037f8","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:07.877Z","event":"run.started","runId":"f95fae81-b5f5-4021-89d3-3187d4c4ff1b","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:09.732Z","event":"run.started","runId":"abcbc23b-a05f-4dc3-b3f2-8ce609d226f6","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:11.612Z","event":"run.started","runId":"b0e41839-7b09-4f8e-b434-36cb77f6426d","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:39.872Z","event":"run.started","runId":"01ee37b2-67f9-4cd5-a5dc-50749de417de","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:41.623Z","event":"run.started","runId":"80f6f16c-fef0-443a-82b0-c5922aaedf26","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:43.447Z","event":"run.started","runId":"9867a0b2-b75b-43b8-adc5-3ccb8bcd45db","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:45.230Z","event":"run.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:47.035Z","event":"run.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:48.870Z","event":"run.started","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:50.794Z","event":"run.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:15:52.721Z","event":"run.started","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev"}
+{"ts":"2026-03-15T06:16:29.823Z","event":"step.running","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:18:59.735Z","event":"step.running","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:20:00.496Z","event":"step.timeout","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T06:21:21.512Z","event":"step.running","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:23:30.816Z","event":"step.running","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:24:25.561Z","event":"step.timeout","runId":"2d7d5bc2-ebf4-4fef-8b53-eebb85f7eb00","workflowId":"security-audit","stepId":"scan","detail":"Reset to pending (abandon 3/5)"}
+{"ts":"2026-03-15T06:25:29.148Z","event":"step.running","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:25:30.629Z","event":"step.running","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:26:43.133Z","event":"step.done","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:26:43.134Z","event":"pipeline.advanced","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:26:43.134Z","event":"step.pending","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:02.500Z","event":"step.running","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:27:25.517Z","event":"step.done","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.518Z","event":"pipeline.advanced","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.518Z","event":"step.pending","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.612Z","event":"step.done","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.613Z","event":"pipeline.advanced","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.613Z","event":"step.pending","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.708Z","event":"step.done","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.708Z","event":"pipeline.advanced","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.709Z","event":"step.pending","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.803Z","event":"step.done","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.804Z","event":"pipeline.advanced","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.804Z","event":"step.pending","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.898Z","event":"step.done","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.899Z","event":"pipeline.advanced","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.899Z","event":"step.pending","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.994Z","event":"step.done","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:25.995Z","event":"pipeline.advanced","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:25.995Z","event":"step.pending","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:26.088Z","event":"step.done","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T06:27:26.089Z","event":"pipeline.advanced","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:27:26.089Z","event":"step.pending","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T06:33:09.296Z","event":"step.running","runId":"b62ced71-fd93-4fde-9f65-1b23f23037f8","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:34:39.792Z","event":"step.timeout","runId":"1ab98061-c4e9-4d0b-a1dd-ad5ac7098b69","workflowId":"bug-fix","stepId":"triage","detail":"Reset to pending (abandon 4/5)"}
+{"ts":"2026-03-15T06:35:21.354Z","event":"step.running","runId":"f95fae81-b5f5-4021-89d3-3187d4c4ff1b","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:36:19.413Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T06:37:13.536Z","event":"step.running","runId":"abcbc23b-a05f-4dc3-b3f2-8ce609d226f6","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:37:55.324Z","event":"step.running","runId":"b0e41839-7b09-4f8e-b434-36cb77f6426d","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:40:11.238Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T06:41:19.689Z","event":"step.timeout","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T06:41:19.728Z","event":"step.running","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T06:43:39.541Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T06:43:58.862Z","event":"step.done","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T06:44:13.749Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T06:45:39.995Z","event":"step.running","runId":"01ee37b2-67f9-4cd5-a5dc-50749de417de","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:47:30.275Z","event":"step.running","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-15T06:47:30.278Z","event":"step.failed","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","stepId":"review","detail":"Step input is not ready: missing required template key(s) pr"}
+{"ts":"2026-03-15T06:47:30.278Z","event":"run.failed","runId":"1a238926-dfce-4056-aa31-a903e5b592dd","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) pr"}
+{"ts":"2026-03-15T06:49:11.843Z","event":"step.running","runId":"80f6f16c-fef0-443a-82b0-c5922aaedf26","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:53:19.408Z","event":"step.running","runId":"9867a0b2-b75b-43b8-adc5-3ccb8bcd45db","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T06:57:56.662Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:04:28.496Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:10:38.098Z","event":"step.timeout","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.100Z","event":"step.timeout","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.100Z","event":"step.timeout","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.101Z","event":"step.timeout","runId":"b62ced71-fd93-4fde-9f65-1b23f23037f8","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:10:38.102Z","event":"step.timeout","runId":"f95fae81-b5f5-4021-89d3-3187d4c4ff1b","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:12:19.163Z","event":"step.timeout","runId":"abcbc23b-a05f-4dc3-b3f2-8ce609d226f6","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:13:19.227Z","event":"step.timeout","runId":"b0e41839-7b09-4f8e-b434-36cb77f6426d","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:14:13.244Z","event":"step.running","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:14:26.272Z","event":"run.failed","runId":"9867a0b2-b75b-43b8-adc5-3ccb8bcd45db","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.364Z","event":"run.failed","runId":"80f6f16c-fef0-443a-82b0-c5922aaedf26","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.455Z","event":"run.failed","runId":"01ee37b2-67f9-4cd5-a5dc-50749de417de","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.547Z","event":"run.failed","runId":"b0e41839-7b09-4f8e-b434-36cb77f6426d","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.639Z","event":"run.failed","runId":"abcbc23b-a05f-4dc3-b3f2-8ce609d226f6","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.730Z","event":"run.failed","runId":"f95fae81-b5f5-4021-89d3-3187d4c4ff1b","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.823Z","event":"run.failed","runId":"b62ced71-fd93-4fde-9f65-1b23f23037f8","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:26.914Z","event":"run.failed","runId":"0101fb03-8fde-494d-9252-5273c25ca8ca","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.005Z","event":"run.failed","runId":"9828585e-9be2-437c-bd57-be7900488259","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.096Z","event":"run.failed","runId":"5f52453d-07b3-4ed3-bb86-3db48b8f930f","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.188Z","event":"run.failed","runId":"c0fa485c-8a8a-4188-aaac-8a3f7d06befe","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.279Z","event":"run.failed","runId":"ab4d4293-765f-4e17-990c-bc016e72630b","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.370Z","event":"run.failed","runId":"b64b2f7b-1c00-4692-b29d-42aeb6061a47","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.461Z","event":"run.failed","runId":"99b7663c-997d-4308-82fb-0dbc6cf0580f","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.552Z","event":"run.failed","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:14:27.644Z","event":"run.failed","runId":"f77b59e8-9887-4c0a-8c63-617cd4014426","workflowId":"feature-dev","detail":"Cancelled by user"}
+{"ts":"2026-03-15T07:15:09.822Z","event":"step.done","runId":"76556647-8198-441f-8d3f-5ab574518f7b","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:16:09.072Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:16:53.973Z","event":"step.done","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:16:53.974Z","event":"pipeline.advanced","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:16:53.974Z","event":"step.pending","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:17:13.136Z","event":"step.done","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:17:13.137Z","event":"pipeline.advanced","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:17:13.137Z","event":"step.pending","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:17:39.460Z","event":"step.done","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:17:39.461Z","event":"pipeline.advanced","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:17:39.462Z","event":"step.pending","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:20:32.222Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T07:21:02.553Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:23:06.417Z","event":"step.done","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:23:06.420Z","event":"pipeline.advanced","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T07:23:06.420Z","event":"step.pending","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T07:23:07.199Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:24:11.099Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:24:11.100Z","event":"story.started","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Cleanup BOT-ROZIGRISH project - remove Node.js remnants and non-Python files"}
+{"ts":"2026-03-15T07:24:11.101Z","event":"step.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:24:11.101Z","event":"run.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:25:15.336Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:25:15.337Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:25:15.337Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:25:27.205Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:25:27.206Z","event":"story.started","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Cleanup BOT-ROZIGRISH project - remove Node.js remnants and non-Python files"}
+{"ts":"2026-03-15T07:25:27.207Z","event":"step.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:25:27.207Z","event":"run.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:25:51.235Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T07:26:45.660Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:26:45.662Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:26:45.662Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:27:10.713Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:27:10.716Z","event":"story.started","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Cleanup BOT-ROZIGRISH project - remove Node.js remnants and non-Python files"}
+{"ts":"2026-03-15T07:28:19.414Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:28:19.419Z","event":"story.started","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create comprehensive README.md for BOT-ROZIGRISH"}
+{"ts":"2026-03-15T07:28:19.420Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:28:19.420Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) build_cmd, test_cmd"}
+{"ts":"2026-03-15T07:29:05.163Z","event":"story.done","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Cleanup BOT-ROZIGRISH project - remove Node.js remnants and non-Python files"}
+{"ts":"2026-03-15T07:30:07.400Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:30:07.402Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:30:07.402Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:30:33.509Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:30:33.511Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:30:33.511Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:30:58.594Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:30:58.595Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:30:58.595Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:32:20.181Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:32:20.183Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:32:20.183Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:32:45.671Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:32:45.671Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:32:45.688Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:32:45.689Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:32:45.689Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:33:06.055Z","event":"story.verified","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:33:08.156Z","event":"step.timeout","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:33:08.182Z","event":"step.running","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:33:08.184Z","event":"step.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes"}
+{"ts":"2026-03-15T07:33:08.184Z","event":"run.failed","runId":"b63ea282-202c-4d3b-b3be-674c0003321e","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes"}
+{"ts":"2026-03-15T07:33:10.339Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:33:46.945Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:33:46.948Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:33:46.948Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:34:37.553Z","event":"step.done","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:34:37.554Z","event":"pipeline.advanced","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:34:37.554Z","event":"step.pending","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:35:09.591Z","event":"step.done","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:35:09.593Z","event":"pipeline.advanced","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:35:09.593Z","event":"step.pending","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:35:41.993Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T07:36:35.307Z","event":"step.done","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:36:35.309Z","event":"pipeline.advanced","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:36:35.309Z","event":"step.pending","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:37:05.190Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:37:05.192Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-2","storyTitle":"Remove TypeScript source files"}
+{"ts":"2026-03-15T07:37:30.016Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-2","storyTitle":"Remove TypeScript source files"}
+{"ts":"2026-03-15T07:37:36.366Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:38:41.978Z","event":"story.verified","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T07:40:52.656Z","event":"step.timeout","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:42:07.422Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:42:07.423Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-3","storyTitle":"Remove STORIES.json"}
+{"ts":"2026-03-15T07:42:37.875Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-3","storyTitle":"Remove STORIES.json"}
+{"ts":"2026-03-15T07:44:23.771Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:45:30.667Z","event":"step.running","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T07:45:30.671Z","event":"step.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"verify","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:45:30.671Z","event":"run.failed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) changes, test_cmd, current_story"}
+{"ts":"2026-03-15T07:46:04.089Z","event":"step.done","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:46:04.090Z","event":"pipeline.advanced","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:46:04.090Z","event":"step.pending","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:46:20.559Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T07:48:03.000Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T07:48:03.002Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T07:48:03.002Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T07:48:20.133Z","event":"step.done","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:48:20.136Z","event":"pipeline.advanced","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:48:20.136Z","event":"step.pending","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:48:30.786Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:48:30.788Z","event":"story.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-15T07:49:13.048Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T07:49:13.050Z","event":"pipeline.advanced","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T07:49:13.050Z","event":"step.pending","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T07:49:51.338Z","event":"step.done","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T07:49:51.340Z","event":"run.completed","runId":"e44a9928-adb2-428f-bd76-2facdd9d9d72","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:50:53.458Z","event":"run.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:50:55.060Z","event":"run.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:50:56.545Z","event":"run.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:50:58.011Z","event":"run.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:51:16.364Z","event":"run.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:51:18.053Z","event":"run.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:51:19.726Z","event":"run.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev"}
+{"ts":"2026-03-15T07:51:43.147Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:53:03.800Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:53:03.802Z","event":"pipeline.advanced","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:53:03.802Z","event":"step.pending","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:53:14.443Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T07:53:55.768Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:53:55.770Z","event":"pipeline.advanced","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:53:55.770Z","event":"step.pending","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T07:57:05.563Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T07:57:05.565Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T07:58:40.585Z","event":"step.done","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T07:58:40.586Z","event":"pipeline.advanced","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:58:40.586Z","event":"step.pending","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T07:58:52.760Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T07:58:52.761Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add GiveawayType enum and database migration"}
+{"ts":"2026-03-15T08:03:28.240Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:04:32.561Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:07:10.679Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:07:10.680Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add Notification model to SQLAlchemy"}
+{"ts":"2026-03-15T08:12:11.744Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:13:16.452Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T08:13:16.453Z","event":"pipeline.advanced","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:13:16.454Z","event":"step.pending","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:13:30.200Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:14:22.618Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:14:22.621Z","event":"pipeline.advanced","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:14:22.621Z","event":"step.pending","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:17:44.329Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:20:12.833Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T08:20:12.835Z","event":"pipeline.advanced","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:20:12.835Z","event":"step.pending","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:20:41.328Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:20:41.329Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create AuditLogService for centralized audit logging"}
+{"ts":"2026-03-15T08:22:27.261Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:23:06.301Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:23:06.303Z","event":"pipeline.advanced","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:23:06.303Z","event":"step.pending","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:23:26.445Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:25:04.852Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T08:25:04.853Z","event":"pipeline.advanced","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:25:04.853Z","event":"step.pending","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:25:16.866Z","event":"step.timeout","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T08:25:47.863Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:25:47.864Z","event":"story.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-15T08:28:04.100Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:28:31.013Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:28:31.015Z","event":"pipeline.advanced","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:28:31.015Z","event":"step.pending","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:29:04.123Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:34:01.408Z","event":"step.timeout","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T08:35:08.747Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:39:04.487Z","event":"step.timeout","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T08:39:04.490Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:39:04.491Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add GiveawayType enum and database migration"}
+{"ts":"2026-03-15T08:41:33.766Z","event":"story.done","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add GiveawayType enum and database migration"}
+{"ts":"2026-03-15T08:41:42.422Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T08:42:12.926Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T08:44:12.039Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T08:45:13.915Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T08:45:13.916Z","event":"pipeline.advanced","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:45:13.916Z","event":"step.pending","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:45:38.519Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:46:34.253Z","event":"step.done","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:46:34.255Z","event":"pipeline.advanced","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:46:34.255Z","event":"step.pending","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:46:42.189Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:46:42.190Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add statistics models and migration"}
+{"ts":"2026-03-15T08:50:50.596Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T08:51:27.731Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T08:51:27.732Z","event":"pipeline.advanced","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:51:27.733Z","event":"step.pending","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T08:54:40.342Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T08:54:40.343Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add Notification model to SQLAlchemy"}
+{"ts":"2026-03-15T08:57:10.782Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add Notification model to SQLAlchemy"}
+{"ts":"2026-03-15T08:57:32.849Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T09:02:15.280Z","event":"step.timeout","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T09:04:10.904Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T09:04:10.908Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:04:10.908Z","event":"story.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-15T09:06:00.494Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T09:07:31.580Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:07:31.581Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create export service with CSV generation"}
+{"ts":"2026-03-15T09:12:03.275Z","event":"step.timeout","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T09:12:45.943Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:12:45.944Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create AuditLogService for centralized audit logging"}
+{"ts":"2026-03-15T09:16:23.749Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T09:17:22.846Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T09:17:22.847Z","event":"pipeline.advanced","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T09:17:22.847Z","event":"step.pending","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T09:17:34.454Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T09:18:43.892Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T09:18:43.894Z","event":"pipeline.advanced","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T09:18:43.894Z","event":"step.pending","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T09:21:01.257Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:21:01.259Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create backup configuration settings"}
+{"ts":"2026-03-15T09:23:35.868Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Create backup configuration settings"}
+{"ts":"2026-03-15T09:24:06.160Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T09:27:08.088Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:27:08.089Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add statistics models and migration"}
+{"ts":"2026-03-15T09:29:08.655Z","event":"story.done","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add statistics models and migration"}
+{"ts":"2026-03-15T09:32:07.314Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:32:07.316Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add Redis dependency to pyproject.toml"}
+{"ts":"2026-03-15T09:39:10.166Z","event":"story.failed","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add language_code column to users table","detail":"Abandoned — retries exhausted"}
+{"ts":"2026-03-15T09:39:10.168Z","event":"step.failed","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T09:39:10.168Z","event":"run.failed","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T09:41:00.334Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan","detail":"Reset to pending (abandon 2/5)"}
+{"ts":"2026-03-15T09:41:26.331Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan","agentId":"feature-dev_planner"}
+{"ts":"2026-03-15T09:42:31.198Z","event":"step.timeout","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T09:43:09.336Z","event":"step.done","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"plan"}
+{"ts":"2026-03-15T09:43:09.336Z","event":"pipeline.advanced","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T09:43:09.337Z","event":"step.pending","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T09:43:09.522Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T09:43:26.457Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:43:26.458Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create export service with CSV generation"}
+{"ts":"2026-03-15T09:44:31.767Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Create export service with CSV generation"}
+{"ts":"2026-03-15T09:48:28.449Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T09:48:28.487Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:48:28.487Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Create AuditLogService for centralized audit logging"}
+{"ts":"2026-03-15T09:49:34.458Z","event":"story.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Create AuditLogService for centralized audit logging"}
+{"ts":"2026-03-15T09:53:28.648Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T09:53:28.649Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add prometheus-client dependency to pyproject.toml"}
+{"ts":"2026-03-15T09:54:46.347Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add prometheus-client dependency to pyproject.toml"}
+{"ts":"2026-03-15T10:08:20.699Z","event":"step.timeout","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T10:11:06.787Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:11:06.791Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add Redis dependency to pyproject.toml"}
+{"ts":"2026-03-15T10:11:46.790Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add Redis dependency to pyproject.toml"}
+{"ts":"2026-03-15T10:15:05.548Z","event":"step.timeout","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","stepId":"0e18052c-0ed1-40ed-94fb-2b75a2e80099","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T10:15:05.549Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","stepId":"3f2e1eed-c8f4-46d5-b387-ffaef3f7afd6","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T10:15:05.549Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","stepId":"21ba7638-9de6-4320-93fd-f4ed2c2a248b","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T10:15:05.549Z","event":"step.timeout","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","stepId":"f6790028-2698-4318-a905-b863a6427e75","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T10:16:24.227Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:16:24.228Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Update GiveawayService to support types"}
+{"ts":"2026-03-15T10:19:24.344Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T10:21:20.952Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T10:22:05.280Z","event":"step.done","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"setup"}
+{"ts":"2026-03-15T10:22:05.282Z","event":"pipeline.advanced","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T10:22:05.283Z","event":"step.pending","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-15T10:22:17.881Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:22:17.883Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T10:28:50.163Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:28:50.164Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create Alembic migration for notifications table"}
+{"ts":"2026-03-15T10:37:34.718Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:37:34.719Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create backup service module"}
+{"ts":"2026-03-15T10:51:28.956Z","event":"step.timeout","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T10:54:50.606Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T10:54:50.607Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Update GiveawayService to support types"}
+{"ts":"2026-03-15T10:58:03.292Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T11:06:17.887Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T11:14:17.781Z","event":"step.timeout","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T11:33:21.471Z","event":"step.timeout","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T11:46:30.971Z","event":"step.timeout","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","stepId":"a79fce30-bbda-4af6-9f9f-d0303de8c9f0","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T11:46:30.972Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","stepId":"531123e5-cbb1-4f43-a89d-55427dd92d5a","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T11:46:30.972Z","event":"step.timeout","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","stepId":"7bcf766d-1584-4b06-8a0d-d5c4d96d38eb","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T11:46:30.972Z","event":"step.timeout","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","stepId":"2ce82a66-8f7c-4b66-9118-c8e3e7540bd2","detail":"Medic: reset stuck step (abandon 1/5)"}
+{"ts":"2026-03-15T11:57:50.559Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T11:57:50.561Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Update GiveawayService to support types"}
+{"ts":"2026-03-15T12:34:40.990Z","event":"story.failed","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Update GiveawayService to support types","detail":"Abandoned — retries exhausted"}
+{"ts":"2026-03-15T12:34:40.991Z","event":"step.failed","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T12:34:40.991Z","event":"run.failed","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T14:04:03.473Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T14:04:03.474Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T14:40:47.610Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T15:07:06.121Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T15:07:06.125Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T15:43:38.986Z","event":"story.failed","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create StatsService with core methods","detail":"Abandoned — retries exhausted"}
+{"ts":"2026-03-15T15:43:38.989Z","event":"step.failed","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T15:43:38.989Z","event":"run.failed","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T16:12:34.971Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:12:34.972Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create Alembic migration for notifications table"}
+{"ts":"2026-03-15T16:14:27.142Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create Alembic migration for notifications table"}
+{"ts":"2026-03-15T16:17:34.622Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:17:34.625Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add JSON export format to export service"}
+{"ts":"2026-03-15T16:20:04.732Z","event":"run.started","runId":"2fdbfaf3-fe67-4b44-8cce-1c2e245784ca","workflowId":"feature-dev"}
+{"ts":"2026-03-15T16:27:37.449Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:27:37.451Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add audit logging to new_giveaway handler"}
+{"ts":"2026-03-15T16:29:09.364Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:29:09.365Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create backup service module"}
+{"ts":"2026-03-15T16:36:36.096Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create backup service module"}
+{"ts":"2026-03-15T16:39:10.474Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:39:10.479Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create /backup admin command handler"}
+{"ts":"2026-03-15T16:43:21.694Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create /backup admin command handler"}
+{"ts":"2026-03-15T16:45:50.778Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:45:50.781Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-4","storyTitle":"Remove TypeScript test files"}
+{"ts":"2026-03-15T16:46:33.430Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-4","storyTitle":"Remove TypeScript test files"}
+{"ts":"2026-03-15T16:50:56.424Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:50:56.426Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create NotificationService for CRUD operations"}
+{"ts":"2026-03-15T16:51:50.012Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:51:50.013Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Create backup scheduler service"}
+{"ts":"2026-03-15T16:51:55.030Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:51:55.031Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create src/cache.py with core cache functions"}
+{"ts":"2026-03-15T16:54:25.047Z","event":"step.timeout","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T16:54:25.068Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:54:25.068Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add JSON export format to export service"}
+{"ts":"2026-03-15T16:58:22.096Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T16:58:22.097Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add FastAPI and dependencies to pyproject.toml"}
+{"ts":"2026-03-15T17:16:00.088Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:16:00.133Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:16:00.133Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add audit logging to new_giveaway handler"}
+{"ts":"2026-03-15T17:17:20.233Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:17:20.234Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create metrics service module with Prometheus collectors"}
+{"ts":"2026-03-15T17:25:58.942Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:29:26.540Z","event":"step.timeout","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T17:29:26.544Z","event":"step.timeout","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","detail":"Story US-004 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:29:26.545Z","event":"step.timeout","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:29:26.591Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:29:26.591Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create NotificationService for CRUD operations"}
+{"ts":"2026-03-15T17:37:39.955Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create NotificationService for CRUD operations"}
+{"ts":"2026-03-15T17:38:07.434Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-001 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:40:07.031Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:40:07.033Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Add /notifications command handler"}
+{"ts":"2026-03-15T17:48:30.785Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:48:30.786Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add JSON export format to export service"}
+{"ts":"2026-03-15T17:51:44.931Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Add JSON export format to export service"}
+{"ts":"2026-03-15T17:52:26.519Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-15T17:52:26.521Z","event":"step.timeout","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T17:53:30.685Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T17:53:30.686Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create admin command handler /export_giveaways"}
+{"ts":"2026-03-15T17:57:35.845Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create admin command handler /export_giveaways"}
+{"ts":"2026-03-15T18:08:02.542Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:08:02.546Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Register export handler and wire up command"}
+{"ts":"2026-03-15T18:12:47.505Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:12:47.507Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Add audit logging to new_giveaway handler"}
+{"ts":"2026-03-15T18:16:38.384Z","event":"story.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Add audit logging to new_giveaway handler"}
+{"ts":"2026-03-15T18:17:03.111Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","detail":"Story US-004 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T18:21:25.931Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:21:25.935Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Add /notifications command handler"}
+{"ts":"2026-03-15T18:23:09.490Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:23:09.492Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-5","storyTitle":"Remove Python tests directory"}
+{"ts":"2026-03-15T18:23:41.361Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-5","storyTitle":"Remove Python tests directory"}
+{"ts":"2026-03-15T18:23:59.146Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:23:59.148Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Add /notifications command handler"}
+{"ts":"2026-03-15T18:28:09.849Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:28:09.851Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Register export handler and wire up command"}
+{"ts":"2026-03-15T18:35:06.471Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Register export handler and wire up command"}
+{"ts":"2026-03-15T18:37:35.583Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:37:35.586Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Add file sending via Telegram with cleanup"}
+{"ts":"2026-03-15T18:42:42.089Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Add file sending via Telegram with cleanup"}
+{"ts":"2026-03-15T18:47:35.681Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:47:35.683Z","event":"story.started","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-006","storyTitle":"Add comprehensive tests for export feature"}
+{"ts":"2026-03-15T18:48:29.274Z","event":"story.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"implement","storyId":"US-006","storyTitle":"Add comprehensive tests for export feature"}
+{"ts":"2026-03-15T18:48:29.276Z","event":"pipeline.advanced","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T18:48:29.276Z","event":"step.pending","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T18:48:48.245Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T18:49:15.933Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T18:49:15.935Z","event":"pipeline.advanced","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T18:49:15.935Z","event":"step.pending","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T18:49:23.257Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T18:50:18.346Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T18:50:18.349Z","event":"pipeline.advanced","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T18:50:18.349Z","event":"step.pending","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T18:52:35.725Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T18:52:35.727Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create /audit_log command handler with pagination"}
+{"ts":"2026-03-15T18:57:32.772Z","event":"story.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create /audit_log command handler with pagination"}
+{"ts":"2026-03-15T18:59:00.546Z","event":"story.failed","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Add /notifications command handler","detail":"Abandoned — retries exhausted"}
+{"ts":"2026-03-15T18:59:00.548Z","event":"step.failed","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T18:59:00.548Z","event":"run.failed","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","detail":"Story abandoned and retries exhausted"}
+{"ts":"2026-03-15T19:06:47.990Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:06:47.993Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Add audit logging to giveaway activation and other admin actions"}
+{"ts":"2026-03-15T19:13:19.127Z","event":"story.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Add audit logging to giveaway activation and other admin actions"}
+{"ts":"2026-03-15T19:17:36.116Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:17:36.117Z","event":"story.started","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Add tests for audit log functionality"}
+{"ts":"2026-03-15T19:19:06.114Z","event":"story.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Add tests for audit log functionality"}
+{"ts":"2026-03-15T19:19:06.123Z","event":"pipeline.advanced","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T19:19:06.123Z","event":"step.pending","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T19:22:12.108Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T19:22:42.851Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T19:22:42.853Z","event":"pipeline.advanced","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T19:22:42.853Z","event":"step.pending","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T19:22:52.723Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:22:52.724Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Create backup scheduler service"}
+{"ts":"2026-03-15T19:29:02.401Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Create backup scheduler service"}
+{"ts":"2026-03-15T19:29:34.267Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T19:36:19.208Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:36:19.214Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Integrate backup scheduler into bot lifecycle"}
+{"ts":"2026-03-15T19:41:13.920Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:41:13.922Z","event":"story.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-15T19:42:56.222Z","event":"story.done","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-15T19:43:08.951Z","event":"step.running","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","agentId":"feature-dev_setup"}
+{"ts":"2026-03-15T19:43:08.953Z","event":"step.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","stepId":"setup","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T19:43:08.953Z","event":"run.failed","runId":"30f53a43-d548-456f-ad91-08022c0afbc2","workflowId":"feature-dev","detail":"Step input is not ready: missing required template key(s) repo, branch"}
+{"ts":"2026-03-15T19:46:14.068Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:46:14.070Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Update GiveawayService to support types"}
+{"ts":"2026-03-15T19:48:52.923Z","event":"story.done","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Update GiveawayService to support types"}
+{"ts":"2026-03-15T19:59:33.005Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T19:59:33.010Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T20:09:06.598Z","event":"step.timeout","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-15T20:09:41.990Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T20:12:12.695Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T20:12:12.697Z","event":"pipeline.advanced","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T20:12:12.697Z","event":"step.pending","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T20:12:25.094Z","event":"step.timeout","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","detail":"Story US-005 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T20:12:35.290Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:12:35.291Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Add /notifications command handler"}
+{"ts":"2026-03-15T20:16:36.647Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Add /notifications command handler"}
+{"ts":"2026-03-15T20:17:39.920Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:17:39.923Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Add 'Mark as read' button functionality"}
+{"ts":"2026-03-15T20:22:09.957Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Add 'Mark as read' button functionality"}
+{"ts":"2026-03-15T20:23:18.655Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:23:18.656Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-006","storyTitle":"Send notification to giveaway winners"}
+{"ts":"2026-03-15T20:27:48.576Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-006","storyTitle":"Send notification to giveaway winners"}
+{"ts":"2026-03-15T20:37:05.734Z","event":"story.verified","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T20:41:02.263Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:41:02.267Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T20:44:10.322Z","event":"story.done","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create StatsService with core methods"}
+{"ts":"2026-03-15T20:47:16.759Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:47:16.764Z","event":"story.started","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-007","storyTitle":"Add notification badge to main menu"}
+{"ts":"2026-03-15T20:53:27.504Z","event":"story.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"implement","storyId":"US-007","storyTitle":"Add notification badge to main menu"}
+{"ts":"2026-03-15T20:53:27.507Z","event":"pipeline.advanced","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T20:53:27.507Z","event":"step.pending","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T20:53:51.109Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T20:54:46.776Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T20:54:46.780Z","event":"pipeline.advanced","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T20:54:46.780Z","event":"step.pending","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T20:54:56.227Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T20:56:24.912Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T20:56:24.916Z","event":"pipeline.advanced","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T20:56:24.916Z","event":"step.pending","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T20:57:35.286Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T20:57:35.288Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Integrate backup scheduler into bot lifecycle"}
+{"ts":"2026-03-15T21:02:02.323Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Integrate backup scheduler into bot lifecycle"}
+{"ts":"2026-03-15T21:03:32.240Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T21:03:32.241Z","event":"story.started","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-006","storyTitle":"Create admin notification for backup results"}
+{"ts":"2026-03-15T21:07:08.487Z","event":"story.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"implement","storyId":"US-006","storyTitle":"Create admin notification for backup results"}
+{"ts":"2026-03-15T21:07:08.492Z","event":"pipeline.advanced","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T21:07:08.492Z","event":"step.pending","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T21:07:32.674Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-15T21:08:19.675Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-15T21:08:19.678Z","event":"pipeline.advanced","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T21:08:19.678Z","event":"step.pending","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-15T21:08:28.302Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-15T21:09:31.183Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-15T21:09:31.187Z","event":"pipeline.advanced","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T21:09:31.187Z","event":"step.pending","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-15T21:17:58.266Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T21:17:58.268Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create src/cache.py with core cache functions"}
+{"ts":"2026-03-15T21:21:29.058Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create src/cache.py with core cache functions"}
+{"ts":"2026-03-15T21:36:34.816Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T21:36:34.820Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Add cache key builder utilities"}
+{"ts":"2026-03-15T21:38:16.957Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Add cache key builder utilities"}
+{"ts":"2026-03-15T22:58:02.130Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T22:58:02.133Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Cache active giveaways list in GiveawayService"}
+{"ts":"2026-03-15T23:08:28.118Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:08:28.120Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add FastAPI and dependencies to pyproject.toml"}
+{"ts":"2026-03-15T23:11:16.537Z","event":"story.done","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add FastAPI and dependencies to pyproject.toml"}
+{"ts":"2026-03-15T23:13:30.571Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:13:30.573Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create ApiKey model and database migration"}
+{"ts":"2026-03-15T23:18:30.595Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:18:30.597Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create metrics service module with Prometheus collectors"}
+{"ts":"2026-03-15T23:22:05.156Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create metrics service module with Prometheus collectors"}
+{"ts":"2026-03-15T23:23:30.792Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:23:30.796Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create metrics HTTP server with /metrics endpoint"}
+{"ts":"2026-03-15T23:27:28.701Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create metrics HTTP server with /metrics endpoint"}
+{"ts":"2026-03-15T23:29:27.177Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:29:27.179Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Create /health healthcheck endpoint"}
+{"ts":"2026-03-15T23:37:22.861Z","event":"step.timeout","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","detail":"Story US-004 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T23:42:30.721Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:42:30.724Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Cache active giveaways list in GiveawayService"}
+{"ts":"2026-03-15T23:46:41.452Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Cache active giveaways list in GiveawayService"}
+{"ts":"2026-03-15T23:47:34.973Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:47:34.974Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Cache user info in UserService"}
+{"ts":"2026-03-15T23:51:26.543Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Cache user info in UserService"}
+{"ts":"2026-03-15T23:52:05.617Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-15T23:55:34.674Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-15T23:55:34.676Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-006","storyTitle":"Add cache invalidation for giveaway modifications"}
+{"ts":"2026-03-15T23:58:26.410Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-006","storyTitle":"Add cache invalidation for giveaway modifications"}
+{"ts":"2026-03-16T00:05:42.729Z","event":"step.timeout","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","detail":"Story US-004 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-16T00:05:42.777Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:05:42.777Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-007","storyTitle":"Update .env.example with Redis configuration"}
+{"ts":"2026-03-16T00:08:09.379Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-007","storyTitle":"Update .env.example with Redis configuration"}
+{"ts":"2026-03-16T00:11:03.519Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:11:03.521Z","event":"story.started","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-008","storyTitle":"Add Redis cache tests"}
+{"ts":"2026-03-16T00:12:22.664Z","event":"story.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"implement","storyId":"US-008","storyTitle":"Add Redis cache tests"}
+{"ts":"2026-03-16T00:12:22.670Z","event":"pipeline.advanced","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:12:22.670Z","event":"step.pending","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:13:16.939Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-16T00:14:07.683Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-16T00:14:07.685Z","event":"pipeline.advanced","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T00:14:07.685Z","event":"step.pending","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T00:14:22.405Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-16T00:16:02.333Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:16:02.336Z","event":"pipeline.advanced","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T00:16:02.336Z","event":"step.pending","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T00:16:05.079Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:16:08.159Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:16:14.455Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:16:52.672Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:16:52.674Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create ApiKey model and database migration"}
+{"ts":"2026-03-16T00:23:19.778Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:23:19.780Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-004","storyTitle":"Create /health healthcheck endpoint"}
+{"ts":"2026-03-16T00:26:59.974Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-004","storyTitle":"Create /health healthcheck endpoint"}
+{"ts":"2026-03-16T00:28:21.399Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:28:21.401Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-005","storyTitle":"Integrate command metrics into bot handlers"}
+{"ts":"2026-03-16T00:38:11.559Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-005","storyTitle":"Integrate command metrics into bot handlers"}
+{"ts":"2026-03-16T00:42:35.518Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:42:35.520Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-006","storyTitle":"Create /stats admin command"}
+{"ts":"2026-03-16T00:47:12.075Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-006","storyTitle":"Create /stats admin command"}
+{"ts":"2026-03-16T00:48:17.996Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:48:17.998Z","event":"story.started","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-007","storyTitle":"Update active_giveaways and total_participants metrics from database"}
+{"ts":"2026-03-16T00:52:58.607Z","event":"story.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"implement","storyId":"US-007","storyTitle":"Update active_giveaways and total_participants metrics from database"}
+{"ts":"2026-03-16T00:52:58.610Z","event":"pipeline.advanced","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:52:58.610Z","event":"step.pending","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:53:25.368Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-002 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-16T00:53:25.407Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-16T00:54:36.572Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-16T00:54:36.574Z","event":"pipeline.advanced","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T00:54:36.574Z","event":"step.pending","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T00:54:45.389Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test","agentId":"feature-dev_tester"}
+{"ts":"2026-03-16T00:55:43.170Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:55:43.172Z","event":"pipeline.advanced","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T00:55:43.173Z","event":"step.pending","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T00:55:54.474Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:56:03.918Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:56:06.973Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:56:10.065Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:56:15.102Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"test"}
+{"ts":"2026-03-16T00:56:38.922Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T00:56:38.923Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-002","storyTitle":"Create ApiKey model and database migration"}
+{"ts":"2026-03-16T00:59:38.123Z","event":"story.done","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","storyId":"US-002","storyTitle":"Create ApiKey model and database migration"}
+{"ts":"2026-03-16T01:03:49.842Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:03:49.843Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create API authentication service"}
+{"ts":"2026-03-16T01:06:48.212Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:12:27.120Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:12:46.271Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T01:14:18.230Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:14:18.231Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-6","storyTitle":"Remove empty Python init file"}
+{"ts":"2026-03-16T01:15:17.900Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-6","storyTitle":"Remove empty Python init file"}
+{"ts":"2026-03-16T01:15:29.624Z","event":"step.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement"}
+{"ts":"2026-03-16T01:15:29.626Z","event":"pipeline.advanced","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T01:15:29.626Z","event":"step.pending","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T01:16:13.089Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify","agentId":"feature-dev_verifier"}
+{"ts":"2026-03-16T01:17:16.155Z","event":"story.verified","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"verify"}
+{"ts":"2026-03-16T01:20:54.095Z","event":"step.running","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T01:22:20.752Z","event":"step.done","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T01:22:20.754Z","event":"run.completed","runId":"9b3032ff-ace3-4ac7-ae0d-0a18d248f20a","workflowId":"feature-dev"}
+{"ts":"2026-03-16T01:22:57.607Z","event":"step.running","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:22:57.609Z","event":"story.started","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"cleanup-7","storyTitle":"Push changes to remote"}
+{"ts":"2026-03-16T01:23:31.350Z","event":"story.done","runId":"8c79be6b-3a60-45b8-8e13-8ac04378ec14","workflowId":"feature-dev","stepId":"implement","storyId":"cleanup-7","storyTitle":"Push changes to remote"}
+{"ts":"2026-03-16T01:29:25.187Z","event":"step.running","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:29:25.191Z","event":"story.started","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-16T01:31:20.773Z","event":"story.done","runId":"7c3c5990-baee-4eda-8e96-da92324b4fe6","workflowId":"feature-dev","stepId":"implement","storyId":"US-001","storyTitle":"Add language_code column to users table"}
+{"ts":"2026-03-16T01:37:06.693Z","event":"step.running","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:37:06.695Z","event":"story.started","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create GiveawayTypeValidator service"}
+{"ts":"2026-03-16T01:43:11.074Z","event":"story.done","runId":"610805db-cfe0-44d9-8d07-23e6bacd5103","workflowId":"feature-dev","stepId":"implement","storyId":"US-003","storyTitle":"Create GiveawayTypeValidator service"}
+{"ts":"2026-03-16T01:43:23.034Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-16T01:43:23.036Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-16T01:51:16.117Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:51:16.119Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Add user participation history method"}
+{"ts":"2026-03-16T01:56:18.961Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:56:18.965Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create API authentication service"}
+{"ts":"2026-03-16T01:58:27.784Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T01:59:17.046Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T02:04:46.078Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:06:00.671Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:07:00.412Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T02:08:09.420Z","event":"step.running","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:10:24.978Z","event":"step.done","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T02:10:24.980Z","event":"run.completed","runId":"62d1e189-51a5-46f1-8a06-0b1e6cb54325","workflowId":"feature-dev"}
+{"ts":"2026-03-16T02:12:10.778Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:13:23.151Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T02:16:05.997Z","event":"step.running","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:17:48.050Z","event":"step.done","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T02:17:48.057Z","event":"run.completed","runId":"d6bf86a0-56cd-4de1-90fd-70f61a26f8ae","workflowId":"feature-dev"}
+{"ts":"2026-03-16T02:18:22.135Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:19:13.770Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T02:21:10.558Z","event":"step.running","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:22:26.719Z","event":"step.done","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T02:22:26.722Z","event":"run.completed","runId":"2625bb6a-a353-4468-bc0b-3005c547400a","workflowId":"feature-dev"}
+{"ts":"2026-03-16T02:23:23.167Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"pr","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:24:26.516Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"pr"}
+{"ts":"2026-03-16T02:26:21.971Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 1)"}
+{"ts":"2026-03-16T02:28:07.417Z","event":"step.running","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:29:21.516Z","event":"step.done","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T02:29:21.522Z","event":"run.completed","runId":"c65c7044-f5a4-4f01-8c25-c5c479255e6e","workflowId":"feature-dev"}
+{"ts":"2026-03-16T02:29:44.226Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:29:44.227Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Add user participation history method"}
+{"ts":"2026-03-16T02:35:04.773Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-16T02:36:20.904Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T02:36:20.906Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create API authentication service"}
+{"ts":"2026-03-16T02:41:03.845Z","event":"step.timeout","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review","detail":"Reset to pending (abandon 1/5)"}
+{"ts":"2026-03-16T02:46:07.559Z","event":"step.running","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review","agentId":"feature-dev_reviewer"}
+{"ts":"2026-03-16T02:47:26.847Z","event":"step.done","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev","stepId":"review"}
+{"ts":"2026-03-16T02:47:26.851Z","event":"run.completed","runId":"4fb12684-7f8d-4c2c-97dc-c3b99dc58e56","workflowId":"feature-dev"}
+{"ts":"2026-03-16T03:04:47.867Z","event":"step.timeout","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 2)"}
+{"ts":"2026-03-16T03:09:16.960Z","event":"step.running","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T03:09:16.963Z","event":"story.started","runId":"a9687d48-e1d7-4c5e-84a5-01d787659981","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Add user participation history method"}
+{"ts":"2026-03-16T03:12:24.233Z","event":"step.timeout","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","detail":"Story US-003 abandoned — reset to pending (story retry 3)"}
+{"ts":"2026-03-16T03:14:17.472Z","event":"step.running","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer"}
+{"ts":"2026-03-16T03:14:17.473Z","event":"story.started","runId":"4eac02b5-8b0d-4645-8516-bbb898c695aa","workflowId":"feature-dev","stepId":"implement","agentId":"feature-dev_developer","storyId":"US-003","storyTitle":"Create API authentication service"}

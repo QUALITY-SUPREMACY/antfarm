@@ -1,0 +1,134 @@
+#!/bin/bash
+# ═══════════════════════════════════════════════════════════════
+# OpenClaw Session Cleanup Script
+# https://github.com/openclaw/openclaw
+#
+# Prevents context overflow crashes by automatically managing
+# session file lifecycle. When a session file exceeds the size
+# threshold, it's deleted and its reference removed from
+# sessions.json, forcing the gateway to create a fresh session.
+#
+# The agent doesn't notice — it just gets a clean context window.
+# ═══════════════════════════════════════════════════════════════
+
+set -euo pipefail
+
+# ── Configuration ──────────────────────────────────────────────
+# These can be overwritten by environment variables
+OPENCLAW_DIR="${OPENCLAW_DIR:-$HOME/.openclaw}"
+SESSIONS_DIR="${SESSIONS_DIR:-$OPENCLAW_DIR/agents/main/sessions}"
+SESSIONS_JSON="${SESSIONS_JSON:-$SESSIONS_DIR/sessions.json}"
+MAX_SIZE="${SESSION_MAX_SIZE:-256000}"  # 256KB default
+DELETED_MAX_AGE="${DELETED_MAX_AGE_DAYS:-7}"  # Days to keep .deleted files
+
+# ── Logging ─────────────────────────────────────────────────────
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+}
+
+# ── Preflight ──────────────────────────────────────────────────
+if [ ! -f "$SESSIONS_JSON" ]; then
+    log "No sessions.json found at $SESSIONS_JSON, skipping"
+    exit 0
+fi
+
+if [ ! -d "$SESSIONS_DIR" ]; then
+    log "Sessions directory not found at $SESSIONS_DIR, skipping"
+    exit 0
+fi
+
+# ── Extract active session IDs ─────────────────────────────────
+ACTIVE_IDS=""
+if command -v jq &> /dev/null; then
+    ACTIVE_IDS=$(jq -r '.sessions[].sessionId // empty' "$SESSIONS_JSON" 2>/dev/null || true)
+else
+    # Fallback to grep/sed if jq not available
+    ACTIVE_IDS=$(grep -o '"sessionId": *"[^"]*"' "$SESSIONS_JSON" 2>/dev/null | sed 's/.*"sessionId": *"//;s/"$//' || true)
+fi
+
+log "Session cleanup starting"
+log "Sessions dir: $SESSIONS_DIR"
+log "Max size threshold: $MAX_SIZE bytes"
+log "Active sessions found: $(echo "$ACTIVE_IDS" | wc -w | tr -d ' ')"
+
+# ── Clean up old .deleted files ────────────────────────────────
+DELETED_COUNT=$(find "$SESSIONS_DIR" -name '*.deleted.*' -type f -mtime +$DELETED_MAX_AGE -delete -print 2>/dev/null | wc -l)
+if [ "$DELETED_COUNT" -gt 0 ]; then
+    log "Cleaned up $DELETED_COUNT old .deleted files"
+fi
+
+# ── Clean up old backup files ──────────────────────────────────
+BAK_COUNT=$(find "$SESSIONS_DIR" -name '*.bak*' -not -name '*.bak-cleanup' -type f -mtime +1 -delete -print 2>/dev/null | wc -l)
+if [ "$BAK_COUNT" -gt 0 ]; then
+    log "Cleaned up $BAK_COUNT old .bak files"
+fi
+
+# ── Process session files ──────────────────────────────────────
+WIPE_IDS=""
+TOTAL_SIZE=0
+CLEANED_COUNT=0
+
+for session_file in "$SESSIONS_DIR"/*.json; do
+    [ -f "$session_file" ] || continue
+    
+    filename=$(basename "$session_file")
+    session_id="${filename%.json}"
+    
+    # Skip non-session files
+    [[ "$filename" == "sessions.json" ]] && continue
+    [[ "$filename" == *.bak* ]] && continue
+    
+    # Get file size
+    file_size=$(stat -f%z "$session_file" 2>/dev/null || stat -c%s "$session_file" 2>/dev/null || echo "0")
+    TOTAL_SIZE=$((TOTAL_SIZE + file_size))
+    
+    # Check if file exceeds max size
+    if [ "$file_size" -gt "$MAX_SIZE" ]; then
+        log "Large session found: $session_id (${file_size} bytes)"
+        
+        # Check if session is active
+        if echo "$ACTIVE_IDS" | grep -q "$session_id"; then
+            log "  -> Session is active, marking for wipe"
+            WIPE_IDS="$WIPE_IDS $session_id"
+        else
+            log "  -> Session is inactive, can be removed"
+            # Move to .deleted
+            mv "$session_file" "$session_file.deleted.$(date +%s)"
+            CLEANED_COUNT=$((CLEANED_COUNT + 1))
+        fi
+    fi
+done
+
+# ── Wipe oversized active sessions ─────────────────────────────
+if [ -n "$WIPE_IDS" ]; then
+    log "Wiping $([ -n "$WIPE_IDS" ] && echo "$WIPE_IDS" | wc -w | tr -d ' ' || echo "0") active session(s) from sessions.json"
+    
+    # Create backup
+    cp "$SESSIONS_JSON" "$SESSIONS_JSON.bak-cleanup"
+    
+    if command -v jq &> /dev/null; then
+        # Use jq to remove sessions
+        TEMP_JSON=$(mktemp)
+        jq --arg ids "$(echo "$WIPE_IDS" | tr ' ' '\n' | sed '/^$/d' | jq -R . | jq -s .)" \
+           'del(.sessions[] | select(.sessionId as $sid | $ids | index($sid)))' \
+           "$SESSIONS_JSON" > "$TEMP_JSON" && mv "$TEMP_JSON" "$SESSIONS_JSON"
+    else
+        # Fallback: mark for manual cleanup
+        log "WARNING: jq not available, cannot auto-remove from sessions.json"
+        log "Sessions to remove: $WIPE_IDS"
+    fi
+    
+    # Remove the actual session files
+    for sid in $WIPE_IDS; do
+        session_file="$SESSIONS_DIR/$sid.json"
+        if [ -f "$session_file" ]; then
+            mv "$session_file" "$session_file.deleted.$(date +%s)"
+            CLEANED_COUNT=$((CLEANED_COUNT + 1))
+        fi
+    done
+fi
+
+# ── Summary ────────────────────────────────────────────────────
+log "Session cleanup complete"
+log "Total session size: $TOTAL_SIZE bytes"
+log "Sessions cleaned: $CLEANED_COUNT"

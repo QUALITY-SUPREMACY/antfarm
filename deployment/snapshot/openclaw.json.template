@@ -1,0 +1,30 @@
+{
+  "version": "2026.3.14",
+  "accounts": [],
+  "agents": [
+    {
+      "id": "main",
+      "name": "Main",
+      "model": "9router/COMBOANUS",
+      "apiKey": "{{MINIMAX_API_KEY}}",
+      "systemPrompt": "You are a helpful assistant."
+    }
+  ],
+  "gateway": {
+    "enabled": true,
+    "port": 18789,
+    "host": "127.0.0.1",
+    "auth": {
+      "type": "token",
+      "token": "{{GATEWAY_AUTH_TOKEN}}"
+    }
+  },
+  "channels": [],
+  "skills": ["agent-browser", "antfarm-workflows"],
+  "workflows": {
+    "antfarm": {
+      "enabled": true,
+      "path": "~/.openclaw/workspace/antfarm"
+    }
+  }
+}

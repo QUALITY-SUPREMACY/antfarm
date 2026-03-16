@@ -1,0 +1,16 @@
+{
+  "id": "feature-dev",
+  "name": "Feature Development Workflow",
+  "version": 5,
+  "description": "Story-based execution pipeline for autonomous feature development",
+  "author": "OpenClaw",
+  "tags": ["development", "coding", "automation"],
+  "requirements": {
+    "agents": ["planner", "setup", "developer", "verifier", "tester", "reviewer"],
+    "skills": ["agent-browser"]
+  },
+  "config": {
+    "maxStories": 20,
+    "skipCompleted": true
+  }
+}

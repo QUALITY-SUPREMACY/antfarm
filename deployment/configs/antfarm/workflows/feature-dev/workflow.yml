@@ -1,0 +1,239 @@
+# Feature Development Workflow
+# https://github.com/openclaw/openclaw
+#
+# This workflow orchestrates autonomous feature development using multiple
+# specialized agents. Each agent runs in a fresh session with clean context.
+# Memory persists via git history and progress files.
+
+id: feature-dev
+name: Feature Development Workflow
+version: 5
+description: |
+  Story-based execution pipeline for autonomous feature development.
+  
+  Flow:
+  1. Planner decomposes tasks into ordered user stories
+  2. Setup prepares the environment and establishes baseline
+  3. Developer implements each story (with tests) in a fresh session
+  4. Verifier checks each story implementation
+  5. Tester performs integration/E2E testing
+  6. Reviewer reviews the PR and approves or requests changes
+
+# Polling configuration for job status
+polling:
+  model: default
+  timeoutSeconds: 120
+
+# Agent definitions
+agents:
+  - id: planner
+    name: Planner
+    role: analysis
+    description: Decomposes tasks into ordered user stories.
+    workspace:
+      baseDir: agents/planner
+      files:
+        AGENTS.md: agents/planner/AGENTS.md
+        SOUL.md: agents/planner/SOUL.md
+        IDENTITY.md: agents/planner/IDENTITY.md
+
+  - id: setup
+    name: Setup
+    role: coding
+    description: Prepares environment, creates branch, establishes baseline.
+    workspace:
+      baseDir: agents/setup
+      files:
+        AGENTS.md: agents/setup/AGENTS.md
+        SOUL.md: agents/setup/SOUL.md
+        IDENTITY.md: agents/setup/IDENTITY.md
+
+  - id: developer
+    name: Developer
+    role: coding
+    description: Implements features, writes tests, creates PRs.
+    workspace:
+      baseDir: agents/developer
+      files:
+        AGENTS.md: agents/developer/AGENTS.md
+        SOUL.md: agents/developer/SOUL.md
+        IDENTITY.md: agents/developer/IDENTITY.md
+
+  - id: verifier
+    name: Verifier
+    role: verification
+    description: Quick sanity check - did developer actually do the work?
+    workspace:
+      baseDir: agents/verifier
+      skills:
+        - agent-browser
+      files:
+        AGENTS.md: agents/verifier/AGENTS.md
+        SOUL.md: agents/verifier/SOUL.md
+        IDENTITY.md: agents/verifier/IDENTITY.md
+
+  - id: tester
+    name: Tester
+    role: testing
+    description: Integration and E2E testing after all stories are implemented.
+    workspace:
+      baseDir: agents/tester
+      files:
+        AGENTS.md: agents/tester/AGENTS.md
+        SOUL.md: agents/tester/SOUL.md
+        IDENTITY.md: agents/tester/IDENTITY.md
+
+  - id: reviewer
+    name: Reviewer
+    role: analysis
+    description: Reviews PRs, requests changes or approves.
+    workspace:
+      baseDir: agents/reviewer
+      skills:
+        - agent-browser
+      files:
+        AGENTS.md: agents/reviewer/AGENTS.md
+        SOUL.md: agents/reviewer/SOUL.md
+        IDENTITY.md: agents/reviewer/IDENTITY.md
+
+# Workflow steps
+steps:
+  - id: plan
+    agent: planner
+    input: |
+      Decompose the following task into ordered user stories for autonomous execution.
+
+      TASK:
+      {{task}}
+
+      Instructions:
+      1. Explore the codebase to understand the stack, conventions, and patterns
+      2. Break the task into small user stories (max 20)
+      3. Order by dependency: schema/DB first, backend, frontend, integration
+      4. Each story must fit in one developer session (one context window)
+      5. Include: story ID, title, description, acceptance criteria, files to touch
+
+      Output: JSON array of stories to {{outputDir}}/plan.json
+
+    output:
+      format: json
+      path: "{{outputDir}}/plan.json"
+      schema:
+        type: array
+        items:
+          type: object
+          properties:
+            id: { type: string }
+            title: { type: string }
+            description: { type: string }
+            acceptanceCriteria: { type: array, items: { type: string } }
+            files: { type: array, items: { type: string } }
+            dependencies: { type: array, items: { type: string } }
+
+  - id: setup
+    agent: setup
+    input: |
+      Prepare the environment for feature development.
+
+      Task: {{task}}
+      Repository: {{repository}}
+      Base branch: {{baseBranch}}
+
+      Instructions:
+      1. Ensure repository is cloned and clean
+      2. Create feature branch from base branch
+      3. Run initial tests to establish baseline
+      4. Document any setup issues
+
+      Output: Summary to {{outputDir}}/setup-report.md
+
+  - id: develop
+    agent: developer
+    loop: stories
+    input: |
+      Implement the following user story.
+
+      Story: {{story.title}}
+      Description: {{story.description}}
+      Acceptance Criteria: {{story.acceptanceCriteria}}
+      Files to modify: {{story.files}}
+
+      Instructions:
+      1. Review the story and acceptance criteria
+      2. Implement the changes following project conventions
+      3. Write/update tests for the changes
+      4. Ensure all acceptance criteria are met
+      5. Commit with descriptive message
+
+      Progress will be tracked in {{outputDir}}/progress/{{story.id}}.md
+
+  - id: verify
+    agent: verifier
+    loop: stories
+    input: |
+      Verify the implementation of the following story.
+
+      Story: {{story.title}}
+      Acceptance Criteria: {{story.acceptanceCriteria}}
+
+      Instructions:
+      1. Check that all acceptance criteria are met
+      2. Verify tests pass
+      3. Review code quality
+      4. Report PASS or FAIL with details
+
+      Output: Verification report to {{outputDir}}/verification/{{story.id}}.md
+
+  - id: test
+    agent: tester
+    condition: allStoriesVerified
+    input: |
+      Perform integration and E2E testing.
+
+      All stories have been implemented and verified.
+      Plan: {{outputDir}}/plan.json
+
+      Instructions:
+      1. Run full test suite
+      2. Perform manual/integration testing
+      3. Check for regressions
+      4. Document test results
+
+      Output: Test report to {{outputDir}}/test-report.md
+
+  - id: review
+    agent: reviewer
+    condition: testsPass
+    input: |
+      Review the feature implementation for PR.
+
+      Task: {{task}}
+      Changes: Review the git diff and implementation
+
+      Instructions:
+      1. Review code quality and adherence to conventions
+      2. Check test coverage
+      3. Verify documentation updates
+      4. Approve or request changes with specific feedback
+
+      Output: Review to {{outputDir}}/review.md
+
+# Workflow configuration
+config:
+  # Maximum stories per workflow run
+  maxStories: 20
+  
+  # Skip steps that already have outputs
+  skipCompleted: true
+  
+  # Retry configuration
+  retries:
+    default: 2
+    planner: 1
+    developer: 3
+
+# Notifications
+notifications:
+  onStart: true
+  onComplete: true
+  onError: true
