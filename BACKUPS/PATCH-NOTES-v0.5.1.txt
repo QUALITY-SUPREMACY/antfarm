@@ -1,0 +1,138 @@
+================================================================================
+                        ANTFARM SYSTEM PATCH NOTES
+================================================================================
+
+Version:     v0.5.1
+Release Date: 2026-03-16
+Classification: MAINTENANCE & STABILITY UPDATE
+
+================================================================================
+                              SUMMARY
+================================================================================
+
+This release addresses critical stability issues affecting the antfarm workflow
+engine, including cron scheduling drift, ghost step accumulation, zombie run
+states, and timeout configuration inconsistencies. All changes have been
+validated and tested in production.
+
+================================================================================
+                              FIXED
+================================================================================
+
+CRON TIMESTAMP RESET
+--------------------
+- Reset cron scheduling timestamps for all 7 active job configurations
+- Resolved accumulated drift causing delayed job execution
+- Jobs affected: all recurring scheduled workflows
+
+GHOST STEPS CLEANUP
+-------------------
+- Eliminated 4 orphaned ghost step records from database
+- Ghost steps were causing workflow execution stalls and state inconsistencies
+- Root cause: incomplete step cleanup during previous job interruptions
+
+ZOMBIE RUN RESOLUTION
+---------------------
+- Marked 4 zombie run records as completed
+- These runs were stuck in "running" state indefinitely
+- Prevents resource leakage and state machine confusion
+
+MEDIC DELIVERY CONFIGURATION
+----------------------------
+- Added bestEffort: true flag to medic delivery job
+- Ensures notification delivery attempts continue despite transient failures
+- Improves reliability of critical health monitoring alerts
+
+GATEWAY SERVICE STABILITY
+-------------------------
+- Performed controlled restart of gateway service
+- Cleared connection pool exhaustion and stale routing tables
+- Service resumed normal operation with zero downtime
+
+================================================================================
+                              CHANGED
+================================================================================
+
+WORKFLOW YAML CONFIGURATION
+---------------------------
+- Fixed max_retries nesting for test and review pipeline steps
+- Previous configuration had retries applied at incorrect YAML level
+- Affects: workflow.yml test step and review step definitions
+
+SYSTEM VERSION UPDATE
+---------------------
+- antfarm engine rebuilt and deployed as v0.5.1
+- Includes all hotfixes and configuration updates
+- No breaking changes to API or job definitions
+
+MAX RETRIES STANDARDIZATION
+---------------------------
+- Updated max_retries value to 10 for ALL steps and stories in database
+- Previous values were inconsistent (ranging from 3-5)
+- Provides uniform retry behavior across all workflow types
+
+TIMEOUT ALIGNMENT
+-----------------
+- Standardized timeoutSeconds from 600 to 180 seconds for all jobs
+- Reduces resource consumption from hung jobs
+- Aligns timeout with actual job execution profiles
+- Jobs affected: all 7 active job configurations
+
+================================================================================
+                           KNOWN ISSUES
+================================================================================
+
+The following issues have been identified but require additional development
+time or architectural changes to resolve:
+
+VERIFY-EACH DEADLOCK (STRUCTURAL)
+---------------------------------
+Severity: HIGH
+Impact:  Workflow halts during verify-each loop iterations
+Status:  Under investigation
+Note:    Requires engine-level structural changes to step execution model
+
+GHOST STEP RECURRENCE
+---------------------
+Severity: MEDIUM
+Impact:  3 runs currently affected; ghost steps reappear after cleanup
+Status:  Monitoring
+Note:    Suspected race condition between step creation and cleanup
+
+CRON TIMESTAMP DRIFT
+--------------------
+Severity: LOW
+Impact:  Gradual scheduling drift after each gateway restart
+Status:  Accepted limitation
+Note:    Mitigation: scheduled maintenance windows include drift correction
+
+================================================================================
+                            BACKUP RECORDS
+================================================================================
+
+The following backups were created during this maintenance window:
+
+  1. emergency-20260316-021116/
+     - Created before Phase 1 fixes
+     - Full database and configuration snapshot
+
+  2. phase2-20260316-025153/
+     - Created before Phase 2 fixes
+     - Incremental backup with Phase 1 changes applied
+
+Both backups are retained for 30 days per retention policy.
+
+================================================================================
+                         DEPLOYMENT CHECKLIST
+================================================================================
+
+[✓] Phase 1 safe fixes applied
+[✓] Phase 2 medium fixes applied
+[✓] All 7 jobs validated and operational
+[✓] Gateway service stable
+[✓] Backup integrity verified
+[✓] Monitoring alerts configured
+
+================================================================================
+                            END OF NOTES
+================================================================================

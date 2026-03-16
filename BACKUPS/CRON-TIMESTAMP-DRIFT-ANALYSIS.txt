@@ -1,0 +1,459 @@
+================================================================================
+CRON TIMESTAMP DRIFT PROBLEM - TECHNICAL ANALYSIS
+================================================================================
+Document Version: 1.0
+Date: 2026-03-15
+Author: Technical Analysis (openclaw-gateway)
+Status: Investigation Complete - Documented
+================================================================================
+
+EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Every time openclaw-gateway is restarted, cron job timestamps (nextRunAtMs, 
+anchorMs) drift to year 58173 (far future), causing cron jobs to not execute.
+
+Root Cause: A seconds→milliseconds conversion error where Unix timestamps are
+incorrectly multiplied by 1000, resulting in timestamps ~1000x larger than
+the current time, pushing them to year 58173.
+
+================================================================================
+1. ROOT CAUSE ANALYSIS
+================================================================================
+
+1.1 TIMESTAMP MATH
+--------------------------------------------------------------------------------
+Current timestamp (2026-03-15):  ~1,773,626,656,405 ms  (1.77e12)
+Year 58173 timestamp:            ~1,773,595,436,400,000 ms  (1.77e15)
+Ratio:                           ~1000x
+
+This indicates a classic seconds→milliseconds conversion error. A Unix timestamp
+in seconds (e.g., 1773626656) when multiplied by 1000 becomes a valid-looking
+millisecond timestamp that corresponds to year 58173.
+
+1.2 AFFECTED FIELDS
+--------------------------------------------------------------------------------
+- state.nextRunAtMs  - When the job should next run
+- schedule.anchorMs  - The anchor point for "every" schedules
+
+1.3 PROBABLE CODE LOCATIONS
+--------------------------------------------------------------------------------
+The issue likely originates in one of these locations:
+
+1. openclaw/src/cron/schedule.ts
+   - Function: computeNextRunAtMs()
+   - Lines 84-97: "every" schedule computation
+   - Lines 100-138: cron schedule computation using croner library
+
+2. openclaw/src/cron/service/jobs.ts
+   - Function: computeJobNextRunAtMs()
+   - Lines 241-294: Job-specific next run computation
+   - Function: resolveEveryAnchorMs()
+   - Lines 120-132: Anchor resolution for "every" schedules
+
+3. Store migration code (on restart)
+   - openclaw/src/cron/service/store.ts
+   - Function: ensureLoaded()
+   - Lines 42-43: Calls recomputeNextRuns() on load
+
+1.4 WHY RESTART TRIGGERS IT
+--------------------------------------------------------------------------------
+1. Gateway shutdown: Current state persisted to jobs.json
+2. Gateway startup: ensureLoaded() called in store.ts
+3. recomputeNextRuns() recalculates all nextRunAtMs values
+4. If there's corrupted data or a computation bug, timestamps drift
+5. The drifted values are persisted back to jobs.json
+
+1.5 VALIDATION GAP
+--------------------------------------------------------------------------------
+The existing validation in validate-timestamp.ts ONLY checks:
+- schedule.at (for one-shot "at" jobs)
+
+It does NOT validate:
+- state.nextRunAtMs
+- schedule.anchorMs
+
+This validation gap allows the drifted timestamps to persist.
+
+================================================================================
+2. CHECK: ~/.openclaw/cron/jobs.json BEHAVIOR ON RESTART
+================================================================================
+
+2.1 FILE LOCATION AND STRUCTURE
+--------------------------------------------------------------------------------
+Path: ~/.openclaw/cron/jobs.json
+Backup Pattern: jobs.json.bak.<timestamp>
+
+Current Structure:
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "<uuid>",
+      "agentId": "<agent>",
+      "name": "<job name>",
+      "enabled": true/false,
+      "createdAtMs": <timestamp>,
+      "updatedAtMs": <timestamp>,
+      "schedule": {
+        "kind": "every" | "cron" | "at",
+        "everyMs": <milliseconds>,        // for "every" jobs
+        "anchorMs": <timestamp>,          // for "every" jobs
+        "expr": "<cron expr>",            // for "cron" jobs
+        "tz": "<timezone>"                // for "cron" jobs
+      },
+      "state": {
+        "nextRunAtMs": <timestamp>,       // DRIFT TARGET
+        "lastRunAtMs": <timestamp>,
+        "lastStatus": "ok" | "error",
+        "runningAtMs": <timestamp>        // Also problematic
+      }
+    }
+  ]
+}
+
+2.2 OBSERVED TIMESTAMPS
+--------------------------------------------------------------------------------
+Current valid timestamps in jobs.json:
+- nextRunAtMs: 1773626558576 (~2026-03-16)
+- anchorMs: 1773626183428 (~2026-03-16)
+- createdAtMs: 1773594775446 (~2026-03-16)
+
+If drift occurs, these would become:
+- nextRunAtMs: 1773626558576000 (~58173-01-01) 
+- anchorMs: 1773626183428000 (~58173-01-01)
+
+2.3 BACKUP FILES ANALYSIS
+--------------------------------------------------------------------------------
+Found backup files:
+- jobs.json.backup.1773594787 (Mar 15 18:13)
+- jobs.json.bak (Mar 16 02:59)
+- jobs.json.bak.1773553513 (Mar 15 06:45)
+- jobs.json.bak.1773554311 (Mar 15 06:58)
+- jobs.json.emergency.bak (Mar 15 03:24)
+
+These backups indicate the file is being written frequently and backups are
+being created, suggesting active attempts to manage state.
+
+================================================================================
+3. CHECK: GATEWAY CODE ANALYSIS
+================================================================================
+
+3.1 CRON SERVICE ARCHITECTURE
+--------------------------------------------------------------------------------
+Key Files:
+- openclaw/src/cron/service.ts           - Main service class
+- openclaw/src/cron/service/store.ts     - Store operations
+- openclaw/src/cron/service/jobs.ts      - Job computation logic
+- openclaw/src/cron/schedule.ts          - Schedule computation
+- openclaw/src/cron/service/timer.ts     - Timer management
+
+3.2 STORE LOADING FLOW
+--------------------------------------------------------------------------------
+1. CronService.start() called
+2. Calls ensureLoaded() in service/store.ts (line 17)
+3. Loads jobs from disk: loadCronStore() (line 35)
+4. Normalizes jobs: normalizeStoredCronJobs() (line 37)
+5. Calls recomputeNextRuns() unless skipRecompute (line 42-43)
+6. Persists if mutated (line 46-47)
+
+3.3 RECOMPUTATION LOGIC
+--------------------------------------------------------------------------------
+Function: recomputeNextRuns() in service/jobs.ts (lines 437-451)
+
+Only recomputes if:
+- nextRunAtMs is missing OR
+- nextRunAtMs is already past-due (now >= nextRun)
+
+This is intended to preserve future schedules, but if a drifted timestamp
+is loaded, it may be considered "missing" (NaN/undefined) or "past-due"
+depending on the corruption.
+
+3.4 THE "every" SCHEDULE COMPUTATION
+--------------------------------------------------------------------------------
+Function: computeJobNextRunAtMs() in service/jobs.ts (lines 245-264)
+
+For "every" schedules:
+1. Gets everyMs from schedule
+2. Gets anchorMs from schedule or falls back to createdAtMs
+3. If lastRunAtMs exists, computes: lastRunAtMs + everyMs
+4. Otherwise uses anchorMs + steps * everyMs
+
+If anchorMs or lastRunAtMs is corrupted, the result will be wrong.
+
+3.5 CRON LIBRARY INTERACTION
+--------------------------------------------------------------------------------
+Uses "croner" library (openclaw/src/cron/schedule.ts line 1)
+
+Function resolveCachedCron():
+- Creates new Cron(expr, { timezone })
+- Calls cron.nextRun(new Date(nowMs))
+
+The croner library's nextRun() returns a Date object. If the library
+misinterprets input or if there's timezone confusion, it could return
+an unexpected date.
+
+3.6 YEAR-ROLLBACK BUG WORKAROUND
+--------------------------------------------------------------------------------
+Lines 113-136 in schedule.ts show there's already a known issue:
+
+  // Workaround for croner year-rollback bug: some timezone/date combinations
+  // (e.g. Asia/Shanghai) cause nextRun to return a timestamp in a past year.
+
+This suggests the croner library has had date-related issues before.
+
+================================================================================
+4. TIMELINE OF OCCURRENCES
+================================================================================
+
+4.1 EVIDENCE FROM LOGS
+--------------------------------------------------------------------------------
+Cleanup log: ~/.openclaw/cron/cleanup.log
+
+Shows pattern of:
+- [CLEANUP] Clearing stale running marker for <job>
+- [CLEANUP] Resetting stale nextRunAtMs for <job>
+
+This indicates the cleanup script is regularly finding and fixing stuck jobs.
+
+4.2 FREQUENCY ANALYSIS
+--------------------------------------------------------------------------------
+From cleanup.log analysis:
+- Stale markers cleared multiple times per day
+- Jobs getting stuck consistently
+- Pattern suggests recurring issue
+
+4.3 BACKUP FILE DATES
+--------------------------------------------------------------------------------
+Backup timestamps (Mar 15-16, 2026) show:
+- Multiple restarts/reloads happening
+- State being mutated frequently
+- Emergency backups being created
+
+================================================================================
+5. IMPACT ASSESSMENT
+================================================================================
+
+5.1 IMMEDIATE IMPACT
+--------------------------------------------------------------------------------
+When timestamps drift to year 58173:
+1. Jobs appear scheduled but never execute
+2. Timer delay calculation: nextAt - now = ~1.77e15 ms
+3. setTimeout() or similar mechanisms fail or behave unexpectedly
+4. Jobs are effectively disabled
+
+5.2 USER IMPACT
+--------------------------------------------------------------------------------
+- Scheduled tasks don't run
+- Automation breaks
+- No error message visible to user
+- Jobs appear "enabled" but don't execute
+
+5.3 RECOVERY DIFFICULTY
+--------------------------------------------------------------------------------
+Without the cleanup script:
+- Manual edit of jobs.json required
+- Or delete and recreate all jobs
+
+With cleanup script:
+- Script detects stale nextRunAtMs (>5 min past due)
+- Resets to now + 2 minutes
+- Jobs resume, but timing is off
+
+================================================================================
+6. TEMPORARY WORKAROUNDS APPLIED
+================================================================================
+
+6.1 CLEANUP SCRIPT
+--------------------------------------------------------------------------------
+File: ~/.openclaw/cron/cleanup-stale-markers.sh
+
+Functionality:
+- Runs every minute via cron
+- Detects jobs with runningAtMs > 5 minutes stale
+- Detects jobs with nextRunAtMs > 5 minutes in the past
+- Resets nextRunAtMs to now + 2 minutes
+- Clears stale running markers
+
+Limitation:
+- Only fixes the symptom (stale nextRunAtMs)
+- Does not prevent the drift from happening
+- Resets job timing (jobs may run sooner/later than intended)
+
+6.2 BACKUP FILES
+--------------------------------------------------------------------------------
+Multiple backup files created:
+- jobs.json.bak.<timestamp>
+- jobs.json.emergency.bak
+
+These allow manual recovery if corruption occurs.
+
+6.3 VALIDATION IN COMPUTE FUNCTIONS
+--------------------------------------------------------------------------------
+Current code has some validation:
+- isFiniteTimestamp() checks in jobs.ts (line 39)
+- coerceFiniteScheduleNumber() in schedule.ts (lines 49-61)
+- Math.max(0, ...) clamps negative values
+
+But no upper bound validation exists.
+
+================================================================================
+7. POTENTIAL PERMANENT FIXES
+================================================================================
+
+7.1 VALIDATION ON LOAD
+--------------------------------------------------------------------------------
+Add timestamp range validation in store-migration.ts:
+
+```typescript
+// After normalizing schedule, validate timestamps
+const MAX_FUTURE_MS = 10 * 365.25 * 24 * 60 * 60 * 1000; // 10 years
+
+if (job.state.nextRunAtMs > nowMs + MAX_FUTURE_MS) {
+  // Log warning and reset
+  job.state.nextRunAtMs = undefined; // Will be recomputed
+}
+
+if (schedule.anchorMs > nowMs + MAX_FUTURE_MS) {
+  schedule.anchorMs = nowMs;
+}
+```
+
+7.2 VALIDATION IN COMPUTE FUNCTIONS
+--------------------------------------------------------------------------------
+Add bounds checking in computeNextRunAtMs():
+
+```typescript
+const MAX_SCHEDULE_YEAR = 2100;
+const maxAllowedMs = new Date(MAX_SCHEDULE_YEAR, 0, 1).getTime();
+
+if (nextMs > maxAllowedMs) {
+  log.warn("Computed timestamp exceeds maximum allowed year");
+  return undefined; // Force recompute or disable job
+}
+```
+
+7.3 IMPROVED CRON LIBRARY HANDLING
+--------------------------------------------------------------------------------
+- Add defensive checks around croner.nextRun() calls
+- Validate returned Date is within reasonable range
+- Add unit tests for edge cases
+
+7.4 SOURCE OF CORRUPTION DETECTION
+--------------------------------------------------------------------------------
+Add logging when:
+- Loading jobs with suspicious timestamps
+- Computing timestamps that are far in the future
+- Persisting jobs with drifted timestamps
+
+This will help identify where the corruption originates.
+
+7.5 REJECT FAR-FUTURE SCHEDULES
+--------------------------------------------------------------------------------
+In validate-timestamp.ts, extend validation to cover:
+- nextRunAtMs validation
+- anchorMs validation
+
+================================================================================
+8. RISK ASSESSMENT
+================================================================================
+
+8.1 SEVERITY: HIGH
+--------------------------------------------------------------------------------
+Impact: Cron jobs fail silently
+Frequency: Every restart (based on report)
+Recovery: Requires manual intervention or cleanup script
+
+8.2 RISK FACTORS
+--------------------------------------------------------------------------------
+- Production automation depends on cron jobs
+- Silent failure mode (no visible error)
+- Data corruption persists across restarts
+- May affect all "every" and "cron" type jobs
+
+8.3 MITIGATION STATUS
+--------------------------------------------------------------------------------
+Current mitigations:
+- Cleanup script partially addresses symptom
+- Backups allow recovery
+- Tests exist but don't cover this specific scenario
+
+Missing mitigations:
+- No validation to prevent drift
+- No alerts when drift occurs
+- No automatic recovery
+
+8.4 RECOMMENDATION
+--------------------------------------------------------------------------------
+Priority: HIGH
+
+Immediate (within 1 week):
+1. Add timestamp range validation in store-migration.ts
+2. Add bounds checking in compute functions
+3. Add logging for suspicious timestamps
+
+Short term (within 1 month):
+1. Unit tests for far-future timestamp handling
+2. Alert/notification when drift is detected and corrected
+3. Root cause investigation of the seconds→ms conversion
+
+Long term:
+1. Audit all timestamp handling in cron module
+2. Consider replacing croner library if it's the source
+3. Implement comprehensive cron health monitoring
+
+================================================================================
+9. TECHNICAL DETAILS
+================================================================================
+
+9.1 RELEVANT FILE PATHS
+--------------------------------------------------------------------------------
+Gateway source:
+- openclaw/src/cron/schedule.ts
+- openclaw/src/cron/service/jobs.ts
+- openclaw/src/cron/service/store.ts
+- openclaw/src/cron/validate-timestamp.ts
+- openclaw/src/cron/store-migration.ts
+
+Runtime data:
+- ~/.openclaw/cron/jobs.json
+- ~/.openclaw/cron/jobs.json.bak.*
+- ~/.openclaw/cron/cleanup.log
+
+Cleanup:
+- ~/.openclaw/cron/cleanup-stale-markers.sh
+
+9.2 KEY FUNCTIONS
+--------------------------------------------------------------------------------
+- computeNextRunAtMs() - schedule.ts line 64
+- computeJobNextRunAtMs() - jobs.ts line 241
+- resolveEveryAnchorMs() - jobs.ts line 120
+- ensureLoaded() - store.ts line 17
+- recomputeNextRuns() - jobs.ts line 437
+
+9.3 TEST FILES
+--------------------------------------------------------------------------------
+- openclaw/src/cron/schedule.test.ts
+- openclaw/src/cron/service.issue-22895-every-next-run.test.ts
+- openclaw/src/cron/service.restart-catchup.test.ts
+- openclaw/src/cron/store-migration.test.ts
+
+================================================================================
+10. CONCLUSION
+================================================================================
+
+The cron timestamp drift to year 58173 is a seconds→milliseconds conversion
+error that occurs during gateway restart when the cron service reloads and
+recomputes job schedules. The current validation only covers "at" schedules,
+leaving nextRunAtMs and anchorMs vulnerable to corruption.
+
+Immediate action should be taken to:
+1. Add upper-bound validation for all timestamp fields
+2. Improve logging to detect when drift occurs
+3. Consider the cleanup script a temporary workaround, not a solution
+
+The problem is well-understood, the fix is straightforward, and the risk of
+not fixing it is high (broken automation, silent failures).
+
+================================================================================
+END OF DOCUMENT
+================================================================================

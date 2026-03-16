@@ -1,0 +1,902 @@
+================================================================================
+   PHASE 3 DANGEROUS FIXES - COMPREHENSIVE ANALYSIS
+   OpenClaw Antfarm Workflow System
+================================================================================
+   Created: 2026-03-16
+   Analysis Type: CRITICAL SYSTEM FIXES
+   Risk Level: HIGH - DANGEROUS CHANGES
+================================================================================
+
+⚠️  WARNING ⚠️
+This document describes changes that could BREAK THE ENTIRE SYSTEM.
+Read completely before attempting any fixes.
+Have backups ready. Have rollback plan. Test on non-production first.
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+SYSTEM STATUS (Current):
+- 6 workflow runs actively progressing
+- 3 runs in "ghost" state (running but stuck)
+- 1 run permanently failed
+- Cron jobs stable (every 5 min)
+
+CRITICAL ISSUES IDENTIFIED:
+┌────────────────────────────────┬────────────┬──────────────────────────────┐
+│ Issue                          │ Criticality│ Impact                       │
+├────────────────────────────────┼────────────┼──────────────────────────────┤
+│ 1. Ghost Step Deadlock         │ HIGH       │ 3 runs stuck, limits capacity│
+│ 2. Failed Run (unresumable)    │ MEDIUM     │ 1 run lost                   │
+│ 3. Cron Timestamp Drift        │ CRITICAL   │ System stops on restart      │
+└────────────────────────────────┴────────────┴──────────────────────────────┘
+
+================================================================================
+ISSUE #1: GHOST STEP DEADLOCK (HIGH CRITICALITY)
+================================================================================
+
+1.1 PROBLEM DESCRIPTION
+-----------------------
+Three workflow runs are stuck in a "ghost" state where:
+- Run status = 'running'
+- Step 'implement' status = 'running'
+- current_story_id = NULL (no story being processed)
+- Step 'verify' status = 'pending'
+
+CURRENT GHOST RUNS (3):
+┌────────┬─────────────────────────────────────┬──────────────────────┬────────┐
+│ Run #  │ Title                               │ Ghost Since          │ Retry  │
+├────────┼─────────────────────────────────────┼──────────────────────┼────────┤
+│ #41    │ "Очистить проект BOT-ROZIGRISH..."   │ 2026-03-16 01:23:31  │ 1      │
+│ #57    │ "Добавить мультиязычность..."        │ 2026-03-16 01:31:20  │ 0      │
+│ #58    │ "Реализовать поддержку типов..."     │ 2026-03-16 01:43:11  │ 0      │
+└────────┴─────────────────────────────────────┴──────────────────────┴────────┘
+
+1.2 ROOT CAUSE ANALYSIS
+-----------------------
+The ghost step problem is a STRUCTURAL ISSUE in the workflow engine's step 
+claiming mechanism combined with how loop steps work.
+
+STEP CLAIMING SQL QUERY (from antfarm source):
+```sql
+SELECT s.id, s.step_id, s.run_id, ...
+FROM steps s
+JOIN runs r ON r.id = s.run_id
+WHERE s.agent_id = ? AND s.status = 'pending'
+  AND r.status NOT IN ('failed', 'cancelled')
+  AND NOT EXISTS (
+    SELECT 1 FROM steps prev
+    WHERE prev.run_id = s.run_id
+      AND prev.step_index < s.step_index
+      AND prev.status NOT IN ('done', 'skipped')
+  )
+```
+
+THE PROBLEM:
+1. 'implement' step is a loop step that processes stories sequentially
+2. While processing, step status stays 'running'
+3. 'verify' step comes after 'implement' in step_index
+4. SQL query requires ALL previous steps to be 'done' before claiming
+5. 'implement' never becomes 'done' until ALL stories complete
+6. When a story completes, implement should transition to verify
+7. But verify can't be claimed because implement is still 'running'
+8. Deadlock occurs - implement waiting for verify, verify blocked
+
+1.3 WHY GHOST STEPS OCCUR
+--------------------------
+When implement finishes a story:
+- It sets current_story_id = NULL temporarily
+- Expects to either get next story OR transition to verify
+- If transition fails (deadlock), implement stays 'running'
+- But nothing is being processed (current_story_id = NULL)
+- Result: GHOST STEP - appears running but doing nothing
+
+1.4 FIX OPTIONS
+---------------
+
+OPTION A: Remove verifyEach Pattern (ARCHITECTURAL CHANGE)
+═══════════════════════════════════════════════════════════
+Description: 
+  Remove per-story verification, run verify only after ALL stories complete.
+
+Implementation:
+  1. Modify workflow.yml to remove verify_each/verify_step from implement
+  2. Change verify step to run once after implement completes
+  3. Rebuild antfarm if necessary
+  4. Update loop_config in database for existing runs
+
+Pros:
+  ✅ Solves root cause permanently
+  ✅ Simpler workflow logic
+  ✅ No database-level fixes needed ongoing
+
+Cons:
+  ❌ Changes workflow semantics (verify runs once, not per-story)
+  ❌ May break runs currently in progress
+  ❌ Requires antfarm rebuild
+  ❌ Risk of introducing new bugs
+
+Risk Assessment: 🔴 HIGH
+  - Workflow logic change could break existing runs
+  - Database loop_config may need migration
+  - Verify behavior changes significantly
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION B: Make Both Steps Loop Steps (PARALLEL LOOPS)
+══════════════════════════════════════════════════════
+Description:
+  Convert verify to also be a loop step that processes stories in parallel
+  or sequence with implement.
+
+Implementation:
+  1. Change verify step type to 'loop'
+  2. Configure to iterate over completed stories
+  3. Adjust completion criteria
+  4. Test thoroughly
+
+Pros:
+  ✅ Maintains per-story verification
+  ✅ Cleaner architecture
+  ✅ No step blocking issues
+
+Cons:
+  ❌ Complex to implement correctly
+  ❌ Requires careful ordering (verify can't run before implement)
+  ❌ May cause race conditions
+  ❌ Significant workflow redesign
+
+Risk Assessment: 🔴 HIGH
+  - Complex synchronization logic needed
+  - Race conditions possible
+  - Requires extensive testing
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION C: Manual Cleanup Forever (WORKAROUND)
+══════════════════════════════════════════════
+Description:
+  Keep current workflow, periodically clean up ghost steps manually.
+
+Implementation:
+  1. Create monitoring script to detect ghost steps
+  2. Reset ghost steps to 'pending' periodically
+  3. Accept 3 runs will always be stuck
+
+Pros:
+  ✅ No code changes
+  ✅ No risk of breaking existing runs
+  ✅ Can be automated
+
+Cons:
+  ❌ Permanent capacity reduction (6/10 runs usable)
+  ❌ Ongoing maintenance burden
+  ❌ Not a real fix
+  ❌ Ghost runs accumulate over time
+
+Risk Assessment: 🟢 LOW
+  - No code changes
+  - But permanent capacity loss
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION D: Step State Machine Fix (ENGINE CHANGE)
+════════════════════════════════════════════════
+Description:
+  Modify antfarm step claiming logic to allow "waiting" steps to be claimed
+  even if previous loop step is "running" but has no current work.
+
+Implementation:
+  1. Modify claimStep() SQL query
+  2. Add condition: OR (prev.type='loop' AND prev.current_story_id IS NULL)
+  3. Rebuild antfarm
+  4. Test thoroughly
+
+Pros:
+  ✅ Fixes root cause at engine level
+  ✅ No workflow changes needed
+  ✅ Benefits all workflow types
+
+Cons:
+  ❌ Requires antfarm engine modification
+  ❌ Risk of breaking other workflows
+  ❌ Complex testing required
+
+Risk Assessment: 🔴 CRITICAL
+  - Engine-level changes are dangerous
+  - Could affect all workflows
+  - Requires deep understanding of antfarm internals
+
+1.5 RECOMMENDATION FOR ISSUE #1
+--------------------------------
+RECOMMENDED: Option C (Manual Cleanup) as IMMEDIATE workaround
+CONSIDER: Option A for LONG-TERM fix after testing
+
+Justification:
+- System is partially functional with 6/10 runs working
+- Options A, B, D are high-risk changes that could break everything
+- Manual cleanup buys time to test architectural changes properly
+- Can implement Option A on NEW runs first (hybrid approach)
+
+================================================================================
+ISSUE #2: FAILED RUN #1 (MEDIUM CRITICALITY)
+================================================================================
+
+2.1 PROBLEM DESCRIPTION
+-----------------------
+Run 30f53a43-d548-456f-ad91-08022c0afbc2 is in 'failed' state and cannot
+resume despite having remaining retries.
+
+FAILED STEP DETAILS:
+- Step ID: f004c1ce-0a6a-4ede-b6c6-421dfe95e5b6
+- Status: failed
+- Retry Count: 0/10 (retries exhausted or not configured correctly)
+- Last Update: 2026-03-15 19:43:08
+
+2.2 ROOT CAUSE
+--------------
+The step failed and either:
+1. max_retries was reached, OR
+2. on_fail handler not properly configured, OR
+3. Retry logic has a bug (nested max_retries issue in workflow.yml)
+
+2.3 FIX OPTIONS
+---------------
+
+OPTION A: Reset Retry Count (QUICK FIX)
+═══════════════════════════════════════
+Implementation:
+```sql
+UPDATE steps 
+SET retry_count = 0, 
+    status = 'pending',
+    updated_at = datetime('now')
+WHERE id = 'f004c1ce-0a6a-4ede-b6c6-421dfe95e5b6';
+```
+
+Pros: Immediate, simple, low risk
+Cons: May fail again for same reason
+Risk: 🟢 LOW
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION B: Mark Run Complete (ACCEPT FAILURE)
+════════════════════════════════════════════
+Implementation:
+```sql
+UPDATE runs 
+SET status = 'completed',
+    completed_at = datetime('now')
+WHERE id = '30f53a43-d548-456f-ad91-08022c0afbc2';
+```
+
+Pros: Clean state, moves on
+Cons: Loses any progress
+Risk: 🟢 LOW
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION C: Fix Workflow Nesting Bug
+══════════════════════════════════
+Problem in workflow.yml:
+```yaml
+on_fail:
+  retry_step: implement
+  max_retries: 2        # <-- max_retries INSIDE on_fail (WRONG)
+  on_exhausted:
+    escalate_to: human
+```
+
+Should be:
+```yaml
+max_retries: 2          # <-- max_retries at step level
+on_fail:
+  retry_step: implement
+  on_exhausted:
+    escalate_to: human
+```
+
+Pros: Fixes root cause for future runs
+Cons: Doesn't help current failed run
+Risk: 🟡 MEDIUM (could affect other runs)
+
+2.4 RECOMMENDATION FOR ISSUE #2
+--------------------------------
+RECOMMENDED: Option A (Reset Retry Count) for this run
+AND Option C (Fix Nesting) for future runs
+
+Justification:
+- Reset retry allows immediate recovery attempt
+- Nesting fix prevents future issues
+- Both are low-risk changes
+
+================================================================================
+ISSUE #3: CRON TIMESTAMP DRIFT ON RESTART (CRITICAL)
+================================================================================
+
+3.1 PROBLEM DESCRIPTION
+-----------------------
+Every time the OpenClaw gateway restarts, cron job timestamps drift.
+The nextRunAtMs and anchorMs values jump to the future, causing cron jobs
+to stop executing until that future time is reached.
+
+CURRENT CRON STATE (Sample):
+```
+Current timestamp: 1773626617300
+nextRunAtMs:       1773626558576 (5 min)  ← Past, OK
+anchorMs:          1773626183428 (44 min) ← Recent restart
+```
+
+After restart WITHOUT FIX, timestamps become:
+```
+nextRunAtMs:       1773900000000 (3+ days in future)
+anchorMs:          1773900000000 (3+ days in future)
+```
+
+3.2 ROOT CAUSE
+--------------
+UNKNOWN - Root cause not yet identified.
+
+HYPOTHESIS 1: Clock Skew on Restart
+- Gateway restart causes system clock to temporarily report wrong time
+- Cron service reads wrong time and schedules jobs in future
+- Clock corrects, but timestamps remain wrong
+
+HYPOTHESIS 2: Timezone Conversion Bug
+- JavaScript Date() using different timezone on startup
+- Conversion error pushes timestamps to future
+
+HYPOTHESIS 3: Persistence Bug
+- Cron state not properly persisted
+- On restart, default/future timestamps loaded
+
+HYPOTHESIS 4: NTP Sync Issue
+- System clock resets on restart
+- NTP sync causes jump
+- Cron timestamps calculated during unsynced period
+
+3.3 WORKAROUND (CURRENTLY APPLIED)
+----------------------------------
+Every restart requires:
+```bash
+# Get current timestamp
+NOW_MS=$(node -e "console.log(Date.now())")
+
+# Edit ~/.openclaw/cron/jobs.json
+# Reset nextRunAtMs and anchorMs for all enabled jobs to NOW_MS + stagger
+```
+
+3.4 FIX OPTIONS
+---------------
+
+OPTION A: Startup Script Fix (AUTOMATED WORKAROUND)
+════════════════════════════════════════════════════
+Implementation:
+1. Create cron-reset.sh script
+2. Script runs on every gateway startup
+3. Automatically resets timestamps to current time
+4. Install as launchctl service dependency
+
+Pros:
+  ✅ Fully automated
+  ✅ No manual intervention needed
+  ✅ Low risk
+
+Cons:
+  ❌ Doesn't fix root cause
+  ❌ Still a workaround
+
+Risk Assessment: 🟢 LOW
+  - Simple timestamp reset script
+  - Can be tested thoroughly
+  - Reversible
+
+Script:
+```bash
+#!/bin/bash
+# ~/.openclaw/cron/reset-on-startup.sh
+
+NODE_CMD="node -e 'console.log(Date.now())'"
+NOW_MS=$(eval $NODE_CMD)
+
+# Backup first
+cp ~/.openclaw/cron/jobs.json ~/.openclaw/cron/jobs.json.bak.$(date +%s)
+
+# Use node to modify JSON
+node << 'EOF'
+const fs = require('fs');
+const path = '/Users/maksimdementev/.openclaw/cron/jobs.json';
+const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+const now = Date.now();
+
+let stagger = 0;
+const STAGGER_MS = 30000; // 30 seconds between jobs
+
+data.jobs.forEach(job => {
+  if (job.enabled && job.schedule) {
+    if (job.schedule.anchorMs) {
+      job.schedule.anchorMs = now + stagger;
+    }
+    if (job.state && job.state.nextRunAtMs) {
+      job.state.nextRunAtMs = now + stagger;
+    }
+    stagger += STAGGER_MS;
+  }
+});
+
+fs.writeFileSync(path, JSON.stringify(data, null, 2));
+console.log('Cron timestamps reset at', new Date(now).toISOString());
+EOF
+```
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION B: Fix Cron Engine (ROOT CAUSE)
+══════════════════════════════════════
+Investigate and fix the actual bug in OpenClaw's cron implementation.
+
+Areas to investigate:
+1. Timestamp calculation on startup
+2. Timezone handling
+3. Persistence logic
+4. Clock synchronization
+
+Pros:
+  ✅ Fixes actual problem
+  ✅ No workarounds needed
+
+Cons:
+  ❌ Unknown scope
+  ❌ Requires OpenClaw source code access
+  ❌ High complexity
+
+Risk Assessment: 🔴 HIGH
+  - Unknown root cause
+  - Requires deep system knowledge
+  - Could introduce new bugs
+
+─────────────────────────────────────────────────────────────────────────────
+
+OPTION C: Monitor + Alert (DETECTION)
+═════════════════════════════════════
+Implementation:
+1. Create monitoring service
+2. Check if nextRunAtMs > NOW_MS + 1 hour
+3. Alert admin to run reset script
+
+Pros:
+  ✅ Simple
+  ✅ No direct system changes
+
+Cons:
+  ❌ Still manual intervention
+  ❌ Alert fatigue
+
+Risk Assessment: 🟢 LOW
+
+3.5 RECOMMENDATION FOR ISSUE #3
+--------------------------------
+IMMEDIATE: Implement Option A (Startup Script)
+ONGOING: Investigate Option B (Root Cause) in background
+
+Justification:
+- System is fragile without automatic fix
+- Option A provides immediate relief
+- Low risk, reversible
+- Allows time for proper root cause analysis
+
+================================================================================
+RISK MATRIX
+================================================================================
+
+┌──────────────────────────┬───────────┬─────────────┬────────────┬──────────┐
+│ Issue                    │ Impact    │ Probability │ Risk Level │ Priority │
+├──────────────────────────┼───────────┼─────────────┼────────────┼──────────┤
+│ Ghost Step Deadlock      │ High      │ Certain     │ HIGH       │ P1       │
+│ Failed Run #1            │ Medium    │ N/A         │ MEDIUM     │ P2       │
+│ Cron Timestamp Drift     │ Critical  │ On Restart  │ CRITICAL   │ P0       │
+└──────────────────────────┴───────────┴─────────────┴────────────┴──────────┘
+
+================================================================================
+OVERALL RECOMMENDATIONS
+================================================================================
+
+SHORT-TERM (Next 24-48 hours):
+──────────────────────────────
+1. Implement cron reset startup script (Issue #3) - CRITICAL
+2. Reset retry count on failed run (Issue #2)
+3. Document ghost step cleanup procedure (Issue #1)
+4. Create backup before any changes
+
+MEDIUM-TERM (Next 1-2 weeks):
+─────────────────────────────
+1. Test Option A (Remove verifyEach) on NEW workflow runs
+2. If stable, apply to main workflow
+3. Fix max_retries nesting bug in workflow.yml
+4. Investigate cron timestamp drift root cause
+
+LONG-TERM (Next month):
+───────────────────────
+1. Full workflow architecture review
+2. Implement proper step state machine fix
+3. Add comprehensive monitoring
+4. Document all procedures
+
+================================================================================
+STEP-BY-STEP IMPLEMENTATION PLAN
+================================================================================
+
+PHASE 3A: IMMEDIATE FIXES (Do First)
+─────────────────────────────────────
+
+STEP 3A.1: Backup Current State
+═══════════════════════════════
+```bash
+# Create timestamped backup
+BACKUP_DIR="$HOME/.openclaw/backups/phase3-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$BACKUP_DIR"
+
+# Backup database
+cp "$HOME/.openclaw/antfarm/antfarm.db" "$BACKUP_DIR/"
+
+# Backup cron config
+cp "$HOME/.openclaw/cron/jobs.json" "$BACKUP_DIR/"
+
+# Backup workflow
+WORKFLOW_PATH="$HOME/.openclaw/workspace/antfarm/workflows/feature-dev/workflow.yml"
+cp "$WORKFLOW_PATH" "$BACKUP_DIR/"
+
+# Create manifest
+cat > "$BACKUP_DIR/BACKUP_MANIFEST.txt" << EOF
+Backup Type: Phase 3 Pre-Fix
+Created: $(date)
+Contains:
+- antfarm.db (full state)
+- jobs.json (cron configuration)
+- workflow.yml (workflow definition)
+EOF
+
+echo "Backup created at: $BACKUP_DIR"
+```
+
+STEP 3A.2: Fix Failed Run #1
+════════════════════════════
+```bash
+# Reset retry count to allow resume
+sqlite3 "$HOME/.openclaw/antfarm/antfarm.db" << 'EOF'
+UPDATE steps 
+SET retry_count = 0, 
+    status = 'pending',
+    updated_at = datetime('now')
+WHERE id = 'f004c1ce-0a6a-4ede-b6c6-421dfe95e5b6';
+
+-- Verify
+SELECT id, status, retry_count, max_retries 
+FROM steps 
+WHERE id = 'f004c1ce-0a6a-4ede-b6c6-421dfe95e5b6';
+EOF
+```
+
+STEP 3A.3: Create Cron Reset Script
+════════════════════════════════════
+```bash
+# Create the startup script
+cat > "$HOME/.openclaw/cron/reset-on-startup.sh" << 'SCRIPT'
+#!/bin/bash
+# OpenClaw Cron Timestamp Reset Script
+# Run automatically on gateway startup
+
+set -e
+
+LOG_FILE="$HOME/.openclaw/cron/startup-reset.log"
+JOBS_FILE="$HOME/.openclaw/cron/jobs.json"
+NOW=$(date +%Y%m%d-%H%M%S)
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
+
+log "Starting cron timestamp reset..."
+
+if [ ! -f "$JOBS_FILE" ]; then
+    log "ERROR: jobs.json not found at $JOBS_FILE"
+    exit 1
+fi
+
+# Backup
+BACKUP_FILE="$JOBS_FILE.bak.startup.$NOW"
+cp "$JOBS_FILE" "$BACKUP_FILE"
+log "Backup created: $BACKUP_FILE"
+
+# Reset timestamps
+node << 'NODESCRIPT'
+const fs = require('fs');
+const path = '/Users/maksimdementev/.openclaw/cron/jobs.json';
+
+let data;
+try {
+    data = JSON.parse(fs.readFileSync(path, 'utf8'));
+} catch (e) {
+    console.error('Failed to parse jobs.json:', e.message);
+    process.exit(1);
+}
+
+const now = Date.now();
+let stagger = 0;
+const STAGGER_MS = 30000; // 30 seconds
+let resetCount = 0;
+
+data.jobs.forEach(job => {
+    if (job.enabled) {
+        // Reset anchorMs
+        if (job.schedule && job.schedule.anchorMs) {
+            job.schedule.anchorMs = now + stagger;
+        }
+        
+        // Reset nextRunAtMs
+        if (job.state && job.state.nextRunAtMs) {
+            job.state.nextRunAtMs = now + stagger;
+        }
+        
+        stagger += STAGGER_MS;
+        resetCount++;
+    }
+});
+
+fs.writeFileSync(path, JSON.stringify(data, null, 2));
+console.log(`Reset ${resetCount} enabled jobs`);
+console.log(`Anchor time set to: ${new Date(now).toISOString()}`);
+NODESCRIPT
+
+if [ $? -eq 0 ]; then
+    log "Cron timestamps reset successfully"
+else
+    log "ERROR: Failed to reset timestamps"
+    # Restore backup
+    cp "$BACKUP_FILE" "$JOBS_FILE"
+    log "Restored from backup"
+    exit 1
+fi
+SCRIPT
+
+chmod +x "$HOME/.openclaw/cron/reset-on-startup.sh"
+echo "Script created at: $HOME/.openclaw/cron/reset-on-startup.sh"
+```
+
+STEP 3A.4: Test Cron Reset Script
+═════════════════════════════════
+```bash
+# First, test without modifying
+bash -n "$HOME/.openclaw/cron/reset-on-startup.sh"
+
+# Run dry-run (script will still modify, but we have backup)
+echo "Current nextRunAtMs:"
+grep -A2 "\"state\":" "$HOME/.openclaw/cron/jobs.json" | grep "nextRunAtMs" | head -5
+
+# Run the script
+"$HOME/.openclaw/cron/reset-on-startup.sh"
+
+# Verify
+DATE=$(date +%Y%m%d)
+echo "New nextRunAtMs:"
+grep -A2 "\"state\":" "$HOME/.openclaw/cron/jobs.json" | grep "nextRunAtMs" | head -5
+```
+
+STEP 3A.5: Document Ghost Step Cleanup
+══════════════════════════════════════
+```bash
+# Create cleanup script for future use
+cat > "$HOME/.openclaw/cleanup-ghost-steps.sh" << 'SCRIPT'
+#!/bin/bash
+# Ghost Step Cleanup Script
+# Run manually when ghost steps accumulate
+
+DB="$HOME/.openclaw/antfarm/antfarm.db"
+LOG="$HOME/.openclaw/logs/ghost-cleanup.log"
+mkdir -p "$(dirname "$LOG")"
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG"
+}
+
+# Find ghost steps
+log "Finding ghost steps..."
+
+GHOST_STEPS=$(sqlite3 "$DB" << 'EOF'
+SELECT id, run_id, step_id, datetime(updated_at) 
+FROM steps 
+WHERE status='running' 
+  AND type='loop' 
+  AND current_story_id IS NULL;
+EOF
+)
+
+if [ -z "$GHOST_STEPS" ]; then
+    log "No ghost steps found"
+    exit 0
+fi
+
+log "Found ghost steps:"
+echo "$GHOST_STEPS" | while IFS='|' read -r id run_id step_id updated; do
+    log "  Step $id (run: $run_id, step: $step_id, updated: $updated)"
+done
+
+# Backup before cleanup
+cp "$DB" "$DB.backup.ghost.$(date +%s)"
+
+# Reset ghost steps to pending
+log "Resetting ghost steps..."
+sqlite3 "$DB" << 'EOF'
+UPDATE steps
+SET status = 'pending',
+    running_at_ms = NULL,
+    claimed_by_agent = NULL,
+    updated_at = datetime('now')
+WHERE status = 'running' 
+  AND type = 'loop' 
+  AND current_story_id IS NULL;
+
+SELECT changes() as reset_count;
+EOF
+
+log "Ghost step cleanup complete"
+SCRIPT
+
+chmod +x "$HOME/.openclaw/cleanup-ghost-steps.sh"
+echo "Cleanup script created"
+```
+
+================================================================================
+ROLLBACK PROCEDURES
+================================================================================
+
+If anything goes wrong, here's how to rollback:
+
+ROLLBACK STEP 1: Stop Gateway
+══════════════════════════════
+```bash
+launchctl stop com.openclaw.gateway
+```
+
+ROLLBACK STEP 2: Restore Database
+═════════════════════════════════
+```bash
+# Find latest backup
+LATEST_BACKUP=$(ls -td "$HOME/.openclaw/backups/"*/ | head -1)
+echo "Restoring from: $LATEST_BACKUP"
+
+# Restore database
+cp "$LATEST_BACKUP/antfarm.db" "$HOME/.openclaw/antfarm/"
+
+# Restore cron config
+cp "$LATEST_BACKUP/jobs.json" "$HOME/.openclaw/cron/"
+
+# Restore workflow (if modified)
+if [ -f "$LATEST_BACKUP/workflow.yml" ]; then
+    WORKFLOW_PATH="$HOME/.openclaw/workspace/antfarm/workflows/feature-dev/workflow.yml"
+    cp "$LATEST_BACKUP/workflow.yml" "$WORKFLOW_PATH"
+fi
+```
+
+ROLLBACK STEP 3: Start Gateway
+══════════════════════════════
+```bash
+launchctl start com.openclaw.gateway
+
+# Verify
+sleep 5
+launchctl list | grep openclaw
+```
+
+ROLLBACK STEP 4: Verify State
+═════════════════════════════
+```bash
+# Check cron jobs
+node "$HOME/.openclaw/workspace/antfarm/dist/cli/cli.js" cron status 2>/dev/null || true
+
+# Check workflow runs
+sqlite3 "$HOME/.openclaw/antfarm/antfarm.db" "SELECT status, COUNT(*) FROM runs GROUP BY status;"
+```
+
+================================================================================
+VERIFICATION CHECKLIST
+================================================================================
+
+After any fix, verify:
+
+□ Cron jobs are scheduled correctly
+  ⎋ grep nextRunAtMs ~/.openclaw/cron/jobs.json | head -3
+
+□ No timestamps in distant future
+  ⎋ NOW=$(date +%s000); cat ~/.openclaw/cron/jobs.json | grep nextRunAtMs | \
+         awk -F: '{print $2}' | tr -d ' ,' | while read ts; do \
+         if [ "$ts" -gt "$((NOW + 3600000))" ]; then echo "FUTURE: $ts"; fi; done
+
+□ Running runs count is expected
+  ⎋ sqlite3 ~/.openclaw/antfarm/antfarm.db \
+         "SELECT status, COUNT(*) FROM runs GROUP BY status;"
+
+□ No ghost steps
+  ⎋ sqlite3 ~/.openclaw/antfarm/antfarm.db \
+         "SELECT COUNT(*) FROM steps WHERE status='running' AND type='loop' \
+          AND current_story_id IS NULL;"
+
+□ Failed run recovered (if applicable)
+  ⎋ sqlite3 ~/.openclaw/antfarm/antfarm.db \
+         "SELECT status FROM steps WHERE id='f004c1ce-0a6a-4ede-b6c6-421dfe95e5b6';"
+
+□ Gateway is responsive
+  ⎋ launchctl list | grep openclaw
+
+================================================================================
+EMERGENCY CONTACTS & RESOURCES
+================================================================================
+
+BACKUP LOCATIONS:
+- Latest: ~/.openclaw/backups/phase2-20260316-025153/
+- Emergency: ~/.openclaw/backups/emergency-20260316-021116/
+
+CRITICAL FILES:
+- Database: ~/.openclaw/antfarm/antfarm.db
+- Cron Config: ~/.openclaw/cron/jobs.json
+- Workflow: ~/.openclaw/workspace/antfarm/workflows/feature-dev/workflow.yml
+
+LOGS:
+- Cron: ~/.openclaw/cron.log
+- Gateway: ~/.openclaw/gateway.log
+- Session Cleanup: ~/.openclaw/session-cleanup.log
+
+DIAGNOSTIC QUERIES:
+```sql
+-- Ghost steps
+SELECT id, run_id, step_id, datetime(updated_at) 
+FROM steps 
+WHERE status='running' AND type='loop' AND current_story_id IS NULL;
+
+-- Run status counts
+SELECT status, COUNT(*) FROM runs GROUP BY status;
+
+-- Step status counts  
+SELECT status, COUNT(*) FROM steps GROUP BY status;
+
+-- Running run details
+SELECT r.id, r.status, r.title, COUNT(s.id) as steps,
+       SUM(CASE WHEN s.status='done' THEN 1 ELSE 0 END) as done
+FROM runs r
+LEFT JOIN steps s ON s.run_id = r.id
+WHERE r.status = 'running'
+GROUP BY r.id;
+```
+
+================================================================================
+CONCLUSION
+================================================================================
+
+The OpenClaw Antfarm system has three critical issues requiring attention:
+
+1. GHOST STEP DEADLOCK - Most complex, requires architectural decision
+   → RECOMMENDATION: Manual cleanup (Option C) + gradual workflow migration
+
+2. FAILED RUN #1 - Simple to fix
+   → RECOMMENDATION: Reset retry count immediately
+
+3. CRON TIMESTAMP DRIFT - Most urgent
+   → RECOMMENDATION: Implement startup script immediately
+
+The system is currently operational but fragile. The startup script for
+cron timestamps is the highest priority as it prevents system failure
+on any restart.
+
+Proceed with caution. Test each change. Have backups ready.
+
+================================================================================
+DOCUMENT VERSION HISTORY
+================================================================================
+
+v1.0 - 2026-03-16 - Initial analysis
+      Author: AI Assistant
+      Status: FINAL
+
+================================================================================
+                           END OF DOCUMENT
+================================================================================
