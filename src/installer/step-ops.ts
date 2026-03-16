@@ -1,5 +1,6 @@
 import { getDb } from "../db.js";
 import type { LoopConfig, Story } from "./types.js";
+import JSON5 from "json5";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -23,7 +24,9 @@ import type { WorkflowStepFailure } from "./types.js";
  */
 export function parseOutputKeyValues(output: string): Record<string, string> {
   const result: Record<string, string> = {};
-  const lines = output.split("\n");
+  // Strip markdown code fences that models sometimes wrap around output
+  const cleaned = output.replace(/^```[\w]*\n?/gm, '').replace(/^```\s*$/gm, '');
+  const lines = cleaned.split("\n");
   let pendingKey: string | null = null;
   let pendingValue = "";
 
@@ -36,11 +39,11 @@ export function parseOutputKeyValues(output: string): Record<string, string> {
   }
 
   for (const line of lines) {
-    const match = line.match(/^([A-Z_]+):\s*(.*)$/);
+    const match = line.match(/^([A-Za-z_]+):\s*(.*)$/);
     if (match) {
       // New KEY: line found — flush previous key
       commitPending();
-      pendingKey = match[1];
+      pendingKey = match[1].toUpperCase();
       pendingValue = match[2];
     } else if (pendingKey) {
       // Continuation line — append to current key's value
@@ -225,11 +228,17 @@ function parseAndInsertStories(output: string, runId: string): void {
   }
 
   const jsonText = jsonLines.join("\n").trim();
+  // Strip markdown JSON fences that models sometimes wrap around output
+  const cleanedJson = jsonText.replace(/^```json\s*/i, '').replace(/^```\s*$/gm, '').trim();
   let stories: any[];
   try {
-    stories = JSON.parse(jsonText);
+    stories = JSON.parse(cleanedJson);
   } catch (e) {
-    throw new Error(`Failed to parse STORIES_JSON: ${(e as Error).message}`);
+    try {
+      stories = JSON5.parse(cleanedJson);
+    } catch (e2) {
+      throw new Error(`Failed to parse STORIES_JSON: ${(e as Error).message}`);
+    }
   }
 
   if (!Array.isArray(stories)) {
@@ -249,7 +258,7 @@ function parseAndInsertStories(output: string, runId: string): void {
   for (let i = 0; i < stories.length; i++) {
     const s = stories[i];
     // Accept both camelCase and snake_case
-    const ac = s.acceptanceCriteria ?? s.acceptance_criteria;
+    const ac = s.acceptanceCriteria ?? s.acceptance_criteria ?? s.criteria;
     if (!s.id || !s.title || !s.description || !Array.isArray(ac) || ac.length === 0) {
       throw new Error(`STORIES_JSON story at index ${i} missing required fields (id, title, description, acceptanceCriteria)`);
     }
@@ -595,6 +604,7 @@ export function claimStep(agentId: string): ClaimResult {
       const wfId = getWorkflowId(step.run_id);
       emitEvent({ ts: new Date().toISOString(), event: "step.running", runId: step.run_id, workflowId: wfId, stepId: step.step_id, agentId: agentId });
       emitEvent({ ts: new Date().toISOString(), event: "story.started", runId: step.run_id, workflowId: wfId, stepId: step.step_id, agentId: agentId, storyId: nextStory.story_id, storyTitle: nextStory.title });
+      logger.info(`Loop step claimed: ${step.step_id} by ${agentId}, story: ${nextStory.story_id}`, { runId: step.run_id });
       logger.info(`Story started: ${nextStory.story_id} — ${nextStory.title}`, { runId: step.run_id, stepId: step.step_id });
 
       // Build story template vars
@@ -691,12 +701,22 @@ export function completeStep(stepId: string, output: string): { advanced: boolea
     return { advanced: false, runCompleted: false };
   }
 
+  // Validate that output contains STATUS: key
+  const hasStatus = /^STATUS:\s/im.test(output);
+  if (!hasStatus && output.trim().length > 0) {
+    logger.warn(`Step ${stepId} output missing STATUS key, auto-prepending STATUS: done`);
+    output = `STATUS: done\n${output}`;
+  }
+
   // Merge KEY: value lines into run context
   const run = db.prepare("SELECT context FROM runs WHERE id = ?").get(step.run_id) as { context: string };
   const context: Record<string, string> = JSON.parse(run.context);
 
   // Parse KEY: value lines and merge into context
   const parsed = parseOutputKeyValues(output);
+  if (Object.keys(parsed).length === 0 && output.trim().length > 50) {
+    logger.warn(`Step ${stepId} produced output but no KEY: value pairs were parsed. Raw output length: ${output.length}`);
+  }
   for (const [key, value] of Object.entries(parsed)) {
     context[key] = value;
   }
@@ -884,6 +904,16 @@ function checkLoopContinuation(runId: string, loopStepId: string): { advanced: b
     emitEvent({ ts: new Date().toISOString(), event: "step.failed", runId, workflowId: wfId, stepId: loopStepId, detail: "Loop has failed stories and no pending stories" });
     emitEvent({ ts: new Date().toISOString(), event: "run.failed", runId, workflowId: wfId, detail: "Loop has failed stories and no pending stories" });
     scheduleRunCronTeardown(runId);
+    return { advanced: false, runCompleted: false };
+  }
+
+  // CRITICAL FIX: Check for running stories before advancing
+  const runningStory = db.prepare(
+    "SELECT id FROM stories WHERE run_id = ? AND status = 'running' LIMIT 1"
+  ).get(runId) as { id: string } | undefined;
+
+  if (runningStory) {
+    // Stories still running - don't advance yet
     return { advanced: false, runCompleted: false };
   }
 

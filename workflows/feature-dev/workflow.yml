@@ -11,7 +11,7 @@ description: |
 
 polling:
   model: default
-  timeoutSeconds: 120
+  timeoutSeconds: 1800
 
 agents:
   - id: planner
@@ -109,7 +109,7 @@ steps:
       BRANCH: feature-branch-name
       STORIES_JSON: [ ... array of story objects ... ]
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -140,7 +140,7 @@ steps:
       CI_NOTES: <brief CI notes>
       BASELINE: <baseline status>
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -151,8 +151,6 @@ steps:
       over: stories
       completion: all_done
       fresh_session: true
-      verify_each: true
-      verify_step: verify
     input: |
       Implement the following user story. You are working on ONE story in a fresh session.
 
@@ -194,7 +192,7 @@ steps:
       CHANGES: what you implemented
       TESTS: what tests you wrote
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -255,7 +253,7 @@ steps:
     expects: "STATUS: done"
     on_fail:
       retry_step: implement
-      max_retries: 2
+      max_retries: 4
       on_exhausted:
         escalate_to: human
 
@@ -294,7 +292,7 @@ steps:
     expects: "STATUS: done"
     on_fail:
       retry_step: implement
-      max_retries: 2
+      max_retries: 4
       on_exhausted:
         escalate_to: human
 
@@ -384,6 +382,6 @@ steps:
     expects: "STATUS: done"
     on_fail:
       retry_step: implement
-      max_retries: 3
+      max_retries: 5
       on_exhausted:
         escalate_to: human

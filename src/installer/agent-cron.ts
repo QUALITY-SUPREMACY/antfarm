@@ -7,13 +7,52 @@ import { readOpenClawConfig } from "./openclaw-config.js";
 const DEFAULT_EVERY_MS = 300_000; // 5 minutes
 const DEFAULT_AGENT_TIMEOUT_SECONDS = 30 * 60; // 30 minutes
 
+const STEP_COMPLETE_BANNER = `YOU MUST CALL "step complete" OR "step fail" BEFORE YOUR SESSION ENDS. WITHOUT THIS THE WORKFLOW IS STUCK FOREVER.`;
+
+const FORMAT_RULES = `CRITICAL FORMAT RULES:
+- Keys MUST be UPPERCASE with underscores only
+- Each KEY: value on its own line
+- Do NOT wrap output in markdown code fences
+- STATUS must be the first key
+
+Correct output example:
+STATUS: done
+CHANGES: Added user login endpoint
+TESTS: Added 3 tests in auth.test.ts`;
+
+function buildCompletionInstructions(cli: string): string {
+  return `Step A - Write output to file:
+\`\`\`
+echo 'STATUS: done
+CHANGES: what you did
+TESTS: what tests you ran' > /tmp/antfarm-step-output.txt
+\`\`\`
+
+Step B - Submit the output:
+\`\`\`
+cat /tmp/antfarm-step-output.txt | node ${cli} step complete "<stepId>"
+\`\`\`
+
+If the work FAILED:
+\`\`\`
+node ${cli} step fail "<stepId>" "description of what went wrong"
+\`\`\`
+
+RULES:
+1. NEVER end your session without calling step complete or step fail
+2. Write output to a file first, then pipe via stdin
+3. If you are unsure whether to complete or fail, call step fail with an explanation
+
+${STEP_COMPLETE_BANNER}`;
+}
+
 function buildAgentPrompt(workflowId: string, agentId: string): string {
   const fullAgentId = `${workflowId}_${agentId}`;
   const cli = resolveAntfarmCli();
 
-  return `You are an Antfarm workflow agent. Check for pending work and execute it.
+  return `${STEP_COMPLETE_BANNER}
 
-⚠️ CRITICAL: You MUST call "step complete" or "step fail" before ending your session. If you don't, the workflow will be stuck forever. This is non-negotiable.
+You are an Antfarm workflow agent. Check for pending work and execute it.
 
 Step 1 — Check for pending work:
 \`\`\`
@@ -23,69 +62,38 @@ node ${cli} step claim "${fullAgentId}"
 If output is "NO_WORK", reply HEARTBEAT_OK and stop.
 
 Step 2 — If JSON is returned, it contains: {"stepId": "...", "runId": "...", "input": "..."}
-Save the stepId — you'll need it to report completion.
-The "input" field contains your FULLY RESOLVED task instructions. Read it carefully and DO the work.
+Save the stepId. Read the "input" field carefully and DO the work it describes.
 
-Step 3 — Do the work described in the input. Format your output with KEY: value lines as specified.
+Step 3 — Do the work described in the input.
 
-Step 4 — MANDATORY: Report completion (do this IMMEDIATELY after finishing the work):
-\`\`\`
-cat <<'ANTFARM_EOF' > /tmp/antfarm-step-output.txt
-STATUS: done
-CHANGES: what you did
-TESTS: what tests you ran
-ANTFARM_EOF
-cat /tmp/antfarm-step-output.txt | node ${cli} step complete "<stepId>"
-\`\`\`
+${FORMAT_RULES}
 
-If the work FAILED:
-\`\`\`
-node ${cli} step fail "<stepId>" "description of what went wrong"
-\`\`\`
+Step 4 — Report completion. You MUST do this.
 
-RULES:
-1. NEVER end your session without calling step complete or step fail
-2. Write output to a file first, then pipe via stdin (shell escaping breaks direct args)
-3. If you're unsure whether to complete or fail, call step fail with an explanation
+Replace <stepId> with the actual stepId from Step 2.
 
-The workflow cannot advance until you report. Your session ending without reporting = broken pipeline.`;
+${buildCompletionInstructions(cli)}`;
 }
 
 export function buildWorkPrompt(workflowId: string, agentId: string): string {
-  const fullAgentId = `${workflowId}_${agentId}`;
   const cli = resolveAntfarmCli();
 
-  return `You are an Antfarm workflow agent. Execute the pending work below.
+  return `${STEP_COMPLETE_BANNER}
 
-⚠️ CRITICAL: You MUST call "step complete" or "step fail" before ending your session. If you don't, the workflow will be stuck forever. This is non-negotiable.
+You are an Antfarm workflow agent. Execute the pending work below.
 
 The claimed step JSON is provided below. It contains: {"stepId": "...", "runId": "...", "input": "..."}
-Save the stepId — you'll need it to report completion.
-The "input" field contains your FULLY RESOLVED task instructions. Read it carefully and DO the work.
+Save the stepId. Read the "input" field carefully and DO the work it describes.
 
-Do the work described in the input. Format your output with KEY: value lines as specified.
+Do the work described in the input.
 
-MANDATORY: Report completion (do this IMMEDIATELY after finishing the work):
-\`\`\`
-cat <<'ANTFARM_EOF' > /tmp/antfarm-step-output.txt
-STATUS: done
-CHANGES: what you did
-TESTS: what tests you ran
-ANTFARM_EOF
-cat /tmp/antfarm-step-output.txt | node ${cli} step complete "<stepId>"
-\`\`\`
+${FORMAT_RULES}
 
-If the work FAILED:
-\`\`\`
-node ${cli} step fail "<stepId>" "description of what went wrong"
-\`\`\`
+MANDATORY: Report completion. You MUST do this IMMEDIATELY after finishing the work.
 
-RULES:
-1. NEVER end your session without calling step complete or step fail
-2. Write output to a file first, then pipe via stdin (shell escaping breaks direct args)
-3. If you're unsure whether to complete or fail, call step fail with an explanation
+Replace <stepId> with the actual stepId from the claimed step JSON.
 
-The workflow cannot advance until you report. Your session ending without reporting = broken pipeline.`;
+${buildCompletionInstructions(cli)}`;
 }
 
 const DEFAULT_POLLING_TIMEOUT_SECONDS = 120;
@@ -143,18 +151,31 @@ node ${cli} step claim "${fullAgentId}"
 \`\`\`
 If output is "NO_WORK", reply HEARTBEAT_OK and stop.
 
-If JSON is returned, parse it to extract stepId, runId, and input fields.
-Then call sessions_spawn with these parameters:
-- agentId: "${fullAgentId}"
+Step 3 — If JSON is returned, parse it to extract stepId, runId, and input fields.
+Then spawn a new session to do the actual work.
+
+You MUST call the sessions_spawn tool with EXACTLY these parameters:
+- agentId: "main"
 - model: "${model}"
-- task: The full work prompt below, followed by "\\n\\nCLAIMED STEP JSON:\\n" and the exact JSON output from step claim.
+- task: The full work prompt below, followed by the claimed step JSON.
+
+IMPORTANT: Always use agentId "main" for sessions_spawn. Other values will fail.
+
+CRITICAL: If sessions_spawn is not available as a tool, do the work yourself in this session instead of failing.
+
+Here is an EXACT EXAMPLE of the sessions_spawn tool call:
+Tool name: sessions_spawn
+Parameters:
+  agentId: "main"
+  model: "${model}"
+  task: "<the work prompt text>\\n\\nCLAIMED STEP JSON:\\n<paste the JSON from step claim here>"
 
 Full work prompt to include in the spawned task:
 ---START WORK PROMPT---
 ${workPrompt}
 ---END WORK PROMPT---
 
-Reply with a short summary of what you spawned.`;
+Reply with a short summary of what you spawned or what work you did.`;
 }
 
 export async function setupAgentCrons(workflow: WorkflowSpec): Promise<void> {

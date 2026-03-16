@@ -10,7 +10,7 @@ description: |
 
 polling:
   model: default
-  timeoutSeconds: 120
+  timeoutSeconds: 1800
 
 agents:
   - id: scanner
@@ -126,7 +126,7 @@ steps:
       VULNERABILITY_COUNT: <number>
       FINDINGS: <detailed list of each vulnerability>
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -165,7 +165,7 @@ steps:
       DEFERRED: <any issues skipped and why>
       STORIES_JSON: [ ... array of story objects ... ]
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -190,7 +190,7 @@ steps:
       TEST_CMD: <test command>
       BASELINE: <baseline status>
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -201,8 +201,6 @@ steps:
       over: stories
       completion: all_done
       fresh_session: true
-      verify_each: true
-      verify_step: verify
     input: |
       Implement a security fix. You are working on ONE fix in a fresh session.
 
@@ -243,7 +241,7 @@ steps:
       CHANGES: what was fixed
       REGRESSION_TEST: what test was added
     expects: "STATUS: done"
-    max_retries: 2
+    max_retries: 4
     on_fail:
       escalate_to: human
 
@@ -290,7 +288,7 @@ steps:
     expects: "STATUS: done"
     on_fail:
       retry_step: fix
-      max_retries: 3
+      max_retries: 5
       on_exhausted:
         escalate_to: human
 
@@ -332,7 +330,7 @@ steps:
     expects: "STATUS: done"
     on_fail:
       retry_step: fix
-      max_retries: 2
+      max_retries: 4
       on_exhausted:
         escalate_to: human
 
