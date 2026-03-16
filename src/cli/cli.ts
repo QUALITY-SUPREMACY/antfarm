@@ -106,7 +106,7 @@ function printUsage() {
       "",
       "antfarm step peek <agent-id>        Lightweight check for pending work (HAS_WORK or NO_WORK)",
       "antfarm step claim <agent-id>       Claim pending step, output resolved input as JSON",
-      "antfarm step complete <step-id>      Complete step (reads output from stdin or --file)",
+      "antfarm step complete <step-id>      Complete step (reads output from stdin)",
       "antfarm step fail <step-id> <error>  Fail step with retry logic",
       "antfarm step stories <run-id>       List stories for a run",
       "",
@@ -381,27 +381,15 @@ async function main() {
     }
     if (action === "complete") {
       if (!target) { process.stderr.write("Missing step-id.\n"); process.exit(1); }
-      // Check for --file flag
-      const fileIdx = args.indexOf("--file");
-      let output = "";
-      if (fileIdx !== -1 && args[fileIdx + 1]) {
-        try {
-          output = readFileSync(args[fileIdx + 1], "utf-8").trim();
-        } catch (err) {
-          process.stderr.write(`Cannot read file: ${args[fileIdx + 1]}: ${err instanceof Error ? err.message : String(err)}\n`);
-          process.exit(1);
+      // Read output from args or stdin
+      let output = args.slice(3).join(" ").trim();
+      if (!output) {
+        // Read from stdin (piped input)
+        const chunks: Buffer[] = [];
+        for await (const chunk of process.stdin) {
+          chunks.push(chunk);
         }
-      } else {
-        // Read output from args or stdin
-        output = args.slice(3).join(" ").trim();
-        if (!output) {
-          // Read from stdin (piped input)
-          const chunks: Buffer[] = [];
-          for await (const chunk of process.stdin) {
-            chunks.push(chunk);
-          }
-          output = Buffer.concat(chunks).toString("utf-8").trim();
-        }
+        output = Buffer.concat(chunks).toString("utf-8").trim();
       }
       const result = completeStep(target, output);
       process.stdout.write(JSON.stringify(result) + "\n");
