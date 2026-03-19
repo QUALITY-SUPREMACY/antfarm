@@ -1,7 +1,6 @@
-import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { log, logger, formatEntry, readRecentLogs } from "./logger.js";
-import type { LogLevel } from "./logger.js";
+import { describe, it } from "node:test";
+import { formatEntry, log, logger, readRecentLogs } from "./logger.js";
 
 describe("logger", () => {
   describe("log()", () => {
@@ -10,10 +9,7 @@ describe("logger", () => {
       // Must return undefined (void), not a Promise
       assert.equal(result, undefined);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      assert.ok(
-        !((result as any) instanceof Promise),
-        "log() should not return a Promise"
-      );
+      assert.ok(!((result as any) instanceof Promise), "log() should not return a Promise");
     });
 
     it("does not throw even with an invalid log path scenario", () => {
@@ -51,10 +47,7 @@ describe("logger", () => {
         workflowId: "my-workflow",
         message: "warning msg",
       });
-      assert.equal(
-        result,
-        "2026-01-01T00:00:00.000Z [WARN] [my-workflow] warning msg"
-      );
+      assert.equal(result, "2026-01-01T00:00:00.000Z [WARN] [my-workflow] warning msg");
     });
 
     it("includes runId (truncated to 8 chars) when provided", () => {
@@ -64,10 +57,7 @@ describe("logger", () => {
         runId: "abcdef01-2345-6789-abcd-ef0123456789",
         message: "error msg",
       });
-      assert.equal(
-        result,
-        "2026-01-01T00:00:00.000Z [ERROR] [abcdef01] error msg"
-      );
+      assert.equal(result, "2026-01-01T00:00:00.000Z [ERROR] [abcdef01] error msg");
     });
 
     it("includes stepId when provided", () => {
@@ -77,10 +67,7 @@ describe("logger", () => {
         stepId: "step-build",
         message: "debug msg",
       });
-      assert.equal(
-        result,
-        "2026-01-01T00:00:00.000Z [DEBUG] [step-build] debug msg"
-      );
+      assert.equal(result, "2026-01-01T00:00:00.000Z [DEBUG] [step-build] debug msg");
     });
 
     it("includes all context fields in correct order", () => {
@@ -92,10 +79,7 @@ describe("logger", () => {
         stepId: "step1",
         message: "full context",
       });
-      assert.equal(
-        result,
-        "2026-01-01T00:00:00.000Z [INFO] [wf] [12345678] [step1] full context"
-      );
+      assert.equal(result, "2026-01-01T00:00:00.000Z [INFO] [wf] [12345678] [step1] full context");
     });
   });
 

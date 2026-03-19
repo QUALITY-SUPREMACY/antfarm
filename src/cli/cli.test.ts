@@ -1,7 +1,7 @@
-import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { execSync, execFileSync } from "node:child_process";
-import { join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -45,10 +45,7 @@ describe("workflow stop CLI", () => {
       assert.fail("Should have exited with code 1");
     } catch (err: any) {
       assert.equal(err.status, 1, "Should exit with code 1");
-      assert.ok(
-        (err.stderr ?? "").includes("Missing run-id"),
-        "Should print 'Missing run-id' to stderr",
-      );
+      assert.ok((err.stderr ?? "").includes("Missing run-id"), "Should print 'Missing run-id' to stderr");
     }
   });
 
@@ -61,10 +58,7 @@ describe("workflow stop CLI", () => {
       assert.fail("Should have exited with code 1");
     } catch (err: any) {
       assert.equal(err.status, 1, "Should exit with code 1");
-      assert.ok(
-        (err.stderr ?? "").length > 0,
-        "Should print error to stderr",
-      );
+      assert.ok((err.stderr ?? "").length > 0, "Should print error to stderr");
     }
   });
 });

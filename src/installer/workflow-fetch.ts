@@ -1,6 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { resolveBundledWorkflowDir, resolveBundledWorkflowsDir, resolveWorkflowDir, resolveWorkflowRoot } from "./paths.js";
+import {
+  resolveBundledWorkflowDir,
+  resolveBundledWorkflowsDir,
+  resolveWorkflowDir,
+  resolveWorkflowRoot,
+} from "./paths.js";
 
 async function pathExists(filePath: string): Promise<boolean> {
   try {
@@ -50,16 +55,16 @@ export async function listBundledWorkflows(): Promise<string[]> {
 export async function fetchWorkflow(workflowId: string): Promise<{ workflowDir: string; bundledSourceDir: string }> {
   const bundledDir = resolveBundledWorkflowDir(workflowId);
   const workflowYml = path.join(bundledDir, "workflow.yml");
-  
+
   if (!(await pathExists(workflowYml))) {
     const available = await listBundledWorkflows();
     const availableStr = available.length > 0 ? `Available: ${available.join(", ")}` : "No workflows bundled.";
     throw new Error(`Workflow "${workflowId}" not found. ${availableStr}`);
   }
-  
+
   await ensureDir(resolveWorkflowRoot());
   const destination = resolveWorkflowDir(workflowId);
   await copyDirectory(bundledDir, destination);
-  
+
   return { workflowDir: destination, bundledSourceDir: bundledDir };
 }

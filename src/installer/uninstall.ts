@@ -1,28 +1,24 @@
+import { execSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { execSync } from "node:child_process";
-import { readOpenClawConfig, writeOpenClawConfig } from "./openclaw-config.js";
-import { removeMainAgentGuidance } from "./main-agent-guidance.js";
-import {
-  resolveAntfarmRoot,
-  resolveRunRoot,
-  resolveWorkflowDir,
-  resolveWorkflowWorkspaceDir,
-  resolveWorkflowWorkspaceRoot,
-  resolveWorkflowRoot,
-} from "./paths.js";
-import { removeSubagentAllowlist } from "./subagent-allowlist.js";
-import { uninstallAntfarmSkill } from "./skill-install.js";
-import { removeAgentCrons } from "./agent-cron.js";
-import { deleteAgentCronJobs } from "./gateway-api.js";
 import { getDb } from "../db.js";
 import { stopDaemon } from "../server/daemonctl.js";
+import { removeAgentCrons } from "./agent-cron.js";
+import { deleteAgentCronJobs } from "./gateway-api.js";
+import { removeMainAgentGuidance } from "./main-agent-guidance.js";
+import { readOpenClawConfig, writeOpenClawConfig } from "./openclaw-config.js";
+import {
+  resolveAntfarmRoot,
+  resolveWorkflowDir,
+  resolveWorkflowRoot,
+  resolveWorkflowWorkspaceDir,
+  resolveWorkflowWorkspaceRoot,
+} from "./paths.js";
+import { uninstallAntfarmSkill } from "./skill-install.js";
+import { removeSubagentAllowlist } from "./subagent-allowlist.js";
 import type { WorkflowInstallResult } from "./types.js";
 
-function filterAgentList(
-  list: Array<Record<string, unknown>>,
-  workflowId: string,
-): Array<Record<string, unknown>> {
+function filterAgentList(list: Array<Record<string, unknown>>, workflowId: string): Array<Record<string, unknown>> {
   const prefix = `${workflowId}_`;
   return list.filter((entry) => {
     const id = typeof entry.id === "string" ? entry.id : "";
@@ -99,9 +95,15 @@ function getActiveRuns(workflowId?: string): Array<{ id: string; workflow_id: st
   try {
     const db = getDb();
     if (workflowId) {
-      return db.prepare("SELECT id, workflow_id, task FROM runs WHERE workflow_id = ? AND status = 'running'").all(workflowId) as Array<{ id: string; workflow_id: string; task: string }>;
+      return db
+        .prepare("SELECT id, workflow_id, task FROM runs WHERE workflow_id = ? AND status = 'running'")
+        .all(workflowId) as Array<{ id: string; workflow_id: string; task: string }>;
     }
-    return db.prepare("SELECT id, workflow_id, task FROM runs WHERE status = 'running'").all() as Array<{ id: string; workflow_id: string; task: string }>;
+    return db.prepare("SELECT id, workflow_id, task FROM runs WHERE status = 'running'").all() as Array<{
+      id: string;
+      workflow_id: string;
+      task: string;
+    }>;
   } catch {
     return [];
   }
@@ -149,9 +151,7 @@ export async function uninstallWorkflow(params: {
   }
   removeSubagentAllowlist(
     config,
-    removedAgents
-      .map((entry) => (typeof entry.id === "string" ? entry.id : ""))
-      .filter(Boolean),
+    removedAgents.map((entry) => (typeof entry.id === "string" ? entry.id : "")).filter(Boolean),
   );
   await writeOpenClawConfig(configPath, config);
 
@@ -199,9 +199,7 @@ export async function uninstallAllWorkflows(): Promise<void> {
   }
   removeSubagentAllowlist(
     config,
-    removedAgents
-      .map((entry) => (typeof entry.id === "string" ? entry.id : ""))
-      .filter(Boolean),
+    removedAgents.map((entry) => (typeof entry.id === "string" ? entry.id : "")).filter(Boolean),
   );
   if (config.cron?.sessionRetention === DEFAULT_CRON_SESSION_RETENTION) {
     delete config.cron.sessionRetention;
@@ -213,8 +211,7 @@ export async function uninstallAllWorkflows(): Promise<void> {
     const maintenance = config.session.maintenance;
     const matchesDefaults =
       maintenance.mode === DEFAULT_SESSION_MAINTENANCE.mode &&
-      (maintenance.pruneAfter === DEFAULT_SESSION_MAINTENANCE.pruneAfter ||
-        maintenance.pruneDays === undefined) &&
+      (maintenance.pruneAfter === DEFAULT_SESSION_MAINTENANCE.pruneAfter || maintenance.pruneDays === undefined) &&
       maintenance.maxEntries === DEFAULT_SESSION_MAINTENANCE.maxEntries &&
       maintenance.rotateBytes === DEFAULT_SESSION_MAINTENANCE.rotateBytes;
     if (matchesDefaults) {

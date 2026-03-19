@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { WorkflowAgent, WorkflowSpec } from "./types.js";
 import { resolveOpenClawStateDir, resolveWorkflowWorkspaceRoot } from "./paths.js";
+import type { WorkflowAgent, WorkflowSpec } from "./types.js";
 import { writeWorkflowFile } from "./workspace-files.js";
 
 export type ProvisionedAgent = {
@@ -26,10 +26,7 @@ async function ensureDir(dir: string): Promise<void> {
   await fs.mkdir(dir, { recursive: true });
 }
 
-function resolveWorkspaceDir(params: {
-  workflowId: string;
-  agent: WorkflowAgent;
-}): string {
+function resolveWorkspaceDir(params: { workflowId: string; agent: WorkflowAgent }): string {
   const baseDir = params.agent.workspace.baseDir?.trim() || params.agent.id;
   return path.join(resolveAgentWorkspaceRoot(), params.workflowId, baseDir);
 }
@@ -132,7 +129,7 @@ async function installExternalSkills(workflow: WorkflowSpec): Promise<void> {
   for (const agent of workflow.agents) {
     if (!agent.workspace.skills?.length) continue;
 
-    const externalSkills = agent.workspace.skills.filter(s => !bundledSkills.has(s));
+    const externalSkills = agent.workspace.skills.filter((s) => !bundledSkills.has(s));
     if (externalSkills.length === 0) continue;
 
     const workspaceDir = resolveWorkspaceDir({ workflowId: workflow.id, agent });

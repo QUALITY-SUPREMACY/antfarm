@@ -1,7 +1,7 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import os from "node:os";
 import { execFile } from "node:child_process";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 
 interface GatewayConfig {
   url: string;
@@ -25,9 +25,7 @@ async function readOpenClawConfig(): Promise<{
       port: config.gateway?.port,
       token: config.gateway?.auth?.token,
       authMode: config.gateway?.auth?.mode as "token" | "password" | undefined,
-      password:
-        process.env.OPENCLAW_GATEWAY_PASSWORD ??
-        config.gateway?.auth?.password,
+      password: process.env.OPENCLAW_GATEWAY_PASSWORD ?? config.gateway?.auth?.password,
     };
   } catch {
     return {};
@@ -72,7 +70,10 @@ async function findOpenclawBinary(): Promise<string> {
       else resolve(null);
     });
   });
-  if (fromPath) { cachedBinary = fromPath; return fromPath; }
+  if (fromPath) {
+    cachedBinary = fromPath;
+    return fromPath;
+  }
 
   // 2. Check common global install locations
   const candidates = [
@@ -85,7 +86,9 @@ async function findOpenclawBinary(): Promise<string> {
       await fs.access(c, 0o1 /* fs.constants.X_OK */);
       cachedBinary = c;
       return c;
-    } catch { /* skip */ }
+    } catch {
+      /* skip */
+    }
   }
 
   // 3. Fall back to npx
@@ -94,10 +97,10 @@ async function findOpenclawBinary(): Promise<string> {
 }
 
 /** Run an openclaw CLI command and return stdout. */
-function runCli(args: string[]): Promise<string> {
-  return new Promise(async (resolve, reject) => {
-    const bin = await findOpenclawBinary();
-    const finalArgs = bin === "npx" ? ["openclaw", ...args] : args;
+async function runCli(args: string[]): Promise<string> {
+  const bin = await findOpenclawBinary();
+  const finalArgs = bin === "npx" ? ["openclaw", ...args] : args;
+  return new Promise((resolve, reject) => {
     execFile(bin, finalArgs, { timeout: 30_000 }, (err, stdout, stderr) => {
       if (err) reject(new Error(stderr || err.message));
       else resolve(stdout);
@@ -105,8 +108,7 @@ function runCli(args: string[]): Promise<string> {
   });
 }
 
-const UPDATE_HINT =
-  `This may be fixed by updating OpenClaw: npm update -g openclaw`;
+const UPDATE_HINT = `This may be fixed by updating OpenClaw: npm update -g openclaw`;
 
 function isTransientGatewayFailure(status: number | undefined): boolean {
   if (status === undefined) return true;
@@ -191,7 +193,7 @@ async function createAgentCronJobHTTP(job: {
   const gateway = await getGatewayConfig();
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (gateway.secret) headers["Authorization"] = `Bearer ${gateway.secret}`;
+    if (gateway.secret) headers.Authorization = `Bearer ${gateway.secret}`;
 
     const response = await fetch(`${gateway.url}/tools/invoke`, {
       method: "POST",
@@ -224,7 +226,7 @@ export async function checkCronToolAvailable(): Promise<{ ok: boolean; error?: s
   const gateway = await getGatewayConfig();
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (gateway.secret) headers["Authorization"] = `Bearer ${gateway.secret}`;
+    if (gateway.secret) headers.Authorization = `Bearer ${gateway.secret}`;
 
     const response = await fetch(`${gateway.url}/tools/invoke`, {
       method: "POST",
@@ -256,7 +258,11 @@ export async function checkCronToolAvailable(): Promise<{ ok: boolean; error?: s
   }
 }
 
-export async function listCronJobs(): Promise<{ ok: boolean; jobs?: Array<{ id: string; name: string }>; error?: string }> {
+export async function listCronJobs(): Promise<{
+  ok: boolean;
+  jobs?: Array<{ id: string; name: string }>;
+  error?: string;
+}> {
   // --- Try HTTP first ---
   const httpResult = await listCronJobsHTTP();
   if (httpResult !== null) return httpResult;
@@ -273,11 +279,15 @@ export async function listCronJobs(): Promise<{ ok: boolean; jobs?: Array<{ id: 
 }
 
 /** HTTP-only list. Returns null on 404/network error. */
-async function listCronJobsHTTP(): Promise<{ ok: boolean; jobs?: Array<{ id: string; name: string }>; error?: string } | null> {
+async function listCronJobsHTTP(): Promise<{
+  ok: boolean;
+  jobs?: Array<{ id: string; name: string }>;
+  error?: string;
+} | null> {
   const gateway = await getGatewayConfig();
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (gateway.secret) headers["Authorization"] = `Bearer ${gateway.secret}`;
+    if (gateway.secret) headers.Authorization = `Bearer ${gateway.secret}`;
 
     const response = await fetch(`${gateway.url}/tools/invoke`, {
       method: "POST",
@@ -302,7 +312,9 @@ async function listCronJobsHTTP(): Promise<{ ok: boolean; jobs?: Array<{ id: str
       try {
         const parsed = JSON.parse(content[0].text);
         jobs = parsed.jobs ?? [];
-      } catch { /* fallback */ }
+      } catch {
+        /* fallback */
+      }
     }
     if (jobs.length === 0) {
       jobs = result.result?.jobs ?? result.jobs ?? [];
@@ -332,7 +344,7 @@ async function deleteCronJobHTTP(jobId: string): Promise<{ ok: boolean; error?: 
   const gateway = await getGatewayConfig();
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (gateway.secret) headers["Authorization"] = `Bearer ${gateway.secret}`;
+    if (gateway.secret) headers.Authorization = `Bearer ${gateway.secret}`;
 
     const response = await fetch(`${gateway.url}/tools/invoke`, {
       method: "POST",
@@ -364,7 +376,10 @@ export async function deleteAgentCronJobs(namePrefix: string): Promise<void> {
   }
 }
 
-export async function sendSessionMessage(params: { sessionKey: string; message: string }): Promise<{ ok: boolean; error?: string }> {
+export async function sendSessionMessage(params: {
+  sessionKey: string;
+  message: string;
+}): Promise<{ ok: boolean; error?: string }> {
   const payload = {
     tool: "sessions_send",
     args: {
@@ -379,7 +394,7 @@ export async function sendSessionMessage(params: { sessionKey: string; message: 
   const gateway = await getGatewayConfig();
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (gateway.secret) headers["Authorization"] = `Bearer ${gateway.secret}`;
+    if (gateway.secret) headers.Authorization = `Bearer ${gateway.secret}`;
 
     const response = await fetch(`${gateway.url}/tools/invoke`, {
       method: "POST",

@@ -56,7 +56,11 @@ function upsertBlock(content: string, block: string): string {
 }
 
 async function readFileOrEmpty(filePath: string): Promise<string> {
-  try { return await fs.readFile(filePath, "utf-8"); } catch { return ""; }
+  try {
+    return await fs.readFile(filePath, "utf-8");
+  } catch {
+    return "";
+  }
 }
 
 function resolveMainAgentWorkspacePath(cfg: { agents?: { defaults?: { workspace?: string } } }) {

@@ -2,8 +2,8 @@
  * Medic cron management — install/uninstall the medic's periodic check cron job.
  */
 import { createAgentCronJob, deleteCronJob, listCronJobs } from "../installer/gateway-api.js";
-import { resolveAntfarmCli } from "../installer/paths.js";
 import { readOpenClawConfig, writeOpenClawConfig } from "../installer/openclaw-config.js";
+import { resolveAntfarmCli } from "../installer/paths.js";
 
 const MEDIC_CRON_NAME = "antfarm/medic";
 const MEDIC_EVERY_MS = 5 * 60 * 1000; // 5 minutes
@@ -111,5 +111,5 @@ export async function isMedicCronInstalled(): Promise<boolean> {
 async function findMedicCronJob(): Promise<{ id: string; name: string } | null> {
   const result = await listCronJobs();
   if (!result.ok || !result.jobs) return null;
-  return result.jobs.find(j => j.name === MEDIC_CRON_NAME) ?? null;
+  return result.jobs.find((j) => j.name === MEDIC_CRON_NAME) ?? null;
 }

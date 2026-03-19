@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "code-review-graph": {
+      "command": "uvx",
+      "args": [
+        "--with", "sentence-transformers",
+        "code-review-graph",
+        "serve"
+      ]
+    },
+    "hindsight": {
+      "type": "http",
+      "url": "http://127.0.0.1:8888/mcp"
+    },
+    "cognee": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}

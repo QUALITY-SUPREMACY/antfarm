@@ -1,7 +1,7 @@
-import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
-import path from "node:path";
 import os from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 
 const DB_DIR = path.join(os.homedir(), ".openclaw", "antfarm");
 const DB_PATH = path.join(DB_DIR, "antfarm.db");
@@ -12,8 +12,12 @@ const DB_MAX_AGE_MS = 5000;
 
 export function getDb(): DatabaseSync {
   const now = Date.now();
-  if (_db && (now - _dbOpenedAt) < DB_MAX_AGE_MS) return _db;
-  if (_db) { try { _db.close(); } catch {} }
+  if (_db && now - _dbOpenedAt < DB_MAX_AGE_MS) return _db;
+  if (_db) {
+    try {
+      _db.close();
+    } catch {}
+  }
 
   fs.mkdirSync(DB_DIR, { recursive: true });
   _db = new DatabaseSync(DB_PATH);

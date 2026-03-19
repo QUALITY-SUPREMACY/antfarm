@@ -1,13 +1,13 @@
-import { createAgentCronJob, deleteAgentCronJobs, listCronJobs, checkCronToolAvailable } from "./gateway-api.js";
-import type { WorkflowSpec } from "./types.js";
-import { resolveAntfarmCli } from "./paths.js";
 import { getDb } from "../db.js";
+import { checkCronToolAvailable, createAgentCronJob, deleteAgentCronJobs, listCronJobs } from "./gateway-api.js";
 import { readOpenClawConfig } from "./openclaw-config.js";
+import { resolveAntfarmCli } from "./paths.js";
+import type { WorkflowSpec } from "./types.js";
 
 const DEFAULT_EVERY_MS = 300_000; // 5 minutes
-const DEFAULT_AGENT_TIMEOUT_SECONDS = 30 * 60; // 30 minutes
+const _DEFAULT_AGENT_TIMEOUT_SECONDS = 30 * 60; // 30 minutes
 
-function buildAgentPrompt(workflowId: string, agentId: string): string {
+function _buildAgentPrompt(workflowId: string, agentId: string): string {
   const fullAgentId = `${workflowId}_${agentId}`;
   const cli = resolveAntfarmCli();
 
@@ -52,7 +52,7 @@ The workflow cannot advance until you report. Your session ending without report
 }
 
 export function buildWorkPrompt(workflowId: string, agentId: string): string {
-  const fullAgentId = `${workflowId}_${agentId}`;
+  const _fullAgentId = `${workflowId}_${agentId}`;
   const cli = resolveAntfarmCli();
 
   return `You are an Antfarm workflow agent. Execute the pending work below.
@@ -207,9 +207,9 @@ export async function removeAgentCrons(workflowId: string): Promise<void> {
  */
 function countActiveRuns(workflowId: string): number {
   const db = getDb();
-  const row = db.prepare(
-    "SELECT COUNT(*) as cnt FROM runs WHERE workflow_id = ? AND status = 'running'"
-  ).get(workflowId) as { cnt: number };
+  const row = db
+    .prepare("SELECT COUNT(*) as cnt FROM runs WHERE workflow_id = ? AND status = 'running'")
+    .get(workflowId) as { cnt: number };
   return row.cnt;
 }
 

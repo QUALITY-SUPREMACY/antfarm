@@ -50,7 +50,9 @@ function validateAgents(agents: WorkflowAgent[], workflowDir: string) {
       throw new Error(`workflow.yml missing agent id in ${workflowDir}`);
     }
     if (agent.id.includes("_")) {
-      throw new Error(`workflow.yml agent "${agent.id}" must not contain underscores (reserved as namespace separator)`);
+      throw new Error(
+        `workflow.yml agent "${agent.id}" must not contain underscores (reserved as namespace separator)`,
+      );
     }
     if (ids.has(agent.id)) {
       throw new Error(`workflow.yml has duplicate agent id "${agent.id}" in ${workflowDir}`);
@@ -116,7 +118,9 @@ function validateSteps(steps: WorkflowStep[], workflowDir: string) {
       }
       if (step.loop.verifyEach && step.loop.verifyStep) {
         if (!ids.has(step.loop.verifyStep)) {
-          throw new Error(`workflow.yml step "${step.id}" loop.verify_step references unknown step "${step.loop.verifyStep}"`);
+          throw new Error(
+            `workflow.yml step "${step.id}" loop.verify_step references unknown step "${step.loop.verifyStep}"`,
+          );
         }
       }
     }

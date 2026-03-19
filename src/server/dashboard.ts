@@ -1,13 +1,12 @@
-import http from "node:http";
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getDb } from "../db.js";
-import { resolveBundledWorkflowsDir } from "../installer/paths.js";
 import YAML from "yaml";
-
-import type { RunInfo, StepInfo } from "../installer/status.js";
+import { getDb } from "../db.js";
 import { getRunEvents } from "../installer/events.js";
+import { resolveBundledWorkflowsDir } from "../installer/paths.js";
+import type { RunInfo, StepInfo } from "../installer/status.js";
 import { getMedicStatus, getRecentMedicChecks } from "../medic/medic.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,15 +32,17 @@ function loadWorkflows(): WorkflowDef[] {
         steps: (parsed.steps ?? []).map((s: any) => ({ id: s.id, agent: s.agent })),
       });
     }
-  } catch { /* empty */ }
+  } catch {
+    /* empty */
+  }
   return results;
 }
 
 function getRuns(workflowId?: string): Array<RunInfo & { steps: StepInfo[] }> {
   const db = getDb();
   const runs = workflowId
-    ? db.prepare("SELECT * FROM runs WHERE workflow_id = ? ORDER BY created_at DESC").all(workflowId) as RunInfo[]
-    : db.prepare("SELECT * FROM runs ORDER BY created_at DESC").all() as RunInfo[];
+    ? (db.prepare("SELECT * FROM runs WHERE workflow_id = ? ORDER BY created_at DESC").all(workflowId) as RunInfo[])
+    : (db.prepare("SELECT * FROM runs ORDER BY created_at DESC").all() as RunInfo[]);
   return runs.map((r) => {
     const steps = db.prepare("SELECT * FROM steps WHERE run_id = ? ORDER BY step_index ASC").all(r.id) as StepInfo[];
     return { ...r, steps };
@@ -87,9 +88,9 @@ export function startDashboard(port = 3333): http.Server {
     const storiesMatch = p.match(/^\/api\/runs\/([^/]+)\/stories$/);
     if (storiesMatch) {
       const db = getDb();
-      const stories = db.prepare(
-        "SELECT * FROM stories WHERE run_id = ? ORDER BY story_index ASC"
-      ).all(storiesMatch[1]);
+      const stories = db
+        .prepare("SELECT * FROM stories WHERE run_id = ? ORDER BY story_index ASC")
+        .all(storiesMatch[1]);
       return json(res, stories);
     }
 
@@ -121,7 +122,11 @@ export function startDashboard(port = 3333): http.Server {
       const srcFontPath = path.resolve(__dirname, "..", "..", "src", "..", "assets", "fonts", fontName);
       const resolvedFont = fs.existsSync(fontPath) ? fontPath : srcFontPath;
       if (fs.existsSync(resolvedFont)) {
-        res.writeHead(200, { "Content-Type": "font/woff2", "Cache-Control": "public, max-age=31536000", "Access-Control-Allow-Origin": "*" });
+        res.writeHead(200, {
+          "Content-Type": "font/woff2",
+          "Cache-Control": "public, max-age=31536000",
+          "Access-Control-Allow-Origin": "*",
+        });
         return res.end(fs.readFileSync(resolvedFont));
       }
     }

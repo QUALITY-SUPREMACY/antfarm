@@ -44,20 +44,28 @@ export function getWorkflowStatus(query: string): WorkflowStatusResult {
 
   // Try exact task match, then substring match
   if (!run) {
-    run = db.prepare("SELECT * FROM runs WHERE LOWER(task) = LOWER(?) ORDER BY created_at DESC LIMIT 1").get(query) as RunInfo | undefined;
+    run = db.prepare("SELECT * FROM runs WHERE LOWER(task) = LOWER(?) ORDER BY created_at DESC LIMIT 1").get(query) as
+      | RunInfo
+      | undefined;
   }
 
   if (!run) {
-    run = db.prepare("SELECT * FROM runs WHERE LOWER(task) LIKE '%' || LOWER(?) || '%' ORDER BY created_at DESC LIMIT 1").get(query) as RunInfo | undefined;
+    run = db
+      .prepare("SELECT * FROM runs WHERE LOWER(task) LIKE '%' || LOWER(?) || '%' ORDER BY created_at DESC LIMIT 1")
+      .get(query) as RunInfo | undefined;
   }
 
   // Also try matching by run ID (prefix or full)
   if (!run) {
-    run = db.prepare("SELECT * FROM runs WHERE id LIKE ? || '%' ORDER BY created_at DESC LIMIT 1").get(query) as RunInfo | undefined;
+    run = db.prepare("SELECT * FROM runs WHERE id LIKE ? || '%' ORDER BY created_at DESC LIMIT 1").get(query) as
+      | RunInfo
+      | undefined;
   }
 
   if (!run) {
-    const allRuns = db.prepare("SELECT id, run_number, task, status, created_at FROM runs ORDER BY created_at DESC LIMIT 20").all() as Array<{ id: string; run_number: number | null; task: string; status: string; created_at: string }>;
+    const allRuns = db
+      .prepare("SELECT id, run_number, task, status, created_at FROM runs ORDER BY created_at DESC LIMIT 20")
+      .all() as Array<{ id: string; run_number: number | null; task: string; status: string; created_at: string }>;
     const available = allRuns.map((r) => {
       const num = r.run_number != null ? `#${r.run_number}` : r.id.slice(0, 8);
       return `  [${r.status}] ${num.padEnd(6)} ${r.task.slice(0, 60)}`;
@@ -90,11 +98,15 @@ export async function stopWorkflow(query: string): Promise<StopWorkflowResult> {
   // Try exact match first, then prefix match (same pattern as resume command)
   let run = db.prepare("SELECT * FROM runs WHERE id = ?").get(query) as RunInfo | undefined;
   if (!run) {
-    run = db.prepare("SELECT * FROM runs WHERE id LIKE ? || '%' ORDER BY created_at DESC LIMIT 1").get(query) as RunInfo | undefined;
+    run = db.prepare("SELECT * FROM runs WHERE id LIKE ? || '%' ORDER BY created_at DESC LIMIT 1").get(query) as
+      | RunInfo
+      | undefined;
   }
 
   if (!run) {
-    const allRuns = db.prepare("SELECT id, task, status, created_at FROM runs ORDER BY created_at DESC LIMIT 20").all() as Array<{ id: string; task: string; status: string; created_at: string }>;
+    const allRuns = db
+      .prepare("SELECT id, task, status, created_at FROM runs ORDER BY created_at DESC LIMIT 20")
+      .all() as Array<{ id: string; task: string; status: string; created_at: string }>;
     const available = allRuns.map((r) => `  [${r.status}] ${r.id.slice(0, 8)} ${r.task.slice(0, 60)}`);
     return {
       status: "not_found",
@@ -115,9 +127,11 @@ export async function stopWorkflow(query: string): Promise<StopWorkflowResult> {
   db.prepare("UPDATE runs SET status = 'cancelled', updated_at = datetime('now') WHERE id = ?").run(run.id);
 
   // Update all non-done steps to failed
-  const result = db.prepare(
-    "UPDATE steps SET status = 'failed', output = 'Cancelled by user', updated_at = datetime('now') WHERE run_id = ? AND status IN ('waiting', 'pending', 'running')"
-  ).run(run.id);
+  const result = db
+    .prepare(
+      "UPDATE steps SET status = 'failed', output = 'Cancelled by user', updated_at = datetime('now') WHERE run_id = ? AND status IN ('waiting', 'pending', 'running')",
+    )
+    .run(run.id);
   const cancelledSteps = Number(result.changes);
 
   // Clean up cron jobs if no other active runs

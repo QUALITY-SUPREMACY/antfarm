@@ -1,7 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
-import os from "node:os";
 import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,13 +18,15 @@ export function isRunning(): { running: true; pid: number } | { running: false }
   const pidFile = getPidFile();
   if (!fs.existsSync(pidFile)) return { running: false };
   const pid = parseInt(fs.readFileSync(pidFile, "utf-8").trim(), 10);
-  if (isNaN(pid)) return { running: false };
+  if (Number.isNaN(pid)) return { running: false };
   try {
     process.kill(pid, 0);
     return { running: true, pid };
   } catch {
     // Stale PID file
-    try { fs.unlinkSync(pidFile); } catch {}
+    try {
+      fs.unlinkSync(pidFile);
+    } catch {}
     return { running: false };
   }
 }
@@ -54,7 +56,7 @@ export async function startDaemon(port = 3333): Promise<{ pid: number; port: num
 
   const check = isRunning();
   if (!check.running) {
-    throw new Error("Daemon failed to start. Check " + logFile);
+    throw new Error(`Daemon failed to start. Check ${logFile}`);
   }
   return { pid: check.pid, port };
 }
@@ -65,7 +67,9 @@ export function stopDaemon(): boolean {
   try {
     process.kill(status.pid, "SIGTERM");
   } catch {}
-  try { fs.unlinkSync(getPidFile()); } catch {}
+  try {
+    fs.unlinkSync(getPidFile());
+  } catch {}
   return true;
 }
 

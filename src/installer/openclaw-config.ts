@@ -38,10 +38,7 @@ export async function readOpenClawConfig(): Promise<{ path: string; config: Open
   }
 }
 
-export async function writeOpenClawConfig(
-  path: string,
-  config: OpenClawConfig,
-): Promise<void> {
+export async function writeOpenClawConfig(path: string, config: OpenClawConfig): Promise<void> {
   const content = `${JSON.stringify(config, null, 2)}\n`;
   await fs.writeFile(path, content, "utf-8");
 }

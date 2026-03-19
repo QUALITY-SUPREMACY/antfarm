@@ -6,31 +6,30 @@ try {
 } catch {
   console.error(
     `Error: node:sqlite is not available.\n\n` +
-    `Antfarm requires Node.js >= 22 with native SQLite support.\n` +
-    `If you have Bun installed, its \`node\` wrapper does not support node:sqlite via ESM.\n\n` +
-    `Fix: ensure the real Node.js 22+ is first on your PATH.\n` +
-    `  Check: node -e "require('node:sqlite')"\n` +
-    `  See: https://github.com/snarktank/antfarm/issues/54`
+      `Antfarm requires Node.js >= 22 with native SQLite support.\n` +
+      `If you have Bun installed, its \`node\` wrapper does not support node:sqlite via ESM.\n\n` +
+      `Fix: ensure the real Node.js 22+ is first on your PATH.\n` +
+      `  Check: node -e "require('node:sqlite')"\n` +
+      `  See: https://github.com/snarktank/antfarm/issues/54`,
   );
   process.exit(1);
 }
 
-import { installWorkflow } from "../installer/install.js";
-import { uninstallAllWorkflows, uninstallWorkflow, checkActiveRuns } from "../installer/uninstall.js";
-import { getWorkflowStatus, listRuns, stopWorkflow } from "../installer/status.js";
-import { runWorkflow } from "../installer/run.js";
-import { listBundledWorkflows } from "../installer/workflow-fetch.js";
-import { readRecentLogs } from "../lib/logger.js";
-import { getRecentEvents, getRunEvents, type AntfarmEvent } from "../installer/events.js";
-import { startDaemon, stopDaemon, getDaemonStatus, isRunning } from "../server/daemonctl.js";
-import { claimStep, completeStep, failStep, getStories, peekStep } from "../installer/step-ops.js";
-import { ensureCliSymlink } from "../installer/symlink.js";
-import { runMedicCheck, getMedicStatus, getRecentMedicChecks } from "../medic/medic.js";
-import { installMedicCron, uninstallMedicCron, isMedicCronInstalled } from "../medic/medic-cron.js";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { type AntfarmEvent, getRecentEvents, getRunEvents } from "../installer/events.js";
+import { installWorkflow } from "../installer/install.js";
+import { runWorkflow } from "../installer/run.js";
+import { getWorkflowStatus, listRuns, stopWorkflow } from "../installer/status.js";
+import { claimStep, completeStep, failStep, getStories, peekStep } from "../installer/step-ops.js";
+import { ensureCliSymlink } from "../installer/symlink.js";
+import { checkActiveRuns, uninstallAllWorkflows, uninstallWorkflow } from "../installer/uninstall.js";
+import { listBundledWorkflows } from "../installer/workflow-fetch.js";
+import { getMedicStatus, getRecentMedicChecks, runMedicCheck } from "../medic/medic.js";
+import { installMedicCron, isMedicCronInstalled, uninstallMedicCron } from "../medic/medic-cron.js";
+import { getDaemonStatus, isRunning, startDaemon, stopDaemon } from "../server/daemonctl.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -71,7 +70,10 @@ function formatEventLabel(evt: AntfarmEvent): string {
 }
 
 function printEvents(events: AntfarmEvent[]): void {
-  if (events.length === 0) { console.log("No events yet."); return; }
+  if (events.length === 0) {
+    console.log("No events yet.");
+    return;
+  }
   for (const evt of events) {
     const time = formatEventTime(evt.ts);
     const agent = evt.agentId ? `  ${evt.agentId.split("_").slice(-1)[0]}` : "";
@@ -85,7 +87,7 @@ function printEvents(events: AntfarmEvent[]): void {
 
 function printUsage() {
   process.stdout.write(
-    [
+    `${[
       "antfarm install                      Install all bundled workflows",
       "antfarm uninstall [--force]          Full uninstall (workflows, agents, crons, DB)",
       "",
@@ -121,7 +123,7 @@ function printUsage() {
       "",
       "antfarm version                      Show installed version",
       "antfarm update                       Pull latest, rebuild, and reinstall workflows",
-    ].join("\n") + "\n",
+    ].join("\n")}\n`,
   );
 }
 
@@ -197,7 +199,10 @@ async function main() {
 
   if (group === "install" && !args[1]) {
     const workflows = await listBundledWorkflows();
-    if (workflows.length === 0) { console.log("No bundled workflows found."); return; }
+    if (workflows.length === 0) {
+      console.log("No bundled workflows found.");
+      return;
+    }
 
     console.log(`Installing ${workflows.length} workflow(s)...`);
     for (const workflowId of workflows) {
@@ -239,7 +244,7 @@ async function main() {
 
     if (sub === "status") {
       const st = getDaemonStatus();
-      if (st && st.running) {
+      if (st?.running) {
         console.log(`Dashboard running (PID ${st.pid ?? "unknown"})`);
       } else {
         console.log("Dashboard is not running.");
@@ -298,14 +303,16 @@ async function main() {
       const wantsJson = args.includes("--json");
       const result = await runMedicCheck();
       if (wantsJson) {
-        console.log(JSON.stringify({
-          id: result.id,
-          checkedAt: result.checkedAt,
-          issuesFound: result.issuesFound,
-          actionsTaken: result.actionsTaken,
-          summary: result.summary,
-          findings: result.findings,
-        }));
+        console.log(
+          JSON.stringify({
+            id: result.id,
+            checkedAt: result.checkedAt,
+            issuesFound: result.issuesFound,
+            actionsTaken: result.actionsTaken,
+            summary: result.summary,
+            findings: result.findings,
+          }),
+        );
         return;
       }
 
@@ -337,7 +344,9 @@ async function main() {
         console.log("  Last check: never");
       }
 
-      console.log(`  Last 24h: ${status.recentChecks} checks, ${status.recentIssues} issues found, ${status.recentActions} auto-fixed`);
+      console.log(
+        `  Last 24h: ${status.recentChecks} checks, ${status.recentIssues} issues found, ${status.recentActions} auto-fixed`,
+      );
       return;
     }
 
@@ -350,7 +359,11 @@ async function main() {
       }
       for (const check of checks) {
         const ts = new Date(check.checkedAt).toLocaleString("en-US", {
-          month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: true,
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
         });
         const icon = check.issuesFound > 0 ? (check.actionsTaken > 0 ? "~" : "X") : ".";
         console.log(`  ${icon} ${ts} — ${check.summary}`);
@@ -364,23 +377,34 @@ async function main() {
 
   if (group === "step") {
     if (action === "peek") {
-      if (!target) { process.stderr.write("Missing agent-id.\n"); process.exit(1); }
+      if (!target) {
+        process.stderr.write("Missing agent-id.\n");
+        process.exit(1);
+      }
       const result = peekStep(target);
-      process.stdout.write(result + "\n");
+      process.stdout.write(`${result}\n`);
       return;
     }
     if (action === "claim") {
-      if (!target) { process.stderr.write("Missing agent-id.\n"); process.exit(1); }
+      if (!target) {
+        process.stderr.write("Missing agent-id.\n");
+        process.exit(1);
+      }
       const result = claimStep(target);
       if (!result.found) {
         process.stdout.write("NO_WORK\n");
       } else {
-        process.stdout.write(JSON.stringify({ stepId: result.stepId, runId: result.runId, input: result.resolvedInput }) + "\n");
+        process.stdout.write(
+          `${JSON.stringify({ stepId: result.stepId, runId: result.runId, input: result.resolvedInput })}\n`,
+        );
       }
       return;
     }
     if (action === "complete") {
-      if (!target) { process.stderr.write("Missing step-id.\n"); process.exit(1); }
+      if (!target) {
+        process.stderr.write("Missing step-id.\n");
+        process.exit(1);
+      }
       // Read output from args or stdin
       let output = args.slice(3).join(" ").trim();
       if (!output) {
@@ -392,20 +416,29 @@ async function main() {
         output = Buffer.concat(chunks).toString("utf-8").trim();
       }
       const result = completeStep(target, output);
-      process.stdout.write(JSON.stringify(result) + "\n");
+      process.stdout.write(`${JSON.stringify(result)}\n`);
       return;
     }
     if (action === "fail") {
-      if (!target) { process.stderr.write("Missing step-id.\n"); process.exit(1); }
+      if (!target) {
+        process.stderr.write("Missing step-id.\n");
+        process.exit(1);
+      }
       const error = args.slice(3).join(" ").trim() || "Unknown error";
       const result = await failStep(target, error);
-      process.stdout.write(JSON.stringify(result) + "\n");
+      process.stdout.write(`${JSON.stringify(result)}\n`);
       return;
     }
     if (action === "stories") {
-      if (!target) { process.stderr.write("Missing run-id.\n"); process.exit(1); }
+      if (!target) {
+        process.stderr.write("Missing run-id.\n");
+        process.exit(1);
+      }
       const stories = getStories(target);
-      if (stories.length === 0) { console.log("No stories found for this run."); return; }
+      if (stories.length === 0) {
+        console.log("No stories found for this run.");
+        return;
+      }
       for (const s of stories) {
         const retryInfo = s.retryCount > 0 ? ` (retry ${s.retryCount})` : "";
         console.log(`${s.storyId.padEnd(8)} [${s.status.padEnd(7)}] ${s.title}${retryInfo}`);
@@ -436,8 +469,11 @@ async function main() {
       const r = db2.prepare("SELECT id FROM runs WHERE run_number = ?").get(runNum) as { id: string } | undefined;
       if (r) {
         const events = getRunEvents(r.id);
-        if (events.length === 0) { console.log(`No events for run #${runNum}.`); }
-        else { printEvents(events); }
+        if (events.length === 0) {
+          console.log(`No events for run #${runNum}.`);
+        } else {
+          printEvents(events);
+        }
       } else {
         console.log(`No run found with number #${runNum}.`);
       }
@@ -449,23 +485,36 @@ async function main() {
     return;
   }
 
-  if (args.length < 2) { printUsage(); process.exit(1); }
-  if (group !== "workflow") { printUsage(); process.exit(1); }
+  if (args.length < 2) {
+    printUsage();
+    process.exit(1);
+  }
+  if (group !== "workflow") {
+    printUsage();
+    process.exit(1);
+  }
 
   if (action === "runs") {
     const runs = listRuns();
-    if (runs.length === 0) { console.log("No workflow runs found."); return; }
+    if (runs.length === 0) {
+      console.log("No workflow runs found.");
+      return;
+    }
     console.log("Workflow runs:");
     for (const r of runs) {
       const num = r.run_number != null ? `#${r.run_number}` : r.id.slice(0, 8);
-      console.log(`  [${r.status.padEnd(9)}] ${num.padEnd(6)} ${r.id.slice(0, 8)}  ${r.workflow_id.padEnd(14)}  ${r.task.slice(0, 50)}${r.task.length > 50 ? "..." : ""}`);
+      console.log(
+        `  [${r.status.padEnd(9)}] ${num.padEnd(6)} ${r.id.slice(0, 8)}  ${r.workflow_id.padEnd(14)}  ${r.task.slice(0, 50)}${r.task.length > 50 ? "..." : ""}`,
+      );
     }
     return;
   }
 
   if (action === "list") {
     const workflows = await listBundledWorkflows();
-    if (workflows.length === 0) { process.stdout.write("No workflows available.\n"); } else {
+    if (workflows.length === 0) {
+      process.stdout.write("No workflows available.\n");
+    } else {
       process.stdout.write("Available workflows:\n");
       for (const w of workflows) process.stdout.write(`  ${w}\n`);
     }
@@ -473,15 +522,30 @@ async function main() {
   }
 
   if (action === "stop") {
-    if (!target) { process.stderr.write("Missing run-id.\n"); printUsage(); process.exit(1); }
+    if (!target) {
+      process.stderr.write("Missing run-id.\n");
+      printUsage();
+      process.exit(1);
+    }
     const result = await stopWorkflow(target);
-    if (result.status === "not_found") { process.stderr.write(result.message + "\n"); process.exit(1); }
-    if (result.status === "already_done") { process.stderr.write(result.message + "\n"); process.exit(1); }
-    console.log(`Cancelled run ${result.runId.slice(0, 8)} (${result.workflowId}). ${result.cancelledSteps} step(s) cancelled.`);
+    if (result.status === "not_found") {
+      process.stderr.write(`${result.message}\n`);
+      process.exit(1);
+    }
+    if (result.status === "already_done") {
+      process.stderr.write(`${result.message}\n`);
+      process.exit(1);
+    }
+    console.log(
+      `Cancelled run ${result.runId.slice(0, 8)} (${result.workflowId}). ${result.cancelledSteps} step(s) cancelled.`,
+    );
     return;
   }
 
-  if (!target) { printUsage(); process.exit(1); }
+  if (!target) {
+    printUsage();
+    process.exit(1);
+  }
 
   if (action === "install") {
     const result = await installWorkflow({ workflowId: target });
@@ -502,15 +566,26 @@ async function main() {
       process.stderr.write(`\nUse --force to uninstall anyway.\n`);
       process.exit(1);
     }
-    if (isAll) { await uninstallAllWorkflows(); } else { await uninstallWorkflow({ workflowId: target }); }
+    if (isAll) {
+      await uninstallAllWorkflows();
+    } else {
+      await uninstallWorkflow({ workflowId: target });
+    }
     return;
   }
 
   if (action === "status") {
     const query = args.slice(2).join(" ").trim();
-    if (!query) { process.stderr.write("Missing search query.\n"); printUsage(); process.exit(1); }
+    if (!query) {
+      process.stderr.write("Missing search query.\n");
+      printUsage();
+      process.exit(1);
+    }
     const result = getWorkflowStatus(query);
-    if (result.status === "not_found") { process.stdout.write(`${result.message}\n`); return; }
+    if (result.status === "not_found") {
+      process.stdout.write(`${result.message}\n`);
+      return;
+    }
     const { run, steps } = result;
     const runLabel = run.run_number != null ? `#${run.run_number} (${run.id})` : run.id;
     const lines = [
@@ -529,43 +604,55 @@ async function main() {
       const done = stories.filter((s) => s.status === "done").length;
       const running = stories.filter((s) => s.status === "running").length;
       const failed = stories.filter((s) => s.status === "failed").length;
-      lines.push("", `Stories: ${done}/${stories.length} done${running ? `, ${running} running` : ""}${failed ? `, ${failed} failed` : ""}`);
+      lines.push(
+        "",
+        `Stories: ${done}/${stories.length} done${running ? `, ${running} running` : ""}${failed ? `, ${failed} failed` : ""}`,
+      );
       for (const s of stories) {
         lines.push(`  ${s.storyId.padEnd(8)} [${s.status.padEnd(7)}] ${s.title}`);
       }
     }
-    process.stdout.write(lines.join("\n") + "\n");
+    process.stdout.write(`${lines.join("\n")}\n`);
     return;
   }
 
   if (action === "resume") {
-    if (!target) { process.stderr.write("Missing run-id.\n"); printUsage(); process.exit(1); }
+    if (!target) {
+      process.stderr.write("Missing run-id.\n");
+      printUsage();
+      process.exit(1);
+    }
     const db = (await import("../db.js")).getDb();
 
     // Find the run (support prefix match)
     // Support run number lookup in addition to UUID prefix
     let run: { id: string; run_number: number | null; workflow_id: string; status: string } | undefined;
     if (/^\d+$/.test(target)) {
-      run = db.prepare(
-        "SELECT id, run_number, workflow_id, status FROM runs WHERE run_number = ?"
-      ).get(parseInt(target, 10)) as typeof run;
+      run = db
+        .prepare("SELECT id, run_number, workflow_id, status FROM runs WHERE run_number = ?")
+        .get(parseInt(target, 10)) as typeof run;
     }
     if (!run) {
-      run = db.prepare(
-        "SELECT id, run_number, workflow_id, status FROM runs WHERE id = ? OR id LIKE ?"
-      ).get(target, `${target}%`) as typeof run;
+      run = db
+        .prepare("SELECT id, run_number, workflow_id, status FROM runs WHERE id = ? OR id LIKE ?")
+        .get(target, `${target}%`) as typeof run;
     }
 
-    if (!run) { process.stderr.write(`Run not found: ${target}\n`); process.exit(1); }
+    if (!run) {
+      process.stderr.write(`Run not found: ${target}\n`);
+      process.exit(1);
+    }
     if (run.status !== "failed") {
       process.stderr.write(`Run ${run.id.slice(0, 8)} is "${run.status}", not "failed". Nothing to resume.\n`);
       process.exit(1);
     }
 
     // Find the failed step (or first non-done step)
-    const failedStep = db.prepare(
-      "SELECT id, step_id, type, current_story_id FROM steps WHERE run_id = ? AND status = 'failed' ORDER BY step_index ASC LIMIT 1"
-    ).get(run.id) as { id: string; step_id: string; type: string; current_story_id: string | null } | undefined;
+    const failedStep = db
+      .prepare(
+        "SELECT id, step_id, type, current_story_id FROM steps WHERE run_id = ? AND status = 'failed' ORDER BY step_index ASC LIMIT 1",
+      )
+      .get(run.id) as { id: string; step_id: string; type: string; current_story_id: string | null } | undefined;
 
     if (!failedStep) {
       process.stderr.write(`No failed step found in run ${run.id.slice(0, 8)}.\n`);
@@ -574,44 +661,42 @@ async function main() {
 
     // If it's a loop step with a failed story, reset that story to pending
     if (failedStep.type === "loop") {
-      const failedStory = db.prepare(
-        "SELECT id FROM stories WHERE run_id = ? AND status = 'failed' ORDER BY story_index ASC LIMIT 1"
-      ).get(run.id) as { id: string } | undefined;
+      const failedStory = db
+        .prepare("SELECT id FROM stories WHERE run_id = ? AND status = 'failed' ORDER BY story_index ASC LIMIT 1")
+        .get(run.id) as { id: string } | undefined;
       if (failedStory) {
-        db.prepare(
-          "UPDATE stories SET status = 'pending', updated_at = datetime('now') WHERE id = ?"
-        ).run(failedStory.id);
+        db.prepare("UPDATE stories SET status = 'pending', updated_at = datetime('now') WHERE id = ?").run(
+          failedStory.id,
+        );
       }
-      db.prepare(
-        "UPDATE steps SET retry_count = 0 WHERE run_id = ? AND type = 'loop'"
-      ).run(run.id);
+      db.prepare("UPDATE steps SET retry_count = 0 WHERE run_id = ? AND type = 'loop'").run(run.id);
     }
 
     // Check if the failed step is a verify step linked to a loop step's verify_each
-    const loopStep = db.prepare(
-      "SELECT id, loop_config FROM steps WHERE run_id = ? AND type = 'loop' AND status IN ('running', 'failed') LIMIT 1"
-    ).get(run.id) as { id: string; loop_config: string | null } | undefined;
+    const loopStep = db
+      .prepare(
+        "SELECT id, loop_config FROM steps WHERE run_id = ? AND type = 'loop' AND status IN ('running', 'failed') LIMIT 1",
+      )
+      .get(run.id) as { id: string; loop_config: string | null } | undefined;
 
     if (loopStep?.loop_config) {
       const lc = JSON.parse(loopStep.loop_config);
       if (lc.verifyEach && lc.verifyStep === failedStep.step_id) {
         // Reset the loop step (developer) to pending so it re-claims the story and populates context
         db.prepare(
-          "UPDATE steps SET status = 'pending', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?"
+          "UPDATE steps SET status = 'pending', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?",
         ).run(loopStep.id);
         // Reset verify step to waiting (fires after developer completes)
         db.prepare(
-          "UPDATE steps SET status = 'waiting', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?"
+          "UPDATE steps SET status = 'waiting', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?",
         ).run(failedStep.id);
         // Reset any failed stories to pending
         db.prepare(
-          "UPDATE stories SET status = 'pending', updated_at = datetime('now') WHERE run_id = ? AND status = 'failed'"
+          "UPDATE stories SET status = 'pending', updated_at = datetime('now') WHERE run_id = ? AND status = 'failed'",
         ).run(run.id);
 
         // Reset run to running
-        db.prepare(
-          "UPDATE runs SET status = 'running', updated_at = datetime('now') WHERE id = ?"
-        ).run(run.id);
+        db.prepare("UPDATE runs SET status = 'running', updated_at = datetime('now') WHERE id = ?").run(run.id);
 
         // Ensure crons are running for this workflow
         const { loadWorkflowSpec } = await import("../installer/workflow-spec.js");
@@ -625,20 +710,20 @@ async function main() {
           process.stderr.write(`Warning: Could not start crons: ${err instanceof Error ? err.message : String(err)}\n`);
         }
 
-        console.log(`Resumed run ${run.id.slice(0, 8)} — reset loop step "${loopStep.id.slice(0, 8)}" to pending, verify step "${failedStep.step_id}" to waiting`);
+        console.log(
+          `Resumed run ${run.id.slice(0, 8)} — reset loop step "${loopStep.id.slice(0, 8)}" to pending, verify step "${failedStep.step_id}" to waiting`,
+        );
         process.exit(0);
       }
     }
 
     // Reset step to pending
     db.prepare(
-      "UPDATE steps SET status = 'pending', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?"
+      "UPDATE steps SET status = 'pending', current_story_id = NULL, retry_count = 0, updated_at = datetime('now') WHERE id = ?",
     ).run(failedStep.id);
 
     // Reset run to running
-    db.prepare(
-      "UPDATE runs SET status = 'running', updated_at = datetime('now') WHERE id = ?"
-    ).run(run.id);
+    db.prepare("UPDATE runs SET status = 'running', updated_at = datetime('now') WHERE id = ?").run(run.id);
 
     // Ensure crons are running for this workflow
     const { loadWorkflowSpec } = await import("../installer/workflow-spec.js");
@@ -678,10 +763,19 @@ async function main() {
       runArgs.splice(nuIdx, 2);
     }
     const taskTitle = runArgs.join(" ").trim();
-    if (!taskTitle) { process.stderr.write("Missing task title.\n"); printUsage(); process.exit(1); }
+    if (!taskTitle) {
+      process.stderr.write("Missing task title.\n");
+      printUsage();
+      process.exit(1);
+    }
     const run = await runWorkflow({ workflowId: target, taskTitle, notifyUrl });
     process.stdout.write(
-      [`Run: #${run.runNumber} (${run.id})`, `Workflow: ${run.workflowId}`, `Task: ${run.task}`, `Status: ${run.status}`].join("\n") + "\n",
+      `${[
+        `Run: #${run.runNumber} (${run.id})`,
+        `Workflow: ${run.workflowId}`,
+        `Task: ${run.task}`,
+        `Status: ${run.status}`,
+      ].join("\n")}\n`,
     );
     return;
   }

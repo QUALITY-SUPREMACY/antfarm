@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, symlinkSync, unlinkSync, readlinkSync, lstatSync } from "fs";
-import { join } from "path";
-import { fileURLToPath } from "url";
+import { existsSync, lstatSync, mkdirSync, readlinkSync, symlinkSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const BINARY_NAME = "antfarm";
 
@@ -16,13 +16,7 @@ export function ensureCliSymlink(): void {
   const linkPath = join(localBin, BINARY_NAME);
 
   // Resolve the actual CLI entry point (dist/cli/cli.js)
-  const cliEntry = join(
-    fileURLToPath(import.meta.url),
-    "..",
-    "..",
-    "cli",
-    "cli.js",
-  );
+  const cliEntry = join(fileURLToPath(import.meta.url), "..", "..", "cli", "cli.js");
 
   try {
     mkdirSync(localBin, { recursive: true });
@@ -36,7 +30,9 @@ export function ensureCliSymlink(): void {
       const stats = lstatSync(linkPath);
       if (!stats.isSymbolicLink()) {
         // Don't overwrite user-created files (e.g. bash wrappers for node resolution)
-        console.warn(`  ⚠ ${linkPath} exists and is not a symlink — skipping (remove it manually to let antfarm manage it)`);
+        console.warn(
+          `  ⚠ ${linkPath} exists and is not a symlink — skipping (remove it manually to let antfarm manage it)`,
+        );
         return;
       }
       const current = readlinkSync(linkPath);

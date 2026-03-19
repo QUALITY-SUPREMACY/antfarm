@@ -1,0 +1,30 @@
+{
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -qiE '\\.env|credentials|secret|token\\.json'; then echo 'BLOCK: Attempting to edit sensitive file. Confirm intent explicitly.' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q '\\.ts\"'; then cd /Users/maksimdementev/.openclaw/workspace/antfarm && npx tsc --noEmit 2>&1 | tail -10; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

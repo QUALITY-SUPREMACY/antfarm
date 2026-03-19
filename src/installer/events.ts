@@ -1,6 +1,6 @@
 import fs from "node:fs";
-import path from "node:path";
 import os from "node:os";
+import path from "node:path";
 import { getDb } from "../db.js";
 
 const EVENTS_DIR = path.join(os.homedir(), ".openclaw", "antfarm");
@@ -8,9 +8,19 @@ const EVENTS_FILE = path.join(EVENTS_DIR, "events.jsonl");
 const MAX_EVENTS_SIZE = 10 * 1024 * 1024; // 10MB
 
 export type EventType =
-  | "run.started" | "run.completed" | "run.failed"
-  | "step.pending" | "step.running" | "step.done" | "step.failed" | "step.timeout"
-  | "story.started" | "story.done" | "story.verified" | "story.retry" | "story.failed"
+  | "run.started"
+  | "run.completed"
+  | "run.failed"
+  | "step.pending"
+  | "step.running"
+  | "step.done"
+  | "step.failed"
+  | "step.timeout"
+  | "story.started"
+  | "story.done"
+  | "story.verified"
+  | "story.retry"
+  | "story.failed"
   | "pipeline.advanced";
 
 export interface AntfarmEvent {
@@ -33,12 +43,14 @@ export function emitEvent(evt: AntfarmEvent): void {
     try {
       const stats = fs.statSync(EVENTS_FILE);
       if (stats.size > MAX_EVENTS_SIZE) {
-        const rotated = EVENTS_FILE + ".1";
-        try { fs.unlinkSync(rotated); } catch {}
+        const rotated = `${EVENTS_FILE}.1`;
+        try {
+          fs.unlinkSync(rotated);
+        } catch {}
         fs.renameSync(EVENTS_FILE, rotated);
       }
     } catch {}
-    fs.appendFileSync(EVENTS_FILE, JSON.stringify(evt) + "\n");
+    fs.appendFileSync(EVENTS_FILE, `${JSON.stringify(evt)}\n`);
   } catch {
     // best-effort, never throw
   }
@@ -52,7 +64,9 @@ function getNotifyUrl(runId: string): string | null {
   if (notifyUrlCache.has(runId)) return notifyUrlCache.get(runId)!;
   try {
     const db = getDb();
-    const row = db.prepare("SELECT notify_url FROM runs WHERE id = ?").get(runId) as { notify_url: string | null } | undefined;
+    const row = db.prepare("SELECT notify_url FROM runs WHERE id = ?").get(runId) as
+      | { notify_url: string | null }
+      | undefined;
     const url = row?.notify_url ?? null;
     notifyUrlCache.set(runId, url);
     return url;
@@ -69,7 +83,7 @@ function fireWebhook(evt: AntfarmEvent): void {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     const hashIdx = url.indexOf("#auth=");
     if (hashIdx !== -1) {
-      headers["Authorization"] = decodeURIComponent(url.slice(hashIdx + 6));
+      headers.Authorization = decodeURIComponent(url.slice(hashIdx + 6));
       url = url.slice(0, hashIdx);
     }
     fetch(url, {
@@ -90,7 +104,9 @@ export function getRecentEvents(limit = 50): AntfarmEvent[] {
     const lines = content.trim().split("\n").filter(Boolean);
     const events: AntfarmEvent[] = [];
     for (const line of lines) {
-      try { events.push(JSON.parse(line) as AntfarmEvent); } catch {}
+      try {
+        events.push(JSON.parse(line) as AntfarmEvent);
+      } catch {}
     }
     return events.slice(-limit);
   } catch {

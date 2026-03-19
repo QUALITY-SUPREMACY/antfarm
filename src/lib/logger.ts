@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import os from "node:os";
+import path from "node:path";
 
 const LOG_DIR = path.join(os.homedir(), ".openclaw", "antfarm", "logs");
 const LOG_FILE = path.join(LOG_DIR, "workflow.log");
@@ -58,7 +58,7 @@ export function formatEntry(entry: LogEntry): string {
 export function log(
   level: LogLevel,
   message: string,
-  context?: { workflowId?: string; runId?: string; stepId?: string }
+  context?: { workflowId?: string; runId?: string; stepId?: string },
 ): void {
   try {
     ensureLogDirSync();
@@ -71,7 +71,7 @@ export function log(
       ...context,
     };
 
-    const line = formatEntry(entry) + "\n";
+    const line = `${formatEntry(entry)}\n`;
     fs.appendFileSync(LOG_FILE, line, "utf-8");
   } catch {
     // Logging must never throw into the caller
@@ -79,14 +79,10 @@ export function log(
 }
 
 export const logger = {
-  info: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void =>
-    log("info", msg, ctx),
-  warn: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void =>
-    log("warn", msg, ctx),
-  error: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void =>
-    log("error", msg, ctx),
-  debug: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void =>
-    log("debug", msg, ctx),
+  info: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void => log("info", msg, ctx),
+  warn: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void => log("warn", msg, ctx),
+  error: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void => log("error", msg, ctx),
+  debug: (msg: string, ctx?: { workflowId?: string; runId?: string; stepId?: string }): void => log("debug", msg, ctx),
 };
 
 export async function readRecentLogs(lines: number = 50): Promise<string[]> {
